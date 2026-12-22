@@ -112,6 +112,3 @@ notas = [9.5, 7.0, 8.5]
 
 for i, (nome, nota) in enumerate(zip(nomes, notas), start=1):
     print(f"{i}. {nome}: {nota}")
-
-nomes = ["Miguel", "João", "Ana"]
-notas = [9.5, 7.0, 8.5]

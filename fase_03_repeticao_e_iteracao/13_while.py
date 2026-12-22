@@ -1,4 +1,3 @@
-from operator import truediv
 
 # While em Python
 
@@ -50,7 +49,7 @@ while True:
     if senha == senha_correta:
         print("Senha correta")
         break
-print("Senha incorreta")
+    print("Senha incorreta")  # só chega aqui se não deu break
 
 # While com else
 # else executa quando o while termina NORMALMENTE (sem break)
@@ -67,8 +66,6 @@ else:
 # Nunca faça isso sem um break:
 # while True:
 #     print("isso nunca para!")
-
-# Correto: while True com break controlado
 
 # Correto: while True com break controlado
 tentativas = 0

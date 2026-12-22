@@ -68,6 +68,8 @@ for dado in dados:
         continue
     total += dado
 
+print(total)  # 100 → só somou os válidos
+
 # Continue em while
 
 contador = 0
@@ -95,7 +97,7 @@ for pedido in pedidos:
 
 print(f"Total aprovado: {total_aprovado}")
 
-# For / wile com else
+# For / while com else
 
 # else executa APENAS se o loop terminou sem break
 

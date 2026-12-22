@@ -22,10 +22,9 @@ print("fim")
 
 # Medindo o tempo de execução
 inicio = time.time()
-
+soma = sum(range(1_000_000))
 fim = time.time()
 
-soma = sum(range(1_000_000))
 print(f"Tempo de execução: {fim - inicio:.4f} segundos ")
 
 # Pra medir performance com mais precisão o ideal é o time.perf_counter()

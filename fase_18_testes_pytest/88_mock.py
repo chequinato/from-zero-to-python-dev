@@ -5,6 +5,8 @@ Mocking é usado para substituir partes do sistema por objetos simulados,
 permitindo testar código em isolamento sem dependências externas.
 """
 
+import sys
+
 import pytest
 from unittest.mock import Mock, patch, MagicMock
 
@@ -79,6 +81,12 @@ def test_mock_exception():
 
 # ==================== PATCH ====================
 
+# Em projeto real o comum é passar o caminho em texto, de ONDE a classe é usada:
+#     patch('app.services.ServicoExterno')
+# Aqui o nome do arquivo começa com número (88_mock), e esse formato não aceita.
+# Por isso usamos patch.object(modulo, 'nome'), que faz a mesma coisa.
+ESTE_MODULO = sys.modules[__name__]
+
 class ServicoExterno:
     """Classe que simula um serviço externo"""
     def obter_dados(self):
@@ -86,7 +94,7 @@ class ServicoExterno:
 
 def test_patch_classe():
     """Teste usando patch para substituir classe"""
-    with patch('__main__.ServicoExterno') as mock_classe:
+    with patch.object(ESTE_MODULO, 'ServicoExterno') as mock_classe:
         # Configurar o mock
         instancia_mock = mock_classe.return_value
         instancia_mock.obter_dados.return_value = {"dados": "mockados"}
@@ -99,7 +107,7 @@ def test_patch_classe():
 
 # ==================== PATCH COM DECORATOR ====================
 
-@patch('__main__.ServicoExterno')
+@patch.object(ESTE_MODULO, 'ServicoExterno')
 def test_patch_decorator(mock_classe):
     """Teste usando patch como decorator"""
     instancia_mock = mock_classe.return_value
@@ -148,7 +156,10 @@ def test_mock_call_count():
     
     assert mock.call_count == 3
     mock.assert_called()
-    mock.assert_called_once()  # Isso vai falhar
+    
+    # assert_called_once falha, porque foi chamado 3 vezes
+    with pytest.raises(AssertionError):
+        mock.assert_called_once()
 
 # ==================== MOCK PARA BANCO DE DADOS ====================
 

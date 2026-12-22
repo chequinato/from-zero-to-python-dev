@@ -6,7 +6,7 @@ Em APIs modernas, o formato padrão desse payload é JSON. Python converte entre
 
 '''
 
-# JSON é texto (string), dict é uma estutura Python na memória
+# JSON é texto (string), dict é uma estrutura Python na memória
 
 # JSON (texto/string)
 '{"nome": "Miguel", "idade": 25, "ativo": true}'
@@ -20,7 +20,7 @@ Em APIs modernas, o formato padrão desse payload é JSON. Python converte entre
 
 import json
 
-dados = {"nome": "Miguel", "idade": 25, "idade": 25}
+dados = {"nome": "Miguel", "idade": 25}
 
 # dict -> JSON
 texto_json = json.dumps(dados)
@@ -49,14 +49,14 @@ print(json.dumps(dados, indent=4, ensure_ascii=False))
 # Payload na prática com requests
 import requests
 
-payload = {"nome": "Miguel", "email": "miguel@email.com"}
+payload = {"nome": "Ana", "email": "ana@email.com"}
 
-# "json=" já serializa o dit automaticamente
-resposta = requests.post("https://api.exemplo.com/usuarios", json=payload)
+# "json=" já serializa o dict automaticamente
+resposta = requests.post("https://jsonplaceholder.typicode.com/users", json=payload)
 
 # resposta.json() já desserializa automaticamente de volta pra dict
 dados_resposta = resposta.json()
-print(dados_resposta["id"]) # acessa como dict normal
+print(dados_resposta["id"]) # 11 → acessa como dict normal
 
 # Lendo/salvando JSON de arquivo
 
@@ -67,4 +67,5 @@ with open("dados.json", "w", encoding="utf-8") as arquivo:
 # Ler arquivo .json pra um dict
 
 with open("dados.json", "r", encoding="utf-8") as arquivo:
-    dado_lidos = json.load(arquivo)
+    dados_lidos = json.load(arquivo)
+print(dados_lidos)

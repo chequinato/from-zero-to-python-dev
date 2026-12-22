@@ -1,5 +1,5 @@
 
-# Typlas em Python
+# Tuplas em Python
 
 # Tupla é uma coleção ordenada e IMUTÁVEL
 # Use quando os dados não devem mudar

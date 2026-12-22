@@ -16,7 +16,7 @@ async def main():
 
 asyncio.run(main()) # cria o "loop de eventos" e roda a coroutine principal
 
-# asyncio.gather() - rodando várias tarefas em paralelo
+# asyncio.gather() - rodando várias tarefas ao mesmo tempo (concorrência)
 
 async def buscar_dado(nome, tempo):
     print(f"Buscando {nome}...")
@@ -30,7 +30,7 @@ async def main():
         buscar_dado("produtos", 1),
         buscar_dado("pedidos", 3)
     )
-    print(resultados) # ['dado de usuarios', 'dado de produtos', 'dado de pedidos']
+    print(resultados) # ['dado de usuários', 'dado de produtos', 'dado de pedidos'] → ~3s no total, não 6s
 
 asyncio.run(main())
 
@@ -50,13 +50,12 @@ asyncio.run(main())
 
 # pip install aiohttp
 import aiohttp
-import asyncio
 
 async def buscar_url(sessao, url):
     async with sessao.get(url) as resposta:
         return await resposta.json()
 
-async def main() :
+async def main():
     async with aiohttp.ClientSession() as sessao:
         resultados = await asyncio.gather(
             buscar_url(sessao, "https://jsonplaceholder.typicode.com/users/1"),

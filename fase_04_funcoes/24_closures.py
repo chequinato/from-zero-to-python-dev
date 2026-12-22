@@ -24,12 +24,12 @@ print(minha_funcao.__closure__[0].cell_contents)  # "Olá do exterior!"
 # Closure como parâmetro
 def criar_saudacao(saudacao):
     def saudar(nome):
-        return f"{saudacao}! {nome}"
+        return f"{saudacao}, {nome}!"
     return saudar
 
 ola = criar_saudacao("Olá")
 oi = criar_saudacao("Oi")
-bom_dia = criar_saudacao("Bom dia ")
+bom_dia = criar_saudacao("Bom dia")
 
 print(ola("Miguel"))    # Olá, Miguel!
 print(oi("João"))       # Oi, João!
@@ -41,7 +41,7 @@ print(bom_dia("Ana"))   # Bom dia, Ana!
 # Closure como contador
 
 def criar_contador(inicio = 0, passo = 1):
-    estado = [inicio] # lista para poder modificar via nonlocal
+    estado = [inicio] # guardar em lista permite modificar sem usar nonlocal
 
     def incrementar():
         estado[0] += passo
@@ -53,6 +53,7 @@ def criar_contador(inicio = 0, passo = 1):
 
     def resetar():
         estado[0] = inicio
+        return estado[0]
 
     def valor():
         return estado[0]

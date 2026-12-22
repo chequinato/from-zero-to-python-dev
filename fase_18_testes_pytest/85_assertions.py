@@ -5,6 +5,8 @@ Pytest fornece uma maneira simples e poderosa de escrever testes
 com assertions que são fáceis de ler e entender.
 """
 
+import pytest
+
 # ==================== ASSERTIONS BÁSICAS ====================
 
 def test_assertions_basicas():
@@ -30,8 +32,10 @@ def test_assertions_basicas():
     assert not bool(0)
     
     # None
-    assert None is None
-    assert "hello" is not None
+    resultado = None
+    texto = "hello"
+    assert resultado is None
+    assert texto is not None
     
     # Contém
     assert 1 in [1, 2, 3]
@@ -64,8 +68,6 @@ def test_assertions_colecoes():
 def test_assertions_excecoes():
     """Testando exceções"""
     # Usando pytest.raises
-    import pytest
-    
     with pytest.raises(ValueError):
         int("não é número")
     
@@ -94,8 +96,6 @@ def test_assertions_tipos():
 
 def test_assertions_aproximacao():
     """Testando valores aproximados"""
-    import math
-    
     # Para floats
     assert 0.1 + 0.2 == pytest.approx(0.3)
     assert 3.14159 == pytest.approx(3.14, rel=0.01)
@@ -146,7 +146,7 @@ MELHORES PRÁTICAS PARA ASSERTIONS:
 
 1. Use uma assert por teste para clareza
 2. Use mensagens descritivas em asserts complexos
-3. Prefira assert x == y em vez de assert True se x == y
+3. Prefira assert x == y a assert (x == y) is True
 4. Use pytest.approx para comparações de floats
 5. Use pytest.raises para testar exceções
 6. Evite asserts múltiplos em uma linha

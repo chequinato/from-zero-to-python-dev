@@ -48,7 +48,7 @@ for a in ordenados:
 # Any
 
 # any() → True se PELO MENOS UM elemento for True
-# Para quando o iterável acabar sem achar True
+# Para no primeiro True que encontrar (não olha o resto)
 
 print(any([True, False, False]))   # True
 print(any([False, False, False]))  # False

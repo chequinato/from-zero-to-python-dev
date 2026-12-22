@@ -26,7 +26,13 @@ def create_queue(queue_name, attributes=None):
         
         response = sqs_client.create_queue(**params)
         queue_url = response['QueueUrl']
-        queue_arn = response['QueueArn']
+        
+        # create_queue só devolve a URL; o ARN vem dos atributos da fila
+        atributos = sqs_client.get_queue_attributes(
+            QueueUrl=queue_url,
+            AttributeNames=['QueueArn']
+        )
+        queue_arn = atributos['Attributes']['QueueArn']
         
         print(f"Fila {queue_name} criada com sucesso!")
         print(f"URL: {queue_url}")
@@ -76,13 +82,14 @@ def send_message(queue_url, message_body, message_attributes=None):
 
 # ==================== RECEBER MENSAGEM ====================
 
-def receive_message(queue_url, max_messages=1, wait_time=0):
+def receive_message(queue_url, max_messages=1, wait_time=0, visibility_timeout=30):
     """Recebe mensagens da fila"""
     try:
         response = sqs_client.receive_message(
             QueueUrl=queue_url,
             MaxNumberOfMessages=max_messages,
             WaitTimeSeconds=wait_time,  # Long polling
+            VisibilityTimeout=visibility_timeout,  # Tempo que ela fica invisível para outros
             AttributeNames=['All'],
             MessageAttributeNames=['All']
         )
@@ -119,7 +126,12 @@ def process_messages(queue_url, callback, max_messages=10, visibility_timeout=30
     processed = 0
     
     while processed < max_messages:
-        messages = receive_message(queue_url, max_messages=1, wait_time=20)
+        messages = receive_message(
+            queue_url,
+            max_messages=1,
+            wait_time=20,
+            visibility_timeout=visibility_timeout
+        )
         
         if not messages:
             print("Nenhuma mensagem disponível")
@@ -140,12 +152,12 @@ def process_messages(queue_url, callback, max_messages=10, visibility_timeout=30
 
 # ==================== ATRIBUTOS DA FILA ====================
 
-def get_queue_attributes(queue_url, attribute_names=['All']):
+def get_queue_attributes(queue_url, attribute_names=None):
     """Obtém atributos da fila"""
     try:
         response = sqs_client.get_queue_attributes(
             QueueUrl=queue_url,
-            AttributeNames=attribute_names
+            AttributeNames=attribute_names or ['All']
         )
         
         attributes = response['Attributes']
@@ -242,7 +254,7 @@ MELHORES PRÁTICAS SQS:
 5. Implemente idempotência no processamento de mensagens
 6. Monitore com CloudWatch métricas (NumberOfEmptyReceives, etc)
 7. Use filas FIFO para ordenamento estrito
-8. Limite o tamanho das mensagens (máximo 256KB)
+8. Mantenha as mensagens pequenas (há limite de tamanho; dados grandes vão para o S3)
 9. Use batching para enviar/receber múltiplas mensagens
 10. Considere SNS para pub/sub e SQS para filas
 """

@@ -77,7 +77,7 @@ print(produto.items())
 
 # Iterando sobre dicionário
 
-for chave in produto.values():
+for chave in produto:  # percorrer o dicionário direto = percorrer as chaves
     print(chave)
 
 for valor in produto.values():
@@ -150,7 +150,7 @@ print(resposta_api["data"]["permissoes"])
 nome = resposta_api.get("data", {}).get("nome", "desconhecido")
 print(nome)  # Miguel
 
-# Teste 2
+# Com outra resposta (o padrão só é usado quando a chave não existe)
 resposta_api2 = {
     "status": 400,
     "data": {
@@ -163,4 +163,8 @@ resposta_api2 = {
 
 nome = resposta_api2.get("data", {}).get("nome", "usuário desconhecido")
 print(nome)  # Guilherme
+
+# Resposta vazia → cai nos valores padrão, sem dar KeyError
 resposta_api3 = {}
+nome = resposta_api3.get("data", {}).get("nome", "usuário desconhecido")
+print(nome)  # usuário desconhecido

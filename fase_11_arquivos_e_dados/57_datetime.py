@@ -1,84 +1,88 @@
-
 '''
-
 Datetime é o módulo para trabalhar com datas e horas: pegar a data atual, calcular a
 diferença entre datas, formatar, converter strings em data...
 
-Classe
+Classes:
 - date: só data (ano, mês, dia)
 - time: só hora (hora, minuto, segundo)
 - datetime: data + hora juntos
 - timedelta: diferença entre datas
 
+Para não confundir os dois métodos de conversão:
+- strFtime → F de Formatar: data  para texto
+- strPtime → P de Parse:    texto para data
 '''
+
+from datetime import date, datetime, time, timedelta
 
 # Data e hora atual
 
-from datetime import datetime, timedelta, date
-from time import strptime
-
 agora = datetime.now()
-print(agora)
-print(type(agora))
+print(agora)         # data + hora
+print(type(agora))   # <class 'datetime.datetime'>
 
-hoje = datetime.today()
-print(hoje)
+hoje = date.today()
+print(hoje)          # só a data
 
 # Acessando partes
-print(agora.year())
-print(agora.month())
-print(agora.day())
-print(agora.hour())
-print(agora.minute())
+
+# São atributos, não métodos → SEM parênteses
+print(agora.year)
+print(agora.month)
+print(agora.day)
+print(agora.hour)
+print(agora.minute)
+print(agora.weekday())   # esse é método: 0 = segunda ... 6 = domingo
 
 # Criando datas manualmente
 
-aniversario = date(1994, 3, 15)
-reuniao = datetime(1994, 3, 15, 0, 0)
-print(reuniao)
-print(reuniao)
+aniversario = date(1994, 3, 15)            # ano, mês, dia
+reuniao = datetime(2024, 7, 20, 14, 30)    # ano, mês, dia, hora, minuto
+abertura = time(9, 0)                      # hora, minuto
+print(aniversario)   # 1994-03-15
+print(reuniao)       # 2024-07-20 14:30:00
+print(abertura)      # 09:00:00
 
-# Formatando data - strftime
+# Data → texto (strftime)
 
-agora = datetime.now()
+print(reuniao.strftime("%d/%m/%Y"))         # 20/07/2024
+print(reuniao.strftime("%d/%m/%Y %H:%M"))   # 20/07/2024 14:30
+print(reuniao.strftime("%Y-%m-%d"))         # 2024-07-20 → padrão de banco
 
-print(agora.strftime("%d/%m/%Y")) # Exemplo: 13/07/2024
-print(agora.strftime("%d/%m/%Y %H:%M")) # Exemplo: # 13/07/2024 10:30
-print(agora.strftime("%Y-%m-%d"))  # Exemplo: 2024-07-13  → padrão de banco
-
-# Principais códigos
-
+# Principais códigos:
 # %d - dia
 # %m - mês
 # %Y - ano com 4 dígitos
 # %H - hora (24h)
+# %M - minuto (maiúsculo! %m minúsculo é mês)
 # %S - segundo
 
-# Convertendo string em data - strptime
+# Texto → data (strptime)
 
-data_str = "20/07/2024"
-data = datetime.strptime(data_str, "%d/%m/%Y")
-print(data) # 2024-07-20 00:00:00
-print(type(data)) # <class 'datetime.datetime'>
+data = datetime.strptime("20/07/2024", "%d/%m/%Y")
+print(data)         # 2024-07-20 00:00:00
+print(type(data))   # <class 'datetime.datetime'>
 
-# Padrão ISO (comum em APIs)
-data_iso = "2024-07-20T14:30:00"
-data = strptime(data_iso, "%Y-%m-%dT%H:%M:%S")
+# Padrão ISO (comum em APIs) tem atalho próprio
+data_iso = datetime.fromisoformat("2024-07-20T14:30:00")
+print(data_iso)               # 2024-07-20 14:30:00
+print(data_iso.isoformat())   # 2024-07-20T14:30:00
 
-# Calculando diferenças com timedelta
+# Somando e subtraindo tempo (timedelta)
 
-agora = datetime.now()
-
-# Somando e subtraindo
-
-amanha = agora - timedelta(days=1)
+amanha = agora + timedelta(days=1)
 semana_passada = agora - timedelta(weeks=1)
-daqui_duas_horas = agora - timedelta(hours=2)
+daqui_duas_horas = agora + timedelta(hours=2)
+print(amanha)
+print(semana_passada)
+print(daqui_duas_horas)
 
 # Diferença entre duas datas
-nascimento = datetime(1994, 3, 15)
-idade_em_dias = (agora - nascimento).days
+
+# Subtrair duas datas devolve um timedelta
+diferenca = date(2024, 12, 25) - date(2024, 12, 1)
+print(diferenca)        # 24 days, 0:00:00
+print(diferenca.days)   # 24
+
+idade_em_dias = (date.today() - aniversario).days
 print(idade_em_dias)
-
-
-

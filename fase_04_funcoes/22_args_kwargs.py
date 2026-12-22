@@ -17,7 +17,7 @@ print(somar_tudo(1, 2, 3, 4, 5))     # 15
 print(somar_tudo(10))   # 10
 print(somar_tudo())    # 0 → args é tupla vazia
 
-# Iterado sobre args
+# Iterando sobre args
 def apresentar(*nomes):
     for nome in nomes:
         print(f"Olá, {nome}!")
@@ -143,4 +143,10 @@ def medir_tempo(funcao):
         print(f"{funcao.__name__} levou {fim - inicio:.4f}s")
         return resultado
     return wrapper
+
+@medir_tempo
+def somar_ate(n):
+    return sum(range(n))
+
+print(somar_ate(1_000_000))
 

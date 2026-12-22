@@ -73,7 +73,7 @@ class ContaBancaria:
 conta = ContaBancaria("Miguel", 5000)
 conta.depositar(500)
 conta.sacar(200)
-conta.sacar(5000) # saldo insuficiente
+conta.sacar(6000)   # saldo fica -700! Nada impede isso ainda (ver encapsulamento)
 
 # Verificando o tipo do objeto
 print(type(conta))     # <class '__main__.ContaBancaria'>

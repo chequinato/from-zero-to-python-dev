@@ -58,6 +58,7 @@ def configurar_logging_avancado():
     """Configura logging avançado com handlers"""
     logger = logging.getLogger(__name__)
     logger.setLevel(logging.DEBUG)
+    logger.propagate = False  # não repassa ao logger raiz (evita mensagem duplicada)
     
     # Formatter personalizado
     formatter = logging.Formatter(
@@ -71,7 +72,7 @@ def configurar_logging_avancado():
     console_handler.setFormatter(formatter)
     
     # Handler para arquivo
-    file_handler = logging.FileHandler('app.log')
+    file_handler = logging.FileHandler('app.log', encoding='utf-8')
     file_handler.setLevel(logging.DEBUG)
     file_handler.setFormatter(formatter)
     

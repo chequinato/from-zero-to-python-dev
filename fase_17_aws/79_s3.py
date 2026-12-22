@@ -17,7 +17,8 @@ s3_resource = boto3.resource('s3')
 def create_bucket(bucket_name, region=None):
     """Cria um novo bucket S3"""
     try:
-        if region:
+        # us-east-1 é o padrão e NÃO aceita LocationConstraint
+        if region and region != 'us-east-1':
             location = {'LocationConstraint': region}
             s3_client.create_bucket(
                 Bucket=bucket_name,
@@ -181,7 +182,7 @@ def get_object_versions(bucket_name, object_name):
     except ClientError as e:
         print(f"Erro ao listar versões: {e}")
 
-# ==================== ENCRYPTATION ====================
+# ==================== CRIPTOGRAFIA ====================
 
 def enable_encryption(bucket_name):
     """Habilita criptografia padrão em um bucket"""
@@ -213,7 +214,7 @@ def set_lifecycle_rule(bucket_name, rule_id, prefix, days):
                 'Rules': [
                     {
                         'ID': rule_id,
-                        'Prefix': prefix,
+                        'Filter': {'Prefix': prefix},
                         'Status': 'Enabled',
                         'Expiration': {'Days': days}
                     }

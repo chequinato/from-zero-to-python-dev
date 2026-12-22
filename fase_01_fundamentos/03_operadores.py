@@ -10,7 +10,7 @@ print(10 // 3)  # 3  → divisão inteira (descarta decimal)
 print(10 % 3)   # 1  → resto da divisão (módulo)
 print(10 ** 3)  # 1000 → potência
 
-# Diferenças importantes entre / e //:
+# Atribuição composta (opera e já guarda o resultado na variável)
 contador = 10
 
 contador += 5   # contador = contador + 5

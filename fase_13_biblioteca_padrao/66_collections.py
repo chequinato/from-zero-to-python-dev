@@ -10,14 +10,14 @@ Muito usado quando o dict/list puro fica "curto" pro que você precisa.
 
 # Contar elementos
 
-from collections import Counter, defaultdict, namedtuple, OrderedDict
+from collections import Counter, defaultdict, namedtuple, OrderedDict, deque
 
 palavras = ["python", "sql", "python", "aws", "sql", "python"]
 contagem = Counter(palavras)
 print(contagem) # Counter({'python': 3, 'sql': 2, 'aws': 1})
 
 print(contagem.most_common(2)) # [('python', 3), ('sql', 2)] → os 2 mais comuns
-print(contagem["aws"])  # 3... não, 1 (retorna a contagem daquela chave)
+print(contagem["aws"])  # 1 → contagem daquela chave
 
 # Dicionário com valor padrão automático
 
@@ -46,7 +46,7 @@ print(u1[0])     # Miguel → índice ainda funciona
 od = OrderedDict()
 od["a"] = 1
 od["b"] = 2
-print(od) # OrderedDict([('a', 1), ('b', 2)])
+print(od) # OrderedDict({'a': 1, 'b': 2}) (até o Python 3.11: OrderedDict([('a', 1), ('b', 2)]))
 
 
 # deque -  fila/pilha eficiente nas duas pontas
@@ -58,3 +58,4 @@ print(fila)  # deque([0, 1, 2, 3, 4])
 
 fila.pop() # remove do fim
 fila.popleft() # remove do início
+print(fila)  # deque([1, 2, 3])

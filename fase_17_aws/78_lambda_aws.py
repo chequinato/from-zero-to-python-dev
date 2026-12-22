@@ -14,7 +14,7 @@ lambda_client = boto3.client('lambda')
 
 # ==================== CRIAR FUNÇÃO LAMBDA ====================
 
-def create_lambda_function(function_name, role_arn, handler_code, runtime='python3.9'):
+def create_lambda_function(function_name, role_arn, handler_code, runtime='python3.13'):
     """Cria uma nova função Lambda"""
     try:
         response = lambda_client.create_function(
@@ -158,10 +158,14 @@ def attach_layer_to_function(function_name, layer_arn):
 
 # ==================== EVENT SOURCES ====================
 
-def add_s3_trigger(function_name, bucket_name, events=['s3:ObjectCreated:*']):
+def add_s3_trigger(function_name, bucket_name, events=None):
     """Adiciona um trigger S3 à função Lambda"""
     try:
+        if events is None:   # evita valor padrão mutável
+            events = ['s3:ObjectCreated:*']
+        
         # Isso requer permissões S3 e Lambda
+        # Troque a região e o número da conta (123456789012) pelos seus
         s3_client = boto3.client('s3')
         
         notification_config = {
@@ -231,8 +235,8 @@ def lambda_handler(event, context):
     print("Evento recebido:", json.dumps(event))
     
     # Contexto contém informações sobre a invocação
-    print("Request ID:", context.request_id)
-    print("Função ARN:", context.function_name)
+    print("Request ID:", context.aws_request_id)
+    print("Função ARN:", context.invoked_function_arn)
     
     # Processamento
     result = {

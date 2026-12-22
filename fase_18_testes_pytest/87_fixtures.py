@@ -101,7 +101,7 @@ def test_usando_nome_customizado(lista_customizada):
     """Teste usando fixture com nome customizado"""
     assert len(lista_customizada) == 3
 
-# ==================== FIXTURES ENCadeADAS ====================
+# ==================== FIXTURES ENCADEADAS ====================
 
 @pytest.fixture
 def usuario():

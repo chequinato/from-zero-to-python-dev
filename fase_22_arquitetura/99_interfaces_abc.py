@@ -204,7 +204,7 @@ MELHORES PRÁTICAS PARA ABC:
 1. Use ABC para definir contratos claros
 2. Documente o que cada método abstrato deve fazer
 3. Use @abstractmethod para métodos obrigatórios
-4. Use @abstractproperty para properties obrigatórias
+4. Use @property + @abstractmethod para properties obrigatórias (@abstractproperty é obsoleto)
 5. Misture métodos concretos e abstratos quando apropriado
 6. Use isinstance() para verificar implementações
 7. Implemente __subclasshook__ para verificação customizada

@@ -39,7 +39,7 @@
 
 print(f"__name__ deste arquivo: {__name__}")
 # Se rodar diretamente → __main__
-# Se importar           → 63_name_main
+# Se importar           → 51_name_main
 
 # PADRÕES DE USO
 
@@ -98,7 +98,7 @@ if __name__ == "__main__":
     print(relatorio)
 
 # Quando importado, só as funções ficam disponíveis:
-# from 63_name_main import processar_dados, gerar_relatorio
+# from 51_name_main import processar_dados, gerar_relatorio
 
 # ESTRUTURA PROFISSIONAL
 

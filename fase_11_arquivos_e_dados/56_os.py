@@ -1,57 +1,75 @@
-
-
 '''
-
 O módulo os é a interface do Python com o sistema operacional - navegar em pastas,
 criar diretórios, renomear arquivos, ler variáveis de ambiente...
 
+Para caminhos e arquivos, prefira o pathlib (arquivo anterior).
+O os continua muito usado para variáveis de ambiente.
 '''
 
 import os
 
-# Lendo uma variável de ambiente
-valor = os.getenv("HOME")
+# Variáveis de ambiente
+
+valor = os.getenv("PATH")
 print(valor)
 
 # Com valor padrão se não existir
-ambiente =  os.getenv("AMBIENTE", "desenvolvimento")
-print(ambiente)
+ambiente = os.getenv("AMBIENTE", "desenvolvimento")
+print(ambiente)   # desenvolvimento
 
-# Todas as variáveis de ambiente
-print(os.environ) # dicionário com tudo
-print(os.environ.get("HOME")) # acesso direto (erro se não existir)
+# os.environ → "dicionário" com todas as variáveis
+print(len(os.environ))               # quantas existem
+print(os.environ.get("NAO_EXISTE"))  # None → .get() não dá erro
+# os.environ["NAO_EXISTE"]           # KeyError → acesso direto dá erro
 
-# Usando AWS, por exemplo:
-
+# Uso real: configuração de aplicação
 AWS_BUCKET = os.getenv("AWS_BUCKET_NAME")
 DB_HOST = os.getenv("DB_HOST", "localhost")
 DB_USER = os.getenv("DB_USER", "root")
-DEBUG = os.getenv("DEBUG", "False").lower() == "true"
+DEBUG = os.getenv("DEBUG", "False").lower() == "true"   # env é sempre texto!
+
+# Criando pastas
+
+# Tudo dentro de uma pasta de exemplo (está no .gitignore)
+PASTA = "arquivos_exemplo"
+os.makedirs(PASTA, exist_ok=True)   # cria (e as pastas do meio, se precisar)
+
+# os.mkdir() cria UMA pasta e dá FileExistsError se ela já existir
+pasta_nova = os.path.join(PASTA, "pasta_nova")
+if not os.path.exists(pasta_nova):
+    os.mkdir(pasta_nova)
 
 # Navegação de pastas
 
-print(os.getcwd()) # pasta atual
-os.chdir("outra pasta") # muda de pasta
-print(os.listdir(".")) # lista arquivos e pastas do diretório atual
+pasta_original = os.getcwd()   # getcwd = pasta atual
+print(pasta_original)
 
-# Criando e removendo
+os.chdir(PASTA)          # entra na pasta
+print(os.listdir("."))   # lista arquivos e pastas daqui
+os.chdir(pasta_original) # volta (sempre volte!)
 
-os.mkdir("nova_pasta") # cria uma pasta
-os.makedirs("a/b/c", exist_ok=True) # cria subpastas de uma vez
-os.rename("antigo.txt", "novo.txt") # renomeia arquivo
-os.remove("arquivo.txt") # deleta arquivo
-os.rmdir("pasta_vazia") # deleta pasta vazia
+# Renomeando e removendo
 
-# os.path (legado)
+antigo = os.path.join(PASTA, "antigo.txt")
+novo = os.path.join(PASTA, "novo.txt")
 
-caminho = os.path("pasta", "arquivo.txt") # monta caminho
-print(os.path.exists("arquivo.txt")) # True ou False
-print(os.path.basename("/pasta/arquivo.txt"))    # arquivo.txt
-print(os.path.dirname("/pasta/arquivo.txt")) # /pasta
-print(os.path.splitext("arquivo.txt"))  # ('arquivo', '.txt')
+with open(antigo, "w", encoding="utf-8") as arquivo:
+    arquivo.write("teste")
+
+os.replace(antigo, novo)   # renomeia (os.rename dá erro no Windows se o destino existir)
+os.remove(novo)            # deleta ARQUIVO (não vai para a lixeira!)
+os.rmdir(pasta_nova)       # deleta PASTA vazia
+
+# os.path (jeito antigo de lidar com caminhos)
+
+print(os.path.join("pasta", "arquivo.txt"))     # pasta\arquivo.txt (no Linux/Mac usa /)
+print(os.path.exists("arquivo.txt"))            # True ou False
+print(os.path.basename("/pasta/arquivo.txt"))   # arquivo.txt
+print(os.path.dirname("/pasta/arquivo.txt"))    # /pasta
+print(os.path.splitext("arquivo.txt"))          # ('arquivo', '.txt')
 
 # Informações do sistema
 
-print(os.name)  # 'nt' no Windows, 'posix' no Linux/Mac
-print(os.sep) # '/' no Linux, '\' no Windows
-print(os.linesep)  # separador de linha do sistema
+print(os.name)            # 'nt' no Windows, 'posix' no Linux/Mac
+print(os.sep)             # \ no Windows, / no Linux/Mac
+print(repr(os.linesep))   # '\r\n' no Windows, '\n' no Linux/Mac

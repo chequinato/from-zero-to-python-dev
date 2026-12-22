@@ -180,7 +180,7 @@ def create_api_key(key_name, stage_keys=None):
         api_key = response['value']
         
         print(f"API key criada: {api_key}")
-        print("⚠️  Salve esta key agora, pois não será mostrada novamente!")
+        print("⚠️  Trate esta key como senha: não coloque no código nem no Git!")
         
         return api_key
     except ClientError as e:

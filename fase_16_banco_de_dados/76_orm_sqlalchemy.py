@@ -31,7 +31,7 @@ class Produto(Base):
 # a classe Produto é literalmente a tabela produtos do banco, cada column é uma coluna e cada instância vira uma linha
 
 # criando o "engine" e a tabela de verdade
-engine = create_engine('sqlite:///banco.db')  # troca só essa string pra mudar de banco
+engine = create_engine('sqlite:///banco_orm.db')  # troca só essa string pra mudar de banco
 Base.metadata.create_all(engine) # cria a tabela de fato, se não existir
 
 # session - é por ela que você conversa com o banco
@@ -44,24 +44,27 @@ novo_produto = Produto(nome="Mouse", preco=70, estoque=30)
 sessao.add(novo_produto)
 sessao.commit()
 
-print(novo_produto.id)  # o id já vem preenchido depois do commit
+id_produto = novo_produto.id
+print(id_produto)  # o id já vem preenchido depois do commit
 
 # read
 todos = sessao.query(Produto).all()
-print(todos) # [Produto(id=1, nome='Mouse', preco=70)]
+print(todos) # [Produto(id=1, nome='Mouse', preco=70.0)]
 
-um = sessao.query(Produto).filter_by(id=1).first()
+um = sessao.query(Produto).filter_by(id=id_produto).first()
 print(um)
 
 caros = sessao.query(Produto).filter(Produto.preco > 100).all()
+print(caros) # [] → o mouse custa 70
 
 # update
-produto = sessao.query(Produto).filter_by(id=1).first()
+produto = sessao.query(Produto).filter_by(id=id_produto).first()
 produto.estoque = 25
 sessao.commit()  # o SQLAlchemy detecta a mudança no objeto e gera o UPDATE sozinho
 
 # delete
-produto = sessao.query(Produto).filter_by(id=1).first()
+produto = sessao.query(Produto).filter_by(id=id_produto).first()
 sessao.delete(produto)
 sessao.commit()
 
+sessao.close() # sempre feche a sessão no final

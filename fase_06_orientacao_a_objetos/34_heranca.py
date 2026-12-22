@@ -1,37 +1,5 @@
 
-# Heranca em Python
-
-# LEMBRETE: HERANCA MULTIPLA
-# Python permite herdar de MAIS DE UMA classe ao mesmo tempo.
-# Isso se chama heranca multipla e aparece em codigo real (ex: Mixins).
-#
-# Exemplo:
-#
-# class Logavel:
-#     def log(self):
-#         print(f"[LOG] {self}")
-#
-# class Serializable:
-#     def to_dict(self):
-#         return self.__dict__
-#
-# class Usuario(Logavel, Serializable):
-#     def __init__(self, nome):
-#         self.nome = nome
-#
-# u = Usuario("Miguel")
-# u.log()           # herdado de Logavel
-# u.to_dict()       # herdado de Serializable
-#
-# MRO (Method Resolution Order):
-# Quando duas classes pai tem o mesmo metodo, Python usa o MRO pra decidir
-# qual executar. Voce pode ver a ordem com:
-#   print(Usuario.__mro__)
-#   # (<class 'Usuario'>, <class 'Logavel'>, <class 'Serializable'>, <class 'object'>)
-#
-# A ordem e: da esquerda pra direita, na ordem que voce escreveu na heranca.
-
-# HERANÇA
+# Herança em Python
 
 # Herança permite que uma classe (filha) reaproveite
 # atributos e métodos de outra classe (pai)
@@ -128,10 +96,10 @@ class CarroEletrico(Carro):
     def carregar(self):
         print(f"{self.marca} {self.modelo} carregando bateria")
 
-tesla = CarroEletrico("Tesla", 500, "Ford")
+tesla = CarroEletrico("Tesla", "Model 3", 500)
 tesla.mover()
 tesla.carregar()
-print(tesla.marca, tesla.modelo, tesla.autonomia)
+print(tesla.marca, tesla.modelo, tesla.autonomia)   # Tesla Model 3 500
 
 # Herança Múltipla
 class Nadador:
@@ -152,6 +120,26 @@ atleta.correr()   # Correndo...
 # Ordem de resolução de métodos (MRO)
 print(Atleta.__mro__)
 # (Atleta, Nadador, Corredor, object)
+# Se dois pais têm o mesmo método, vale a ordem do MRO:
+# da esquerda para a direita, como foi escrito na herança.
+
+# Mixins → uso real de herança múltipla
+# Classes pequenas que só "encaixam" uma habilidade em outra classe
+class Logavel:
+    def log(self):
+        print(f"[LOG] {self.to_dict()}")
+
+class Serializavel:
+    def to_dict(self):
+        return self.__dict__
+
+class Usuario(Logavel, Serializavel):
+    def __init__(self, nome):
+        self.nome = nome
+
+usuario = Usuario("Miguel")
+usuario.log()             # [LOG] {'nome': 'Miguel'} → herdado de Logavel
+print(usuario.to_dict())  # {'nome': 'Miguel'}       → herdado de Serializavel
 
 # Quando usar herança
 

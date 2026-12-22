@@ -53,7 +53,7 @@ if not usuario:        # também funciona, mas pega outros Falsy
 # Exemplo prático
 
 # Verificando se string tem conteúdo
-nome = input("Nome: ") if False else ""   # simulando input vazio
+nome = ""   # simulando um input() que o usuário deixou vazio
 if not nome:
     print("Nome obrigatório")
 
@@ -92,7 +92,8 @@ elif estoque == 0:
 # False e 0 são iguais
 print(False == 0)   # True
 print(True == 1)    # True
-print(False is 0)   # False → tipos diferentes!
+zero = 0
+print(False is zero)   # False → valores iguais, mas objetos diferentes!
 
 # Lista com False é Truthy
 flags = [False, False, False]

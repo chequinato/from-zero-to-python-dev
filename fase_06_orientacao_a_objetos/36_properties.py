@@ -7,11 +7,11 @@
 # Sem property (problema)
 
 class TermometroSemProperty:
-    def __init__(self, celcius=0):
-        self.celcius = celcius
+    def __init__(self, celsius=0):
+        self.celsius = celsius
 
 t = TermometroSemProperty(25)
-t.celcius = -500 # # nenhuma validação, aceita qualquer coisa
+t.celsius = -500 # nenhuma validação, aceita qualquer coisa
 
 # Com property
 class Termometro:
@@ -50,7 +50,7 @@ except ValueError as e:
 class Produto:
     def __init__(self, nome, preco):
         self._nome = nome
-        self._preco = preco # já passa pelo setter aqui
+        self.preco = preco   # sem _ → já passa pelo setter aqui
 
     @property
     def preco(self):
@@ -73,23 +73,23 @@ try:
 except ValueError as e:
     print(e)   # Preço não pode ser negativo
 
-# Property somente leitur (read-only)
+# Property somente leitura (read-only)
 
 class Circulo:
-    def __int__(self, raio):
+    def __init__(self, raio):
         self._raio = raio
 
     @property
     def area(self):
-        return 3.14159 * self.raio ** 2
+        return 3.14159 * self._raio ** 2
 
     @property
     def perimetro(self):
-        return 2 * 3.14159 * self.raio
+        return 2 * 3.14159 * self._raio
 
 circulo = Circulo(5)
-print(circulo.area)
-print(circulo.perimetro)
+print(circulo.area)        # 78.53975
+print(circulo.perimetro)   # 31.4159
 
 # circulo.area = 100   # AttributeError — sem setter, não pode atribuir
 

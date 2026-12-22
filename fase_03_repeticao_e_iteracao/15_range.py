@@ -6,9 +6,7 @@
 # range(start, stop)
 # range(start, stop, step)
 
-# range (stop) - de 0 até stop-1
-
-# --- range(stop) → de 0 até stop-1 ---
+# range(stop) → de 0 até stop-1
 for i in range(5):
     print(i)  # 0 1 2 3 4
 
@@ -30,7 +28,7 @@ for i in range(10, 0, -1):
 for i in range(5, -1, -1):
     print(i)  # 5 4 3 2 1 0
 
-# Range não é só lista mas pode virar uma
+# Range não é uma lista, mas pode virar uma
 
 sequencia = range(10)
 print(sequencia)

@@ -3,9 +3,16 @@
 """
 Pydantic é uma biblioteca de validação de dados que usa type hints
 para validar e converter dados automaticamente.
+
+Instalação: pip install "pydantic[email]"
+
+Este arquivo usa o Pydantic v2. Em código antigo (v1) você vai ver:
+- @validator      → hoje é @field_validator
+- objeto.dict()   → hoje é objeto.model_dump()
+- objeto.json()   → hoje é objeto.model_dump_json()
 """
 
-from pydantic import BaseModel, Field, validator, EmailStr, HttpUrl
+from pydantic import BaseModel, Field, field_validator, EmailStr, HttpUrl
 from typing import Optional, List
 from datetime import datetime
 
@@ -20,15 +27,15 @@ class Usuario(BaseModel):
 # Criar instância
 usuario = Usuario(nome="João", idade=30, email="joao@example.com")
 print(usuario)
-print(usuario.json())
-print(usuario.dict())
+print(usuario.model_dump_json())
+print(usuario.model_dump())
 
 # ==================== VALIDAÇÃO AUTOMÁTICA ====================
 
 class Produto(BaseModel):
     """Modelo com validação automática"""
     nome: str
-    preco: float
+    preco: float = Field(gt=0)  # gt = greater than
     estoque: int = Field(default=0, ge=0)  # ge = greater or equal
 
 try:
@@ -65,7 +72,8 @@ class Pessoa(BaseModel):
     nome: str
     idade: int
     
-    @validator('idade')
+    @field_validator('idade')
+    @classmethod
     def validar_idade(cls, v):
         """Valida que idade é positiva e razoável"""
         if v < 0:
@@ -74,7 +82,8 @@ class Pessoa(BaseModel):
             raise ValueError('Idade inválida')
         return v
     
-    @validator('nome')
+    @field_validator('nome')
+    @classmethod
     def validar_nome(cls, v):
         """Valida que nome não está vazio"""
         if not v or len(v.strip()) == 0:
@@ -185,8 +194,8 @@ if __name__ == "__main__":
     # Exemplos básicos
     usuario = Usuario(nome="João", idade=30)
     print(f"Usuário: {usuario}")
-    print(f"JSON: {usuario.json()}")
-    print(f"Dict: {usuario.dict()}")
+    print(f"JSON: {usuario.model_dump_json()}")
+    print(f"Dict: {usuario.model_dump()}")
     
     # Exemplo de validação
     try:

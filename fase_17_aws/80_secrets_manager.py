@@ -155,9 +155,9 @@ def example_database_credentials():
 def example_api_keys():
     """Exemplo de chaves de API"""
     api_keys = {
-        "api_key": "sk_live_1234567890abcdef",
-        "api_secret": "sk_secret_1234567890abcdef",
-        "webhook_secret": "whsec_1234567890abcdef"
+        "api_key": "sua-api-key-aqui",
+        "api_secret": "seu-api-secret-aqui",
+        "webhook_secret": "seu-webhook-secret-aqui"
     }
     return api_keys
 

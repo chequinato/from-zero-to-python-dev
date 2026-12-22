@@ -16,8 +16,7 @@ class Funcionario:
 
 f1 = Funcionario("Miguel", 5000)
 f2 = Funcionario("Ana", 6000)
-print(f1)
-print(f2)
+print(f1)           # <__main__.Funcionario object at 0x...> → falta __repr__ (ver dunder methods)
 print(f1.empresa)   # TechCorp → atributo de classe
 print(f2.empresa)   # TechCorp → mesmo valor para todos
 

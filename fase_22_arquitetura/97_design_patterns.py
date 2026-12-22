@@ -184,11 +184,11 @@ class EstrategiaOrdenacao:
     def ordenar(self, lista: list) -> list:
         pass
 
-class OrdenacaoBubbleSort(EstrategiaOrdenacao):
+class OrdenacaoCrescente(EstrategiaOrdenacao):
     def ordenar(self, lista: list) -> list:
         return sorted(lista)
 
-class OrdenacaoQuickSort(EstrategiaOrdenacao):
+class OrdenacaoDecrescente(EstrategiaOrdenacao):
     def ordenar(self, lista: list) -> list:
         return sorted(lista, reverse=True)
 
@@ -281,5 +281,21 @@ if __name__ == "__main__":
     
     # Strategy
     print("\n--- Strategy ---")
-    contexto = Contexto(OrdenacaoBubbleSort())
+    contexto = Contexto(OrdenacaoCrescente())
     print(contexto.ordenar_lista([3, 1, 4, 1, 5]))
+    contexto.estrategia = OrdenacaoDecrescente()  # troca o algoritmo em tempo de execução
+    print(contexto.ordenar_lista([3, 1, 4, 1, 5]))
+
+    # Adapter
+    print("\n--- Adapter ---")
+    Adapter(SistemaLegado()).processar_dados({"id": 1})
+
+    # Decorator
+    print("\n--- Decorator ---")
+    print(DecoratorB(DecoratorA(ComponenteConcreto())).operacao())
+
+    # Command
+    print("\n--- Command ---")
+    invoker = Invoker()
+    invoker.adicionar_comando(CommandConcreto(Receiver()))
+    invoker.executar_comandos()

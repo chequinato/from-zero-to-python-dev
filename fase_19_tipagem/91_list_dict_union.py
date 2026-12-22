@@ -44,7 +44,7 @@ def contar_frequencia(texto: str) -> Dict[str, int]:
     return frequencia
 
 def agrupar_por_paridade(numeros: List[int]) -> Dict[str, List[int]]:
-    """Agrupa_numbers por paridade"""
+    """Agrupa números por paridade"""
     return {
         "pares": [n for n in numeros if n % 2 == 0],
         "impares": [n for n in numeros if n % 2 != 0]
@@ -152,8 +152,12 @@ def processar_tupla(dados: Tuple[str, int, float]) -> str:
 
 from typing import Tuple
 
-def processar_varios(*args: Tuple[int, ...]) -> int:
-    """Processa múltiplos inteiros"""
+def somar_tupla(numeros: Tuple[int, ...]) -> int:
+    """Tuple[int, ...] = tupla de inteiros de qualquer tamanho"""
+    return sum(numeros)
+
+def processar_varios(*args: int) -> int:
+    """Em *args você anota o tipo de CADA item, não da tupla"""
     return sum(args)
 
 # ==================== TYPE ALIASES COMPLEXOS ====================
@@ -181,9 +185,9 @@ MELHORES PRÁTICAS PARA LIST, DICT E UNION:
 1. Use type aliases para tipos complexos e reutilizáveis
 2. Seja específico com tipos de coleções
 3. Use Union apenas quando realmente necessário
-4. Prefira Optional em vez de Union[T, None]
+4. Prefira Optional[T] (ou T | None no 3.10+) a Union[T, None]
 5. Documente tipos complexos com comentários
-6. Use List/Tuple em vez de list quando precisar de tipagem
+6. No Python 3.9+ prefira list[int]/dict[str, int] (nativos) a List/Dict do typing
 7. Evite Union muito amplos como Union[Any, ...]
 8. Considere usar Protocol para interfaces complexas
 9. Use mypy para verificar tipos de coleções

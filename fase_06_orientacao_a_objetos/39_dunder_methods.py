@@ -91,12 +91,15 @@ class Produto:
     def __gt__(self, outro):   # greater than (>)
         return self.preco > outro.preco
 
+    def __repr__(self):
+        return f"Produto('{self.nome}', {self.preco})"
+
 p1 = Produto("Mouse", 150)
 p2 = Produto("Notebook", 3500)
 
 print(p1 < p2)    # True  → usa __lt__
 print(p1 > p2)    # False → usa __gt__
-print(sorted([p2, p1], key=lambda p: p.preco))  # ordenação manual ainda funciona
+print(sorted([p2, p1]))  # [Produto('Mouse', 150), Produto('Notebook', 3500)] → sorted() usa __lt__
 
 # __add__ (sobrecarga de operadores)
 

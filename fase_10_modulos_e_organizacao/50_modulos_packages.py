@@ -124,11 +124,12 @@
 import math
 
 print(math.__name__)   # math → nome do módulo
-print(math.__file__)   # caminho do arquivo .py
 print(dir(math))       # lista tudo que o módulo oferece
 
 # Descobrindo o que um módulo tem
 import json
+print(json.__file__)   # caminho do arquivo .py (módulos built-in em C, como math, podem não ter)
+
 atributos = [a for a in dir(json) if not a.startswith("_")]
 print(atributos)   # ['JSONDecodeError', 'JSONDecoder', 'dumps', 'loads'...]
 
@@ -137,6 +138,5 @@ print(atributos)   # ['JSONDecodeError', 'JSONDecoder', 'dumps', 'loads'...]
 # Python cacheia módulos no sys.modules
 # Se modificar o arquivo, precisa recarregar
 import importlib
-import math
 
-importlib.reload(math)   # força recarregar (raro na prática)
+importlib.reload(json)   # força recarregar (raro na prática)

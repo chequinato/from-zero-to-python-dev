@@ -35,13 +35,13 @@ print(maiusculos)  # ['MIGUEL', 'JOÃO', 'ANA']
 
 # [expressão for item in iterável if condição]
 pares = [x for x in numeros if x % 2 == 0]
-print(pares) # Apenas pares
+print(pares)  # [2, 4]
 
 impares = [x for x in numeros if x % 2 != 0]
-print(impares)
+print(impares)  # [1, 3, 5]
 
 maiores_que_5 = [x for x in numeros if x > 5]
-print(maiores_que_5)
+print(maiores_que_5)  # [] → nenhum número da lista é maior que 5
 
 # Filtrando strings
 palavras = ["Python", "", "é", "", "incrível", ""]
@@ -58,13 +58,13 @@ print(validos)  # [1, 2, 3]
 # [valor_se_true if condição else valor_se_false for item in iterável]
 numeros = [1, 2, 3, 4, 5, 6]
 
-paridae = ["par" if x % 2 == 0 else "impar" for x in numeros]
-print(paridae) # ['ímpar', 'par', 'ímpar', 'par', 'ímpar', 'par']
+paridade = ["par" if x % 2 == 0 else "ímpar" for x in numeros]
+print(paridade) # ['ímpar', 'par', 'ímpar', 'par', 'ímpar', 'par']
 
 # Substituindo None por padrão
 dados = [10, None, 20, None, 30]
 limpos = [x if x is not None else 0 for x in dados]
-print(limpos)
+print(limpos)  # [10, 0, 20, 0, 30]
 
 # Aninhada
 

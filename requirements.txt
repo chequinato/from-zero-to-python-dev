@@ -1,0 +1,9 @@
+# Bibliotecas externas usadas nos exemplos (as fases 01 a 11 não precisam de nenhuma)
+python-dotenv      # fase 12
+requests           # fases 14 e 18
+aiohttp            # fase 15
+sqlalchemy         # fase 16
+boto3              # fase 17
+pytest             # fase 18
+mypy               # fase 19
+pydantic[email]    # fase 19

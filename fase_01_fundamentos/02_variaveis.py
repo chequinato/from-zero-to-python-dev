@@ -36,7 +36,7 @@ print(largura, altura, profundidade)
 # Constantes
 # Python não tem constante de verdade, mas a convenção é MAIÚSCULAS
 
-NOME_EMPRESA = ("AWS Corp")
+NOME_EMPRESA = "AWS Corp"
 MAX_USUARIOS = 1000
 PI = 3.14159
 
@@ -45,7 +45,7 @@ print(MAX_USUARIOS)
 print(PI)
 
 # Boas práticas de nomenclatura
-#snake_case → padrão Python
+# snake_case → padrão Python
 nome_completo = "Miguel Chequinato"
 print(nome_completo)
 
@@ -68,7 +68,12 @@ __variavel_privada = "privada na classe"  # veremos em OOP
 temporario = "Só preciso por um momento"
 print(temporario)
 del temporario
-print(temporario) # Erro de "is not defined"
+
+# Depois do del a variável não existe mais → NameError
+try:
+    print(temporario)
+except NameError as erro:
+    print(erro)  # name 'temporario' is not defined
 
 
 

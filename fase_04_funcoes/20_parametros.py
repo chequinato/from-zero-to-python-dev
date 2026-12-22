@@ -19,7 +19,7 @@ apresentar(cidade="Jundiaí", nome="Miguel", idade=30)
 # Misturando posicionais e nomeados
 # Posicionais SEMPRE antes dos nomeados
 
-apresentar(cidade="Jundiaí", nome="Miguel", idade=30) # Correto
+apresentar("Miguel", idade=30, cidade="Jundiaí")   # correto
 
 # apresentar(nome="Miguel", 30, "Jundiaí")    # SyntaxError
 
@@ -74,15 +74,13 @@ def registrar_errado(chave, valor, dados={}):
 # Parâmetros somente posicionais (/)
 # O / indica que tudo antes dele só pode ser passado por posição
 
-def potencia (base, expoente):
+def potencia(base, expoente, /):
     return base ** expoente
 
-print(potencia(1, 2)) # Correto
+print(potencia(2, 10))   # 1024 → correto
 # print(potencia(base=2, expoente=10))  # TypeError
 
 # Parâmetros somente nomeados (*)
-# O * indica que tudo depois dele só pode ser passado por nome
-
 # O * indica que tudo depois dele só pode ser passado por nome
 def criar_relatorio(titulo, *, formato="pdf", paginas=1):
     return f"{titulo} | formato: {formato} | páginas: {paginas}"
@@ -114,4 +112,7 @@ def enviar_email(destinatario, assunto, corpo, copia=None,
     print(f"Prioridade: {prioridade}")
     if copia:
         print(f"Cópia: {copia}")
+
+enviar_email("ana@email.com", "Bem-vinda", "Olá!")   # usa os padrões
+enviar_email("ana@email.com", "Relatório", "Segue anexo", copia="chefe@email.com", prioridade="alta")
 

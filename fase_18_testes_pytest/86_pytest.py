@@ -182,11 +182,14 @@ def test_aviso():
 
 # ==================== HOOKS ====================
 
+# ATENÇÃO: hooks só funcionam dentro de um arquivo chamado conftest.py.
+# Aqui eles estão só como exemplo e NÃO são executados.
+
 def pytest_configure(config):
     """Hook executado antes da coleta de testes"""
     print("\nConfigurando pytest...")
 
-def pytest_collection_finish(session):
+def pytest_collection_finish(session):  # precisa estar no conftest.py
     """Hook executado após coleta de testes"""
     print(f"\nColetados {len(session.items)} testes")
 

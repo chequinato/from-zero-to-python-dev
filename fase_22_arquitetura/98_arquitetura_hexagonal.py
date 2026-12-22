@@ -23,7 +23,7 @@ class Usuario:
 
 # ==================== PORTOS (INTERFACES) ====================
 
-# Porto Primário (Driven) - Interface para infraestrutura
+# Porto Secundário (Driven) - a aplicação CHAMA a infraestrutura (banco, email...)
 class UsuarioRepositoryPort(ABC):
     """Porto para persistência de usuários"""
     @abstractmethod
@@ -48,7 +48,8 @@ class EmailServicePort(ABC):
     def enviar_email(self, para: str, assunto: str, corpo: str) -> bool:
         pass
 
-# Porto Secundário (Driver) - Interface para aplicação
+# Porto Primário (Driver) - o mundo externo CHAMA a aplicação (API, CLI...)
+# (aqui só como referência: neste exemplo os use cases fazem esse papel)
 class UsuarioServicePort(ABC):
     """Porto para serviços de usuário"""
     @abstractmethod

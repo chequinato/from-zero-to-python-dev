@@ -153,20 +153,15 @@ def send_sms(phone_number, message):
 
 # ==================== EMAIL ====================
 
-def send_email(email, subject, message):
-    """Envia um email"""
-    try:
-        response = sns_client.publish(
-            TopicArn='',
-            Protocol='email',
-            Endpoint=email,
-            Message=message,
-            Subject=subject
-        )
-        print(f"Email enviado! ID: {response['MessageId']}")
-        return response['MessageId']
-    except ClientError as e:
-        print(f"Erro ao enviar email: {e}")
+def send_email(topic_arn, subject, message):
+    """
+    Envia um email para todos os inscritos no tópico.
+
+    O SNS não manda email direto para um endereço: a pessoa precisa
+    assinar o tópico com protocolo 'email' e confirmar a assinatura.
+    Para email avulso, o serviço certo é o AWS SES.
+    """
+    return publish_message(topic_arn, message, subject=subject)
 
 # ==================== PLATFORM APPLICATIONS ====================
 

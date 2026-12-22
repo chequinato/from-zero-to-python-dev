@@ -5,9 +5,11 @@ CloudWatch é um serviço de monitoramento e observabilidade que fornece
 dados e insights operacionais para aplicações e infraestrutura AWS.
 """
 
-import boto3
+import json
 import time
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+
+import boto3
 from botocore.exceptions import ClientError
 
 # Inicializar cliente CloudWatch
@@ -26,7 +28,7 @@ def put_metric(namespace, metric_name, value, dimensions=None, unit='Count'):
                     'MetricName': metric_name,
                     'Value': value,
                     'Unit': unit,
-                    'Timestamp': datetime.utcnow()
+                    'Timestamp': datetime.now(timezone.utc)
                 }
             ]
         }
@@ -42,7 +44,7 @@ def put_metric(namespace, metric_name, value, dimensions=None, unit='Count'):
 def get_metric_statistics(namespace, metric_name, dimensions=None, period=300, statistic='Average'):
     """Obtém estatísticas de uma métrica"""
     try:
-        end_time = datetime.utcnow()
+        end_time = datetime.now(timezone.utc)
         start_time = end_time - timedelta(hours=1)
         
         params = {

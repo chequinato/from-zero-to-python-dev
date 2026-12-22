@@ -222,11 +222,13 @@ mypy src
 
 # Verificar estilo
 flake8 src tests
+```
 """
 
 # ==================== CONFTEST.PY ====================
 
-"""
+# (aspas simples triplas por fora, porque o conteúdo já usa aspas duplas triplas)
+'''
 # tests/conftest.py - Configuração compartilhada de testes
 import pytest
 import os
@@ -252,7 +254,7 @@ def db_session():
     yield session
     session.rollback()
     session.close()
-"""
+'''
 
 # ==================== MELHORES PRÁTICAS ====================
 

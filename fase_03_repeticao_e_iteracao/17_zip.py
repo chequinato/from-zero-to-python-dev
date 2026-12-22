@@ -58,10 +58,10 @@ print(idades)  # (30, 25, 28)
 # Usos práticos
 
 # Comparando duas listas
-esperado = [10, 20, 30, 40]
-resultado = [10, 21, 30, 39]
+esperados = [10, 20, 30, 40]
+resultados = [10, 21, 30, 39]
 
-for i, (esperado, resultado) in enumerate(zip(esperado, resultado)):
+for i, (esperado, resultado) in enumerate(zip(esperados, resultados)):
     if esperado != resultado:
         print(f"Divergência no índice {i}: esperado {esperado}, obtido {resultado}")
 

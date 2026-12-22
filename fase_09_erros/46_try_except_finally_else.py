@@ -89,7 +89,7 @@ def ler_arquivo(caminho):
 
 ler_arquivo("inexistente.txt")
 # Arquivo não encontrado: inexistente.txt
-# Arquivo fechado → finally executou!
+# (o finally também executou, mas não havia arquivo aberto para fechar)
 
 # BLOCO COMPLETO
 

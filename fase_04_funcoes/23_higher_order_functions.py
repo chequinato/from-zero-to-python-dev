@@ -11,7 +11,7 @@
 # Funções como variável
 
 def saudar(nome):
-    return f"Olá {nome}"
+    return f"Olá, {nome}!"
 
 # Atribuindo função a variavel (sem parênteses = sem chamar)
 
@@ -27,7 +27,7 @@ def ao_quadrado(x): return x ** 2
 operacoes = [dobrar, triplicar, ao_quadrado]
 
 for operacao in operacoes:
-    print(f"operacao.__name__ (5) = {operacao(5)}")
+    print(f"{operacao.__name__}(5) = {operacao(5)}")
 
 # Funções que recebem funções
 
@@ -71,12 +71,13 @@ def criar_validador (minimo, maximo):
     return validar
 
 validar_nota = criar_validador(0, 10)
-validar_nota = criar_validador(0, 150)
-validar_nota = criar_validador(0, 100)
+validar_idade = criar_validador(0, 150)
+validar_percentual = criar_validador(0, 100)
 
 print(validar_nota(7.5))   # True
-print(validar_nota(11))   # False
-#print(validar_percentual(110)) # False
+print(validar_nota(11))    # False
+print(validar_idade(30))   # True
+print(validar_percentual(110))  # False
 
 # Sorted Key
 # sorted() aceita função como key para definir critério de ordenação
@@ -91,7 +92,7 @@ pessoas = [
 por_idade = sorted(pessoas, key=lambda p: p["idade"])
 
 for p in por_idade:
-    print(f"idade = {p['idade']} anos")
+    print(f"{p['nome']}: {p['idade']} anos")
 
 # Ordenando por nome
 por_nome = sorted(pessoas, key=lambda p: p["nome"])
@@ -104,7 +105,7 @@ palavras = ["Python", "é", "incrível", "e", "poderoso"]
 por_tamanho = sorted(palavras, key=len)
 print(por_tamanho) #['é', 'e', 'Python', 'incrível', 'poderoso']
 
-# Ordenando po múltiplos critérios
+# Ordenando por múltiplos critérios
 alunos = [
     ("Miguel", 9.0),
     ("João",   7.5),
@@ -128,7 +129,7 @@ precos = [10, 25.5, 100, 3.99]
 formatados = list(map(formatar_preco, precos))
 print(formatados) # ['R$10.00', 'R$25.50', 'R$100.00', 'R$3.99']
 
-# Map com múliplas listas
+# Map com múltiplas listas
 a = [1, 2, 3]
 b = [10, 20, 30]
 

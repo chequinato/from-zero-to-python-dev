@@ -2,12 +2,12 @@
 '''
 
 Status codes são números de 3 dígitos que a API devolve pra dizer o que aconteceu com a requisição.
-Eles são agrupados por faixa — a primeira dezena já te diz a categoria geral.
+Eles são agrupados por faixa — o primeiro dígito já te diz a categoria geral.
 
 '''
 
-# 1xx - informational (requisição recebida, processando
-# 2xx - sucess (deu certo)
+# 1xx - informational (requisição recebida, processando)
+# 2xx - success (deu certo)
 # 3xx - redirection (precisa de mais direcionamento)
 # 4xx - client error (erro do lado de quem fez a requisição)
 # 5xx - server error (erro do lado do servidor)
@@ -34,7 +34,7 @@ Eles são agrupados por faixa — a primeira dezena já te diz a categoria geral
 # Verificando status code na prática:
 import requests
 
-resposta = requests.get("https://api.exemplo.com/usuarios")
+resposta = requests.get("https://jsonplaceholder.typicode.com/users")
 print(resposta.status_code) # 200
 
 if resposta.status_code == 200:
@@ -48,8 +48,14 @@ elif resposta.status_code == 500:
 
 # Atalho útil - ok e raise_for_status
 
-resposta = requests.get("https://api.exemplo.com/usuarios")
-print(resposta.ok) # True se status_code for entre 200-399
+resposta = requests.get("https://jsonplaceholder.typicode.com/users")
+print(resposta.ok) # True se status_code for menor que 400
 
 # Lança uma exceção automaticamente se o status for erro (4xx ou 5xx)
-resposta.raise_for_status()
+resposta = requests.get("https://jsonplaceholder.typicode.com/users/9999") # não existe
+print(resposta.status_code) # 404
+
+try:
+    resposta.raise_for_status()
+except requests.exceptions.HTTPError as erro:
+    print(f"Erro HTTP: {erro}")

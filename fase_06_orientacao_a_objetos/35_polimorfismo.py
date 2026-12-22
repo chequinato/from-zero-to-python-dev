@@ -23,15 +23,15 @@ class Circulo(Forma):
         self.raio = raio
 
     def area(self):
-        raise NotImplementedError("Subclasse deve implementar area()")
+        return 3.14159 * self.raio ** 2
 
 class Triangulo(Forma):
     def __init__(self, base, altura):
-        self.largura = base
+        self.base = base
         self.altura = altura
 
     def area(self):
-        return 3.14159 * self.raio ** 2
+        return self.base * self.altura / 2
 
 # Mesmo método .area(), comportamento diferente para cada forma
 formas = [Retangulo(5, 3), Circulo(4), Triangulo(6, 2)]

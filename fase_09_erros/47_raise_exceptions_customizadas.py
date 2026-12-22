@@ -140,8 +140,14 @@ except Exception:
 # Correto — pelo menos loga
 import logging
 
+def converter(valor):
+    try:
+        return int(valor)
+    except ValueError as e:
+        logging.error(f"Erro inesperado: {e}")
+        raise   # relança para não esconder o problema
+
 try:
-    resultado = int("abc")
-except Exception as e:
-    logging.error(f"Erro inesperado: {e}")
-    raise   # relança para não esconder o problema
+    converter("abc")
+except ValueError:
+    print("Quem chamou ficou sabendo do erro e decide o que fazer")

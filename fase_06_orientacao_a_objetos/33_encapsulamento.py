@@ -1,5 +1,5 @@
 
-# Encpsulamento
+# Encapsulamento
 
 # Controla o acesso aos atributos de uma classe
 # Python não tem encapsulamento "real" (tudo é acessível)
@@ -9,7 +9,7 @@
 
 class Pessoa:
     def __init__(self, nome):
-        self.nome = nome # púlico -> acessível de qualquer lugar
+        self.nome = nome # público → acessível de qualquer lugar
 
 pessoa = Pessoa("Miguel")
 print(pessoa.nome)     #  acesso livre
@@ -46,6 +46,9 @@ class ContaBancariaSegura:
         self.__saldo += valor
 
     def sacar(self, valor):
+        if valor <= 0:
+            print("Valor inválido")
+            return
         if valor > self.__saldo:
             print("Saldo insuficiente")
             return

@@ -70,7 +70,7 @@ def usar_usuario_correto(usuario_id: int) -> str:
 def usar_usuario_incorreto(usuario_id: int) -> str:
     """Não verifica None (erro mypy)"""
     usuario = obter_usuario(usuario_id)
-    return f"Usuário: {usuario}"  # type: ignore
+    return usuario.upper()  # type: ignore  (se vier None → AttributeError)
 
 # ==================== VERIFICAÇÃO DE LISTAS ====================
 
@@ -108,7 +108,8 @@ def chamada_dict_incorreta():
 
 def funcao_com_type_ignore(valor: int) -> str:
     """Função que usa type: ignore para suprimir erro"""
-    # Às vezes necessário quando mypy não consegue inferir
+    # Aqui o ignore é desnecessário (só mostra a sintaxe):
+    # use apenas quando o mypy não consegue inferir o tipo
     return str(valor)  # type: ignore
 
 # ==================== CAST ====================
@@ -125,7 +126,7 @@ def processar_union(valor: int | str) -> int:
 
 # ==================== TYPE GUARDS ====================
 
-from typing import Any
+from typing import Any, TypeGuard  # TypeGuard: Python 3.10+
 
 def is_string(valor: Any) -> TypeGuard[str]:
     """Type guard para verificar se é string"""

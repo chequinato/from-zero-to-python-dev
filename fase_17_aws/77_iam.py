@@ -5,6 +5,8 @@ IAM é o serviço da AWS que gerencia quem pode fazer o quê na sua conta AWS.
 É fundamental para a segurança de qualquer infraestrutura na nuvem.
 """
 
+import json
+
 import boto3
 from botocore.exceptions import ClientError
 
@@ -111,11 +113,11 @@ def attach_policy_to_group(group_name, policy_arn):
 # ==================== POLÍTICAS ====================
 
 def create_policy(policy_name, policy_document):
-    """Cria uma política IAM gerenciada"""
+    """Cria uma política IAM gerenciada (policy_document é um dict)"""
     try:
         response = iam_client.create_policy(
             PolicyName=policy_name,
-            PolicyDocument=policy_document
+            PolicyDocument=json.dumps(policy_document)  # a AWS espera JSON em texto
         )
         print(f"Política {policy_name} criada com sucesso!")
         return response['Policy']
@@ -141,7 +143,7 @@ def create_role(role_name, trust_policy):
     try:
         response = iam_client.create_role(
             RoleName=role_name,
-            AssumeRolePolicyDocument=trust_policy
+            AssumeRolePolicyDocument=json.dumps(trust_policy)  # JSON em texto
         )
         print(f"Role {role_name} criada com sucesso!")
         return response['Role']
@@ -228,9 +230,9 @@ MELHORES PRÁTICAS IAM:
 1. Princípio do menor privilégio: Dê apenas as permissões necessárias
 2. Use grupos em vez de atribuir políticas diretamente a usuários
 3. Use MFA (Multi-Factor Authentication) sempre que possível
-4. Roteie chaves de acesso para usuários, não para roles
+4. Prefira roles (credenciais temporárias) a chaves de acesso fixas
 5. Use roles para aplicações em vez de credenciais hardcoded
-6. Gire regularmente as credenciais
+6. Rotacione regularmente as credenciais
 7. Revogue acesso quando não for mais necessário
 8. Use AWS Organizations para gerenciar múltiplas contas
 9. Monitore com AWS CloudTrail e AWS Config

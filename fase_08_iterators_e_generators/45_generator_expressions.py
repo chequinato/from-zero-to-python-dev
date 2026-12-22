@@ -65,19 +65,18 @@ print(list(resultado))   # [36, 64, 100, 144, 196, 256, 324]
 #                      → quando o conjunto é muito grande
 
 # Exemplos:
-
-# list comprehension — vai usar a lista várias vezes
-nomes = [u["nome"] for u in usuarios]
-print(nomes[0])
-print(len(nomes))
-
-# generator expression — processa uma vez, só precisa do total
 usuarios = [
     {"nome": "Miguel", "ativo": True,  "salario": 5000},
     {"nome": "João",   "ativo": False, "salario": 4000},
     {"nome": "Ana",    "ativo": True,  "salario": 6000},
 ]
 
+# list comprehension — vai usar a lista várias vezes
+nomes = [u["nome"] for u in usuarios]
+print(nomes[0])     # Miguel
+print(len(nomes))   # 3
+
+# generator expression — processa uma vez, só precisa do total
 total_salarios = sum(u["salario"] for u in usuarios if u["ativo"])
 print(total_salarios)   # 11000
 

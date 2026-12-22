@@ -23,7 +23,8 @@ print(2**3)  # 8 → operador nativo, retorna int (mais usado no dia a dia)
 
 print(math.floor(4.7))  # 4 → arredonda pra baixo
 print(math.ceil(4.1)) # 5 -> arredonda pra cima
-print(math.round(4.5)) # 4 → arredondamento "banker's rounding" do Python (não é do math)
+print(round(4.5)) # 4 → round() é built-in, não é do math! Empate (.5) vai para o número PAR mais próximo
+print(round(5.5)) # 6
 
 # Outras funções úteis
 print(math.factorial(5))     # 120 → 5! = 5*4*3*2*1

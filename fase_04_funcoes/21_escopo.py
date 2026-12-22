@@ -82,7 +82,7 @@ def criar_contador():
     total = 0
 
     def incrementar():
-        nonlocal total  # acessa e modifica a variável do escopo a
+        nonlocal total  # acessa e modifica a variável do escopo de fora
         total += 1
         return total
 
@@ -93,7 +93,7 @@ print(contar())  # 1
 print(contar())  # 2
 print(contar())  # 3
 
-# Built-in (LEGB - E)
+# Built-in (LEGB - B)
 
 # Python tem funções built-in disponíveis em qualquer escopo
 print(len([1, 2, 3]))   # len é built-in

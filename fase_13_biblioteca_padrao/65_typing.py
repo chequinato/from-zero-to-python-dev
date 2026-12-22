@@ -34,7 +34,7 @@ coordenada: tuple[float, float] = (10.5, 20.3)
 
 # Optional e Union - quando o valor pode ser de mais de um tipo
 
-def buscar_usuario(id: str) -> Optional[str]:
+def buscar_usuario(id: int) -> Optional[str]:
 
     if id == 1:
         return "Miguel"
