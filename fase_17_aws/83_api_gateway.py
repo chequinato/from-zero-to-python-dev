@@ -1,8 +1,27 @@
-# AWS API Gateway - Gerenciamento de APIs
-
 """
-API Gateway é um serviço totalmente gerenciado que facilita a criação,
-publicação, manutenção, monitoramento e proteção de APIs em qualquer escala.
+FASE 17 | 83 - AWS API GATEWAY
+========================================================================
+
+EM UMA FRASE: A porta de entrada das suas APIs na AWS.
+
+CONCEITO
+  API Gateway é um serviço totalmente gerenciado que facilita a criação,
+  publicação, manutenção, monitoramento e proteção de APIs em qualquer escala.
+
+  Atenção: precisa de credenciais (aws configure) e de uma região definida.
+  As funções que criam ou apagam mexem na sua conta de verdade e podem gerar custo.
+
+NESTE ARQUIVO
+  1. Criar REST API
+  2. Listar APIs
+  3. Criar recurso
+  4. Criar método
+  5. Integrar com Lambda
+  6. Deploy API
+  7. Criar usage plan
+  8. Criar API key
+  9. Deletar API
+  10. Melhores práticas
 """
 
 import boto3
@@ -12,7 +31,10 @@ from botocore.exceptions import ClientError
 # Inicializar cliente API Gateway
 apigateway_client = boto3.client('apigateway')
 
-# ==================== CRIAR REST API ====================
+
+# ----------------------------------------------------------------------
+# 1. Criar REST API
+# ----------------------------------------------------------------------
 
 def create_rest_api(api_name, description=''):
     """Cria uma nova REST API"""
@@ -31,7 +53,10 @@ def create_rest_api(api_name, description=''):
     except ClientError as e:
         print(f"Erro ao criar REST API: {e}")
 
-# ==================== LISTAR APIS ====================
+
+# ----------------------------------------------------------------------
+# 2. Listar APIs
+# ----------------------------------------------------------------------
 
 def list_apis():
     """Lista todas as REST APIs"""
@@ -45,7 +70,10 @@ def list_apis():
     except ClientError as e:
         print(f"Erro ao listar APIs: {e}")
 
-# ==================== CRIAR RECURSO ====================
+
+# ----------------------------------------------------------------------
+# 3. Criar recurso
+# ----------------------------------------------------------------------
 
 def create_resource(api_id, parent_id, resource_path):
     """Cria um novo recurso na API"""
@@ -63,7 +91,10 @@ def create_resource(api_id, parent_id, resource_path):
     except ClientError as e:
         print(f"Erro ao criar recurso: {e}")
 
-# ==================== CRIAR MÉTODO ====================
+
+# ----------------------------------------------------------------------
+# 4. Criar método
+# ----------------------------------------------------------------------
 
 def create_method(api_id, resource_id, http_method, authorization='NONE'):
     """Cria um método HTTP em um recurso"""
@@ -79,7 +110,10 @@ def create_method(api_id, resource_id, http_method, authorization='NONE'):
     except ClientError as e:
         print(f"Erro ao criar método: {e}")
 
-# ==================== INTEGRAR COM LAMBDA ====================
+
+# ----------------------------------------------------------------------
+# 5. Integrar com Lambda
+# ----------------------------------------------------------------------
 
 def integrate_with_lambda(api_id, resource_id, http_method, lambda_arn, region):
     """Integra um método com uma função Lambda"""
@@ -124,7 +158,10 @@ def get_resource_path(api_id, resource_id):
         print(f"Erro ao obter caminho do recurso: {e}")
         return ''
 
-# ==================== DEPLOY API ====================
+
+# ----------------------------------------------------------------------
+# 6. Deploy API
+# ----------------------------------------------------------------------
 
 def deploy_api(api_id, stage_name, stage_description='', description=''):
     """Faz deploy da API para um stage"""
@@ -143,7 +180,10 @@ def deploy_api(api_id, stage_name, stage_description='', description=''):
     except ClientError as e:
         print(f"Erro ao fazer deploy: {e}")
 
-# ==================== CRIAR USAGE PLAN ====================
+
+# ----------------------------------------------------------------------
+# 7. Criar usage plan
+# ----------------------------------------------------------------------
 
 def create_usage_plan(plan_name, api_stages, throttle=None, quota=None):
     """Cria um usage plan para controle de taxa"""
@@ -166,7 +206,10 @@ def create_usage_plan(plan_name, api_stages, throttle=None, quota=None):
     except ClientError as e:
         print(f"Erro ao criar usage plan: {e}")
 
-# ==================== CRIAR API KEY ====================
+
+# ----------------------------------------------------------------------
+# 8. Criar API key
+# ----------------------------------------------------------------------
 
 def create_api_key(key_name, stage_keys=None):
     """Cria uma API key"""
@@ -186,7 +229,10 @@ def create_api_key(key_name, stage_keys=None):
     except ClientError as e:
         print(f"Erro ao criar API key: {e}")
 
-# ==================== DELETAR API ====================
+
+# ----------------------------------------------------------------------
+# 9. Deletar API
+# ----------------------------------------------------------------------
 
 def delete_rest_api(api_id):
     """Deleta uma REST API"""
@@ -196,7 +242,10 @@ def delete_rest_api(api_id):
     except ClientError as e:
         print(f"Erro ao deletar API: {e}")
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 10. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS API GATEWAY:
@@ -225,3 +274,13 @@ if __name__ == "__main__":
     
     # Exemplo de deploy
     # deploy_api(api_id, "prod", "Produção", "Primeiro deploy")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que é um stage?
+# R: Uma versão publicada da API, como dev ou prod.
+#
+# P: O que faz a integração AWS_PROXY?
+# R: Repassa a requisição inteira para a Lambda.

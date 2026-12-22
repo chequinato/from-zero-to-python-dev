@@ -1,11 +1,26 @@
+"""
+FASE 08 | 44 - GENERATORS
+========================================================================
 
-# GENERATORS (yield)
+EM UMA FRASE: Função que entrega um valor por vez usando yield.
 
-# Generator = função que usa yield em vez de return
-# Gera valores um a um, sob demanda (lazy evaluation)
-# Não carrega tudo na memória de uma vez
+CONCEITO
+  Generator = função que usa yield em vez de return
+  Gera valores um a um, sob demanda (lazy evaluation)
+  Não carrega tudo na memória de uma vez
 
-# RETURN vs YIELD
+NESTE ARQUIVO
+  1. Return vs yield
+  2. Como yield funciona
+  3. Generator infinito
+  4. Vantagem: memória
+  5. yield from
+  6. Exemplos reais
+"""
+
+# ----------------------------------------------------------------------
+# 1. Return vs yield
+# ----------------------------------------------------------------------
 
 # Com return → calcula tudo e retorna de uma vez
 def quadrados_lista(n):
@@ -30,8 +45,12 @@ print(next(gen))       # 4
 # Iterando com for (mais comum)
 for valor in quadrados_generator(5):
     print(valor, end=" ")   # 0 1 4 9 16
+print()   # só para pular a linha
 
-# COMO YIELD FUNCIONA
+
+# ----------------------------------------------------------------------
+# 2. Como yield funciona
+# ----------------------------------------------------------------------
 
 def contar():
     print("Início")
@@ -51,7 +70,10 @@ print(next(gen))   # Depois do 2 → 3
 
 # A função PAUSA no yield e RETOMA de onde parou!
 
-# GENERATOR INFINITO
+
+# ----------------------------------------------------------------------
+# 3. Generator infinito
+# ----------------------------------------------------------------------
 
 def contador_infinito(inicio=0, passo=1):
     atual = inicio
@@ -65,8 +87,12 @@ for i, valor in enumerate(gen):
     if i >= 5:
         break
     print(valor, end=" ")   # 0 2 4 6 8
+print()   # só para pular a linha
 
-# VANTAGEM: MEMÓRIA
+
+# ----------------------------------------------------------------------
+# 4. Vantagem: memória
+# ----------------------------------------------------------------------
 
 import sys
 
@@ -81,7 +107,10 @@ print(f"Generator: {sys.getsizeof(gen)} bytes")    # ~200 bytes!
 # Para um arquivo de 10GB, list explode a memória
 # Com generator, processa linha por linha sem problemas
 
-# YIELD FROM
+
+# ----------------------------------------------------------------------
+# 5. yield from
+# ----------------------------------------------------------------------
 
 # Delega para outro generator ou iterável
 def generator_a():
@@ -99,8 +128,12 @@ def combinado():
 
 for valor in combinado():
     print(valor, end=" ")   # 1 2 3 4 5 6 7
+print()   # só para pular a linha
 
-# EXEMPLOS REAIS
+
+# ----------------------------------------------------------------------
+# 6. Exemplos reais
+# ----------------------------------------------------------------------
 
 # Lendo arquivo enorme linha por linha
 def ler_linhas(arquivo):
@@ -145,3 +178,14 @@ pipeline = dobrar(filtrar_positivos(ler_dados()))
 
 for valor in pipeline:
     print(valor, end=" ")   # 20 40 30 16
+print()   # só para pular a linha
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Qual a diferença entre return e yield?
+# R: return encerra a função; yield pausa e depois continua de onde parou.
+#
+# P: Qual a grande vantagem?
+# R: Memória: não precisa ter todos os itens carregados ao mesmo tempo.

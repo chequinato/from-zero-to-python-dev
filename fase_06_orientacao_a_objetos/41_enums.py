@@ -1,19 +1,39 @@
+"""
+FASE 06 | 41 - ENUMS
+========================================================================
 
-# ENUMS EM PYTHON
+EM UMA FRASE: Conjunto fixo de opções com nome.
 
-# Enum = conjunto fixo de valores nomeados e constantes
-# Evita "strings mágicas" espalhadas pelo código
+CONCEITO
+  Enum = conjunto fixo de valores nomeados e constantes
+  Evita "strings mágicas" espalhadas pelo código
+
+NESTE ARQUIVO
+  1. Problema sem enum
+  2. Com enum
+  3. Enum com auto()
+  4. Iterando sobre enum
+  5. Comparando e validando
+  6. Enum em classe (uso real)
+  7. Quando usar enum
+"""
 
 from enum import Enum, auto
 
-# PROBLEMA SEM ENUM
+
+# ----------------------------------------------------------------------
+# 1. Problema sem enum
+# ----------------------------------------------------------------------
 
 # Strings soltas são propensas a erro de digitação
 status = "aprovado"
 if status == "aprovao":   # erro de digitação não detectado!
     print("Aprovado")
 
-# COM ENUM
+
+# ----------------------------------------------------------------------
+# 2. Com enum
+# ----------------------------------------------------------------------
 
 class StatusPedido(Enum):
     PENDENTE = "pendente"
@@ -33,7 +53,10 @@ if pedido_status == StatusPedido.APROVADO:
 # Erro de digitação agora é detectado (não existe o atributo)
 # StatusPedido.APROVAO   # AttributeError
 
-# ENUM COM auto()
+
+# ----------------------------------------------------------------------
+# 3. Enum com auto()
+# ----------------------------------------------------------------------
 
 # auto() gera valores automaticamente (não precisa definir manualmente)
 class Ambiente(Enum):
@@ -45,7 +68,10 @@ print(Ambiente.DEV.value)            # 1
 print(Ambiente.HOMOLOGACAO.value)    # 2
 print(Ambiente.PRODUCAO.value)       # 3
 
-# ITERANDO SOBRE ENUM
+
+# ----------------------------------------------------------------------
+# 4. Iterando sobre enum
+# ----------------------------------------------------------------------
 
 for status in StatusPedido:
     print(status.name, "→", status.value)
@@ -59,7 +85,10 @@ todos_status = [s.value for s in StatusPedido]
 print(todos_status)
 # ['pendente', 'aprovado', 'cancelado', 'entregue']
 
-# COMPARANDO E VALIDANDO
+
+# ----------------------------------------------------------------------
+# 5. Comparando e validando
+# ----------------------------------------------------------------------
 
 def processar_pedido(status: StatusPedido):
     if status == StatusPedido.CANCELADO:
@@ -78,7 +107,10 @@ valor_recebido = "aprovado"
 status_convertido = StatusPedido(valor_recebido)
 print(status_convertido)   # StatusPedido.APROVADO
 
-# ENUM EM CLASSE (uso real)
+
+# ----------------------------------------------------------------------
+# 6. Enum em classe (uso real)
+# ----------------------------------------------------------------------
 
 class TipoOperacao(Enum):
     DEPOSITO = "deposito"
@@ -109,10 +141,23 @@ for t in transacoes:
 depositos = [t for t in transacoes if t.tipo == TipoOperacao.DEPOSITO]
 print(len(depositos))   # 1
 
-# QUANDO USAR ENUM
+
+# ----------------------------------------------------------------------
+# 7. Quando usar enum
+# ----------------------------------------------------------------------
 
 # Status (pendente, aprovado, cancelado)
 # Ambientes (dev, homologação, produção)
 # Tipos de operação (depósito, saque, transferência)
 # Qualquer conjunto fixo e conhecido de opções
 # → evita strings "mágicas" e erros de digitação silenciosos
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Que problema resolve?
+# R: Textos soltos com erro de digitação, que passam despercebidos.
+#
+# P: Como transformar o texto "aprovado" em enum?
+# R: StatusPedido("aprovado")

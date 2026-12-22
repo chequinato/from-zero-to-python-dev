@@ -1,8 +1,29 @@
-# AWS Lambda - Serverless Computing
-
 """
-AWS Lambda é um serviço serverless que executa código em resposta a eventos
-e gerencia automaticamente os recursos de computação.
+FASE 17 | 78 - AWS LAMBDA
+========================================================================
+
+EM UMA FRASE: Roda código sem você cuidar de servidor.
+
+CONCEITO
+  AWS Lambda é um serviço serverless que executa código em resposta a eventos
+  e gerencia automaticamente os recursos de computação.
+
+  Atenção: precisa de credenciais (aws configure) e de uma região definida.
+  As funções que criam ou apagam mexem na sua conta de verdade e podem gerar custo.
+
+NESTE ARQUIVO
+  1. Criar função Lambda
+  2. Invocação
+  3. Listar funções
+  4. Atualizar código
+  5. Configuração
+  6. Variáveis de ambiente
+  7. Layers
+  8. Event sources
+  9. Logs
+  10. Deletar função
+  11. Exemplo de código Lambda
+  12. Melhores práticas
 """
 
 import boto3
@@ -12,7 +33,10 @@ from botocore.exceptions import ClientError
 # Inicializar cliente Lambda
 lambda_client = boto3.client('lambda')
 
-# ==================== CRIAR FUNÇÃO LAMBDA ====================
+
+# ----------------------------------------------------------------------
+# 1. Criar função Lambda
+# ----------------------------------------------------------------------
 
 def create_lambda_function(function_name, role_arn, handler_code, runtime='python3.13'):
     """Cria uma nova função Lambda"""
@@ -35,7 +59,10 @@ def create_lambda_function(function_name, role_arn, handler_code, runtime='pytho
     except ClientError as e:
         print(f"Erro ao criar função Lambda: {e}")
 
-# ==================== INVOCAÇÃO ====================
+
+# ----------------------------------------------------------------------
+# 2. Invocação
+# ----------------------------------------------------------------------
 
 def invoke_lambda(function_name, payload=None, invocation_type='RequestResponse'):
     """Invoca uma função Lambda"""
@@ -58,7 +85,10 @@ def invoke_lambda(function_name, payload=None, invocation_type='RequestResponse'
     except ClientError as e:
         print(f"Erro ao invocar função Lambda: {e}")
 
-# ==================== LISTAR FUNÇÕES ====================
+
+# ----------------------------------------------------------------------
+# 3. Listar funções
+# ----------------------------------------------------------------------
 
 def list_lambda_functions():
     """Lista todas as funções Lambda"""
@@ -72,7 +102,10 @@ def list_lambda_functions():
     except ClientError as e:
         print(f"Erro ao listar funções Lambda: {e}")
 
-# ==================== ATUALIZAR CÓDIGO ====================
+
+# ----------------------------------------------------------------------
+# 4. Atualizar código
+# ----------------------------------------------------------------------
 
 def update_lambda_code(function_name, zip_file_path):
     """Atualiza o código de uma função Lambda"""
@@ -91,7 +124,10 @@ def update_lambda_code(function_name, zip_file_path):
     except FileNotFoundError:
         print(f"Arquivo {zip_file_path} não encontrado")
 
-# ==================== CONFIGURAÇÃO ====================
+
+# ----------------------------------------------------------------------
+# 5. Configuração
+# ----------------------------------------------------------------------
 
 def update_lambda_config(function_name, timeout=None, memory_size=None, environment_vars=None):
     """Atualiza a configuração de uma função Lambda"""
@@ -111,7 +147,10 @@ def update_lambda_config(function_name, timeout=None, memory_size=None, environm
     except ClientError as e:
         print(f"Erro ao atualizar configuração: {e}")
 
-# ==================== VARIÁVEIS DE AMBIENTE ====================
+
+# ----------------------------------------------------------------------
+# 6. Variáveis de ambiente
+# ----------------------------------------------------------------------
 
 def get_lambda_environment(function_name):
     """Obtém as variáveis de ambiente de uma função Lambda"""
@@ -125,7 +164,10 @@ def get_lambda_environment(function_name):
     except ClientError as e:
         print(f"Erro ao obter variáveis de ambiente: {e}")
 
-# ==================== LAYERS ====================
+
+# ----------------------------------------------------------------------
+# 7. Layers
+# ----------------------------------------------------------------------
 
 def create_layer(layer_name, zip_file_path, compatible_runtimes):
     """Cria um Lambda Layer"""
@@ -156,7 +198,10 @@ def attach_layer_to_function(function_name, layer_arn):
     except ClientError as e:
         print(f"Erro ao anexar layer: {e}")
 
-# ==================== EVENT SOURCES ====================
+
+# ----------------------------------------------------------------------
+# 8. Event sources
+# ----------------------------------------------------------------------
 
 def add_s3_trigger(function_name, bucket_name, events=None):
     """Adiciona um trigger S3 à função Lambda"""
@@ -185,7 +230,10 @@ def add_s3_trigger(function_name, bucket_name, events=None):
     except ClientError as e:
         print(f"Erro ao adicionar trigger S3: {e}")
 
-# ==================== LOGS ====================
+
+# ----------------------------------------------------------------------
+# 9. Logs
+# ----------------------------------------------------------------------
 
 def get_lambda_logs(function_name, start_time=None, end_time=None):
     """Obtém logs do CloudWatch para uma função Lambda"""
@@ -215,7 +263,10 @@ def get_lambda_logs(function_name, start_time=None, end_time=None):
     except ClientError as e:
         print(f"Erro ao obter logs: {e}")
 
-# ==================== DELETAR FUNÇÃO ====================
+
+# ----------------------------------------------------------------------
+# 10. Deletar função
+# ----------------------------------------------------------------------
 
 def delete_lambda_function(function_name):
     """Deleta uma função Lambda"""
@@ -225,7 +276,10 @@ def delete_lambda_function(function_name):
     except ClientError as e:
         print(f"Erro ao deletar função Lambda: {e}")
 
-# ==================== EXEMPLO DE CÓDIGO LAMBDA ====================
+
+# ----------------------------------------------------------------------
+# 11. Exemplo de código Lambda
+# ----------------------------------------------------------------------
 
 SAMPLE_LAMBDA_CODE = """
 import json
@@ -247,7 +301,10 @@ def lambda_handler(event, context):
     return result
 """
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 12. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS AWS LAMBDA:
@@ -273,3 +330,13 @@ if __name__ == "__main__":
     
     # Exemplo de invocação (requer função existente)
     # invoke_lambda("minha-funcao", {"key": "value"})
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que o handler recebe?
+# R: event (os dados) e context (informações da execução).
+#
+# P: Por que criar conexões fora do handler?
+# R: Para reaproveitá-las entre as execuções.

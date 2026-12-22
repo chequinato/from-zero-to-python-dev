@@ -1,12 +1,24 @@
+"""
+FASE 14 | 71 - PAYLOAD E JSON
+========================================================================
 
-'''
+EM UMA FRASE: O corpo da requisição: os dados de verdade.
 
-Payload é o "corpo" (body) de uma requisição — os dados de verdade que você tá enviando ou recebendo, separado dos headers.
-Em APIs modernas, o formato padrão desse payload é JSON. Python converte entre JSON (texto) e dict/list (estrutura nativa) usando o módulo json ou os métodos prontos do requests
+CONCEITO
+  Payload é o "corpo" (body) de uma requisição — os dados de verdade que você tá enviando ou recebendo, separado dos headers.
+  Em APIs modernas, o formato padrão desse payload é JSON. Python converte entre JSON (texto) e dict/list (estrutura nativa) usando o módulo json ou os métodos prontos do requests
 
-'''
+NESTE ARQUIVO
+  1. JSON é texto (string), dict é uma estrutura Python na memória
+  2. Convertendo com módulo json
+  3. json.dumps com formatação legível
+  4. Payload na prática com requests
+  5. Lendo/salvando JSON de arquivo
+"""
 
-# JSON é texto (string), dict é uma estrutura Python na memória
+# ----------------------------------------------------------------------
+# 1. JSON é texto (string), dict é uma estrutura Python na memória
+# ----------------------------------------------------------------------
 
 # JSON (texto/string)
 '{"nome": "Miguel", "idade": 25, "ativo": true}'
@@ -16,7 +28,10 @@ Em APIs modernas, o formato padrão desse payload é JSON. Python converte entre
 
 # true JSON vira True (Python), null vira None
 
-# Convertendo com módulo json
+
+# ----------------------------------------------------------------------
+# 2. Convertendo com módulo json
+# ----------------------------------------------------------------------
 
 import json
 
@@ -32,7 +47,10 @@ dados_de_volta = json.loads(texto_json)
 print(dados_de_volta) # {'nome': 'Miguel', 'idade': 25}
 print(type(dados_de_volta))  # <class 'dict'>
 
-# json.dumps com formatação legível
+
+# ----------------------------------------------------------------------
+# 3. json.dumps com formatação legível
+# ----------------------------------------------------------------------
 
 dados = {"nome": "Miguel", "cursos": ["Python", "AWS", "SQL"]}
 
@@ -46,7 +64,11 @@ print(json.dumps(dados, indent=4, ensure_ascii=False))
 #     ]
 # }
 
-# Payload na prática com requests
+
+# ----------------------------------------------------------------------
+# 4. Payload na prática com requests
+# ----------------------------------------------------------------------
+
 import requests
 
 payload = {"nome": "Ana", "email": "ana@email.com"}
@@ -58,7 +80,10 @@ resposta = requests.post("https://jsonplaceholder.typicode.com/users", json=payl
 dados_resposta = resposta.json()
 print(dados_resposta["id"]) # 11 → acessa como dict normal
 
-# Lendo/salvando JSON de arquivo
+
+# ----------------------------------------------------------------------
+# 5. Lendo/salvando JSON de arquivo
+# ----------------------------------------------------------------------
 
 # Salvar dict num arquivo .json
 with open("dados.json", "w", encoding="utf-8") as arquivo:
@@ -69,3 +94,13 @@ with open("dados.json", "w", encoding="utf-8") as arquivo:
 with open("dados.json", "r", encoding="utf-8") as arquivo:
     dados_lidos = json.load(arquivo)
 print(dados_lidos)
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que é payload?
+# R: Os dados enviados ou recebidos no corpo.
+#
+# P: O que o parâmetro json= faz por você?
+# R: Converte o dict em JSON e define o Content-Type.

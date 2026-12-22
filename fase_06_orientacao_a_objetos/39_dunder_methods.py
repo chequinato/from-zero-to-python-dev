@@ -1,17 +1,38 @@
+"""
+FASE 06 | 39 - DUNDER METHODS
+========================================================================
 
-# DUNDER METHODS (MÉTODOS MÁGICOS)
+EM UMA FRASE: Métodos especiais que ligam seu objeto às operações do Python.
 
-# "Dunder" = Double UNDERscore (__metodo__)
-# Permitem que objetos personalizados se comportem como tipos nativos
+CONCEITO
+  "Dunder" = Double UNDERscore (__metodo__)
+  Permitem que objetos personalizados se comportem como tipos nativos
 
-# __init__ (já conhecido)
+NESTE ARQUIVO
+  1. __init__ (já conhecido)
+  2. __str__ vs __repr__
+  3. __len__
+  4. __eq__ (comparação de igualdade)
+  5. Outros dunders de comparação
+  6. __add__ (sobrecarga de operadores)
+  7. __getitem__ e __setitem__ (comportamento de lista/dict)
+  8. __contains__ (suporte ao "in")
+  9. Resumo dos dunders mais usados
+"""
+
+# ----------------------------------------------------------------------
+# 1. __init__ (já conhecido)
+# ----------------------------------------------------------------------
 
 class Produto:
     def __init__(self, nome, preco):
         self.nome = nome
         self.preco = preco
 
-# __str__ vs __repr__
+
+# ----------------------------------------------------------------------
+# 2. __str__ vs __repr__
+# ----------------------------------------------------------------------
 
 class Produto:
     def __init__(self, nome, preco):
@@ -38,7 +59,10 @@ class Simples:
 
 print(Simples())   # Simples()
 
-# __len__
+
+# ----------------------------------------------------------------------
+# 3. __len__
+# ----------------------------------------------------------------------
 
 class Carrinho:
     def __init__(self):
@@ -56,7 +80,10 @@ carrinho.adicionar("Mouse")
 
 print(len(carrinho))   # 2 → funciona com len() nativo!
 
-# __eq__ (comparação de igualdade)
+
+# ----------------------------------------------------------------------
+# 4. __eq__ (comparação de igualdade)
+# ----------------------------------------------------------------------
 
 class Ponto:
     def __init__(self, x, y):
@@ -75,7 +102,10 @@ print(p1 == p3)   # False
 
 # Sem __eq__, Python compara identidade (mesmo objeto na memória)
 
-# OUTROS DUNDERS DE COMPARAÇÃO
+
+# ----------------------------------------------------------------------
+# 5. Outros dunders de comparação
+# ----------------------------------------------------------------------
 
 class Produto:
     def __init__(self, nome, preco):
@@ -101,7 +131,10 @@ print(p1 < p2)    # True  → usa __lt__
 print(p1 > p2)    # False → usa __gt__
 print(sorted([p2, p1]))  # [Produto('Mouse', 150), Produto('Notebook', 3500)] → sorted() usa __lt__
 
-# __add__ (sobrecarga de operadores)
+
+# ----------------------------------------------------------------------
+# 6. __add__ (sobrecarga de operadores)
+# ----------------------------------------------------------------------
 
 class Vetor:
     def __init__(self, x, y):
@@ -120,7 +153,10 @@ resultado = v1 + v2   # usa __add__
 
 print(resultado)   # Vetor(6, 4)
 
-# __getitem__ e __setitem__ (comportamento de lista/dict)
+
+# ----------------------------------------------------------------------
+# 7. __getitem__ e __setitem__ (comportamento de lista/dict)
+# ----------------------------------------------------------------------
 
 class ListaPersonalizada:
     def __init__(self):
@@ -143,7 +179,10 @@ print(minha_lista[0])   # a → usa __getitem__
 minha_lista[0] = "z"
 print(minha_lista[0])   # z → usa __setitem__
 
-# __contains__ (suporte ao "in")
+
+# ----------------------------------------------------------------------
+# 8. __contains__ (suporte ao "in")
+# ----------------------------------------------------------------------
 
 class Time:
     def __init__(self, jogadores):
@@ -156,7 +195,10 @@ time = Time(["Miguel", "João", "Ana"])
 print("Miguel" in time)   # True → usa __contains__
 print("Carlos" in time)   # False
 
-# RESUMO DOS DUNDERS MAIS USADOS
+
+# ----------------------------------------------------------------------
+# 9. Resumo dos dunders mais usados
+# ----------------------------------------------------------------------
 
 # __init__   → construtor
 # __str__    → print() / str() amigável
@@ -167,3 +209,13 @@ print("Carlos" in time)   # False
 # __add__    → objeto + objeto
 # __getitem__/__setitem__ → objeto[i] / objeto[i] = valor
 # __contains__ → valor in objeto
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Qual a diferença entre __str__ e __repr__?
+# R: __str__ é para o usuário; __repr__ é para o programador (debug).
+#
+# P: Qual método faz len(objeto) funcionar?
+# R: __len__

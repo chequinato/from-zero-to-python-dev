@@ -1,11 +1,26 @@
+"""
+FASE 05 | 30 - TRUTHY E FALSY
+========================================================================
 
-# Truthy e Falsy
+EM UMA FRASE: Todo valor pode ser tratado como verdadeiro ou falso.
 
-# Em Python, qualquer valor pode ser avaliado como True ou False
-# Valores Falsy → se comportam como False em condicionais
-# Valores Truthy → todo o resto
+CONCEITO
+  Em Python, qualquer valor pode ser avaliado como True ou False
+  Valores Falsy → se comportam como False em condicionais
+  Valores Truthy → todo o resto
 
-# Valores Falsy
+NESTE ARQUIVO
+  1. Valores Falsy
+  2. Valores Truthy
+  3. Uso em condicionais
+  4. Exemplo prático
+  5. Armadilhas comuns
+  6. Or e And com Truthy e Falsy
+"""
+
+# ----------------------------------------------------------------------
+# 1. Valores Falsy
+# ----------------------------------------------------------------------
 
 # Todos os valores abaixo são Falsy:
 print(bool(False))    # False
@@ -19,7 +34,10 @@ print(bool(()))       # False → tupla vazia
 print(bool({}))       # False → dicionário vazio
 print(bool(set()))    # False → set vazio
 
-# Valores Truthy
+
+# ----------------------------------------------------------------------
+# 2. Valores Truthy
+# ----------------------------------------------------------------------
 
 print(bool(True))        # True
 print(bool(1))           # True
@@ -31,7 +49,10 @@ print(bool([0]))         # True → lista com qualquer item
 print(bool([False]))     # True → lista com False é truthy!
 print(bool({"a": 1}))   # True
 
-# Uso em condicionais
+
+# ----------------------------------------------------------------------
+# 3. Uso em condicionais
+# ----------------------------------------------------------------------
 
 # Forma verbosa (desnecessária)
 lista = [1, 2, 3]
@@ -50,7 +71,10 @@ if usuario is None:    # correto para None especificamente
 if not usuario:        # também funciona, mas pega outros Falsy
     print("sem usuário")
 
-# Exemplo prático
+
+# ----------------------------------------------------------------------
+# 4. Exemplo prático
+# ----------------------------------------------------------------------
 
 # Verificando se string tem conteúdo
 nome = ""   # simulando um input() que o usuário deixou vazio
@@ -76,7 +100,10 @@ if resposta.get("data"):
 else:
     print("Sem dados")  # lista vazia é Falsy
 
-# Armadilhas comuns
+
+# ----------------------------------------------------------------------
+# 5. Armadilhas comuns
+# ----------------------------------------------------------------------
 
 # 0 é Falsy mas pode ser valor válido
 estoque = 0
@@ -106,7 +133,10 @@ if any(flags):
 else:
     print("todos False")  # cai aqui
 
-# Or e And com Truthy e Falsy
+
+# ----------------------------------------------------------------------
+# 6. Or e And com Truthy e Falsy
+# ----------------------------------------------------------------------
 
 # or → retorna o PRIMEIRO valor Truthy, ou o último
 print("Miguel" or "padrão")   # Miguel → primeiro é Truthy
@@ -135,3 +165,13 @@ print(resultado)   # 10 → mas 0 pode ser válido!
 quantidade = None
 resultado = quantidade if quantidade is not None else 10
 print(resultado)   # 10
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Quais valores são falsy?
+# R: False, None, zero e coleções ou textos vazios.
+#
+# P: Qual o risco de "quantidade or 10"?
+# R: Se quantidade for 0 (válido), vira 10. Teste com is None.

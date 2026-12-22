@@ -1,10 +1,29 @@
-# DECORATORS EM PYTHON
+"""
+FASE 07 | 42 - DECORATORS
+========================================================================
 
-# Decorator = função que recebe outra função e estende seu comportamento
-# sem modificar o código original
-# Sintaxe: @decorator acima da função
+EM UMA FRASE: Função que adiciona comportamento a outra sem mudar o código dela.
 
-# ENTENDENDO A BASE
+CONCEITO
+  Decorator = função que recebe outra função e estende seu comportamento
+  sem modificar o código original
+  Sintaxe: @decorator acima da função
+
+NESTE ARQUIVO
+  1. Entendendo a base
+  2. Decorator básico
+  3. Decorator com *args e **kwargs
+  4. Preservando a identidade da função
+  5. Decorators úteis na prática
+  6. Decorator com parâmetro
+  7. Múltiplos decorators
+  8. Decorators de classe (já vistos)
+  9. Quando usar decorators
+"""
+
+# ----------------------------------------------------------------------
+# 1. Entendendo a base
+# ----------------------------------------------------------------------
 
 # Para entender decorators, precisa saber que funções são objetos
 def saudar():
@@ -20,7 +39,10 @@ def executar(funcao):
 
 executar(saudar)   # Olá!
 
-# DECORATOR BÁSICO
+
+# ----------------------------------------------------------------------
+# 2. Decorator básico
+# ----------------------------------------------------------------------
 
 # Decorator manual (sem @)
 def meu_decorator(funcao):
@@ -56,7 +78,10 @@ saudar()
 # Olá!
 # Depois da função
 
-# DECORATOR COM *ARGS E **KWARGS
+
+# ----------------------------------------------------------------------
+# 3. Decorator com *args e **kwargs
+# ----------------------------------------------------------------------
 
 # Para funcionar com qualquer função, independente dos parâmetros
 def logger(funcao):
@@ -85,7 +110,10 @@ print(criar_usuario("Miguel", perfil="admin"))
 # criar_usuario concluída!
 # {'nome': 'Miguel', 'perfil': 'admin'}
 
-# PRESERVANDO A IDENTIDADE DA FUNÇÃO
+
+# ----------------------------------------------------------------------
+# 4. Preservando a identidade da função
+# ----------------------------------------------------------------------
 
 # Sem functools.wraps, o decorator "esconde" a função original
 @logger
@@ -114,7 +142,10 @@ def somar(a, b):
 print(somar.__name__)   # somar
 print(somar.__doc__)    # Soma dois números.
 
-# DECORATORS ÚTEIS NA PRÁTICA
+
+# ----------------------------------------------------------------------
+# 5. Decorators úteis na prática
+# ----------------------------------------------------------------------
 
 from functools import wraps
 import time
@@ -190,7 +221,10 @@ def fibonacci(n):
         return n
     return fibonacci(n - 1) + fibonacci(n - 2)
 
-# DECORATOR COM PARÂMETRO
+
+# ----------------------------------------------------------------------
+# 6. Decorator com parâmetro
+# ----------------------------------------------------------------------
 
 # Decorator que recebe argumento precisa de um nível extra
 def repetir(vezes):
@@ -212,7 +246,10 @@ saudar("Miguel")
 # Olá, Miguel!
 # Olá, Miguel!
 
-# MÚLTIPLOS DECORATORS
+
+# ----------------------------------------------------------------------
+# 7. Múltiplos decorators
+# ----------------------------------------------------------------------
 
 # Aplicados de baixo para cima
 @medir_tempo
@@ -223,7 +260,10 @@ def calcular(a, b):
 calcular(10, 5)
 # Execução: medir_tempo(logger(calcular))
 
-# DECORATORS DE CLASSE (já vistos)
+
+# ----------------------------------------------------------------------
+# 8. Decorators de classe (já vistos)
+# ----------------------------------------------------------------------
 
 # Python tem decorators nativos muito usados em classes:
 # @property       → getter/setter elegante
@@ -232,7 +272,10 @@ calcular(10, 5)
 # @dataclass      → gera __init__, __repr__, __eq__
 # @lru_cache      → cache automático de resultados
 
-# QUANDO USAR DECORATORS
+
+# ----------------------------------------------------------------------
+# 9. Quando usar decorators
+# ----------------------------------------------------------------------
 
 
 # Logging e monitoramento
@@ -242,3 +285,13 @@ calcular(10, 5)
 # Controle de acesso / autenticação
 # Retry automático em caso de falha
 # Qualquer comportamento que se repete em várias funções
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: @log em cima de def f equivale a quê?
+# R: f = log(f)
+#
+# P: Para que serve o @wraps?
+# R: Mantém o nome e a docstring da função original.

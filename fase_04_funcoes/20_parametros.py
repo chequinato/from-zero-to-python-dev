@@ -1,8 +1,22 @@
+"""
+FASE 04 | 20 - PARÂMETROS
+========================================================================
 
+EM UMA FRASE: As várias formas de passar dados para uma função.
 
-# Parâmetros em Python
+NESTE ARQUIVO
+  1. Posicionais
+  2. Nomeados (KEYWORD ARGUMENTS)
+  3. Valores padrão
+  4. Armadilha do valor padrão mutável
+  5. Parâmetros somente posicionais (/)
+  6. Parâmetros somente nomeados (*)
+  7. Exemplos reais
+"""
 
-# Posicionais
+# ----------------------------------------------------------------------
+# 1. Posicionais
+# ----------------------------------------------------------------------
 
 # Ordem importa
 def apresentar (nome, idade, cidade):
@@ -11,7 +25,10 @@ def apresentar (nome, idade, cidade):
 apresentar("Miguel", 30, "Jundiaí")   # correto
 apresentar(30, "Miguel", "Jundiaí")   # errado — idade e nome trocados
 
-# Nomeados (KEYWORD ARGUMENTS)
+
+# ----------------------------------------------------------------------
+# 2. Nomeados (KEYWORD ARGUMENTS)
+# ----------------------------------------------------------------------
 
 # Permite passar em qualquer ordem
 apresentar(cidade="Jundiaí", nome="Miguel", idade=30)
@@ -23,7 +40,11 @@ apresentar("Miguel", idade=30, cidade="Jundiaí")   # correto
 
 # apresentar(nome="Miguel", 30, "Jundiaí")    # SyntaxError
 
-# Valores padrão
+
+# ----------------------------------------------------------------------
+# 3. Valores padrão
+# ----------------------------------------------------------------------
+
 def criar_usuario (nome, perfil="viewer", ativo=True, nivel=1):
     return{
         "nome": nome,
@@ -43,7 +64,10 @@ print(criar_usuario("João", perfil="admin"))
 # Sobrescrevendo todos
 print(criar_usuario("Ana", "editor", False, 3))
 
-# Armadilha do valor padrão mutável
+
+# ----------------------------------------------------------------------
+# 4. Armadilha do valor padrão mutável
+# ----------------------------------------------------------------------
 
 # Errado: lista compartilhada entre chamadas!
 def adicionar_errado(item, lista=[]):
@@ -71,7 +95,11 @@ def registrar_errado(chave, valor, dados={}):
     dados[chave] = valor
     return dados
 
-# Parâmetros somente posicionais (/)
+
+# ----------------------------------------------------------------------
+# 5. Parâmetros somente posicionais (/)
+# ----------------------------------------------------------------------
+
 # O / indica que tudo antes dele só pode ser passado por posição
 
 def potencia(base, expoente, /):
@@ -80,7 +108,11 @@ def potencia(base, expoente, /):
 print(potencia(2, 10))   # 1024 → correto
 # print(potencia(base=2, expoente=10))  # TypeError
 
-# Parâmetros somente nomeados (*)
+
+# ----------------------------------------------------------------------
+# 6. Parâmetros somente nomeados (*)
+# ----------------------------------------------------------------------
+
 # O * indica que tudo depois dele só pode ser passado por nome
 def criar_relatorio(titulo, *, formato="pdf", paginas=1):
     return f"{titulo} | formato: {formato} | páginas: {paginas}"
@@ -89,7 +121,10 @@ print(criar_relatorio("Vendas"))    # Correto
 print(criar_relatorio("Vendas", formato="xlsx"))  # Correto
 # print(criar_relatorio("Vendas", "xlsx"))    # TypeError
 
-# Exemplos reais
+
+# ----------------------------------------------------------------------
+# 7. Exemplos reais
+# ----------------------------------------------------------------------
 
 # Conexão com banco — nomeados evitam erros de ordem
 def conectar_banco(*, host, porta, banco, usuario, senha):
@@ -116,3 +151,12 @@ def enviar_email(destinatario, assunto, corpo, copia=None,
 enviar_email("ana@email.com", "Bem-vinda", "Olá!")   # usa os padrões
 enviar_email("ana@email.com", "Relatório", "Segue anexo", copia="chefe@email.com", prioridade="alta")
 
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Por que não usar lista=[] como padrão?
+# R: A mesma lista é reaproveitada em todas as chamadas. Use None e crie dentro da função.
+#
+# P: O que significam / e * na assinatura?
+# R: Antes da / só por posição; depois do * só por nome.

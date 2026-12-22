@@ -1,13 +1,28 @@
+"""
+FASE 05 | 29 - MAP, FILTER E REDUCE
+========================================================================
 
-# Map, filter e reduce
+EM UMA FRASE: Transformar, selecionar e acumular itens.
 
-# Funções funcionais clássicas do Python
-# Na prática moderna, list comprehension substitui map/filter
-# mas é importante conhecer os três
+CONCEITO
+  Funções funcionais clássicas do Python
+  Na prática moderna, list comprehension substitui map/filter
+  mas é importante conhecer os três
+
+NESTE ARQUIVO
+  1. Map
+  2. Filter
+  3. Reduce
+  4. Map, filter e reduce juntos
+  5. Quando usar cada um
+"""
 
 from functools import reduce
 
-# Map
+
+# ----------------------------------------------------------------------
+# 1. Map
+# ----------------------------------------------------------------------
 
 # map(funcao, iterável) → aplica função em cada item
 # Retorna um objeto map (lazy), converta com list()
@@ -43,7 +58,10 @@ nomes = ["miguel", "joão", "ana"]
 maiusculos = list(map(str.upper, nomes))
 print(maiusculos)  # ['MIGUEL', 'JOÃO', 'ANA']
 
-# Filter
+
+# ----------------------------------------------------------------------
+# 2. Filter
+# ----------------------------------------------------------------------
 
 # filter(funcao, iterável) → mantém itens onde função retorna True
 # Retorna um objeto filter (lazy), converta com list()
@@ -74,7 +92,10 @@ print([u["nome"] for u in ativos])  # ['Miguel', 'Ana']
 adultos = list(filter(lambda u: u["idade"] >= 28, usuarios))
 print([u["nome"] for u in adultos])  # ['Miguel', 'Ana']
 
-# Reduce
+
+# ----------------------------------------------------------------------
+# 3. Reduce
+# ----------------------------------------------------------------------
 
 # reduce(funcao, iterável) → reduz iterável a um único valor
 # Aplica a função acumulando resultado
@@ -107,7 +128,10 @@ print(frase)  # Python é muito poderoso
 produto = reduce(lambda acc, x: acc * x, [1, 2, 3, 4, 5])
 print(produto)  # 120
 
-# Map, filter e reduce juntos
+
+# ----------------------------------------------------------------------
+# 4. Map, filter e reduce juntos
+# ----------------------------------------------------------------------
 
 numeros = list(range(1, 11))
 
@@ -123,7 +147,10 @@ print(resultado)  # 220 → 4+16+36+64+100
 resultado = sum(x ** 2 for x in numeros if x % 2 == 0)
 print(resultado)  # 220
 
-# Quando usar cada um
+
+# ----------------------------------------------------------------------
+# 5. Quando usar cada um
+# ----------------------------------------------------------------------
 
 # map    → transformar cada item
 # filter → selecionar itens por condição
@@ -141,3 +168,13 @@ print(resultado)  # 220
 # Use reduce quando:
 # → não existe função built-in para o que precisa acumular
 # → acumulação customizada (ex: merge de dicionários, produto)
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que cada um faz?
+# R: map transforma cada item; filter mantém alguns; reduce junta tudo em um valor.
+#
+# P: Por que usar list() em volta de map/filter?
+# R: Porque são preguiçosos (lazy): só calculam quando alguém percorre.

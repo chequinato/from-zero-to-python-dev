@@ -1,10 +1,23 @@
+"""
+FASE 06 | 35 - POLIMORFISMO
+========================================================================
 
-# Polimorfismo
+EM UMA FRASE: O mesmo método se comporta diferente em cada objeto.
 
-# Polimorfismo = "muitas formas"
-# Objetos diferentes respondem ao mesmo método de jeitos diferentes
+CONCEITO
+  Polimorfismo = "muitas formas"
+  Objetos diferentes respondem ao mesmo método de jeitos diferentes
 
-# Polimorfismo com herança
+NESTE ARQUIVO
+  1. Polimorfismo com herança
+  2. Duck typing - polimorfismo sem herança
+  3. Polimorfismo com funções built-in
+  4. Polimorfismo em sistemas reais
+"""
+
+# ----------------------------------------------------------------------
+# 1. Polimorfismo com herança
+# ----------------------------------------------------------------------
 
 class Forma:
     def area(self):
@@ -49,7 +62,10 @@ def imprimir_area(forma):
 for forma in formas:
     imprimir_area(forma) # funciona pra qualquer Forma
 
-# Duck typing - polimorfismo sem herança
+
+# ----------------------------------------------------------------------
+# 2. Duck typing - polimorfismo sem herança
+# ----------------------------------------------------------------------
 
 # "Se anda como pato e faz quack como pato, é um pato"
 # Python não exige herança para polimorfismo
@@ -72,7 +88,11 @@ objetos = [Pato(), Pessoa(), Brinquedo()]
 for obj in objetos:
     obj.fazer_som()   # funciona em todos, sem precisar de herança comum
 
-# Polimorfismo com funções built-in
+
+# ----------------------------------------------------------------------
+# 3. Polimorfismo com funções built-in
+# ----------------------------------------------------------------------
+
 # len() se comporta diferente dependendo do tipo
 print(len("Python"))        # 6 → tamanho da string
 print(len([1, 2, 3]))       # 3 → tamanho da lista
@@ -83,7 +103,10 @@ print(1 + 2)            # 3 → soma numérica
 print("a" + "b")        # ab → concatenação
 print([1, 2] + [3, 4])  # [1, 2, 3, 4] → concatenação de listas
 
-# Polimorfismo em sistemas reais
+
+# ----------------------------------------------------------------------
+# 4. Polimorfismo em sistemas reais
+# ----------------------------------------------------------------------
 
 class Notificacao:
     def enviar(self, mensagem):
@@ -111,3 +134,13 @@ for canal in canais:
 # Email enviado: Seu pedido foi enviado!
 # SMS enviado: Seu pedido foi enviado!
 # Push enviado: Seu pedido foi enviado!
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que é duck typing?
+# R: Não importa a classe, só se o objeto tem o método necessário.
+#
+# P: Qual a vantagem?
+# R: O código que usa não precisa saber o tipo: dá para criar novos sem mexer nele.

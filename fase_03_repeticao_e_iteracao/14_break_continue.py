@@ -1,10 +1,28 @@
+"""
+FASE 03 | 14 - BREAK E CONTINUE
+========================================================================
 
-# Break e continue
+EM UMA FRASE: break encerra o loop; continue pula para a próxima volta.
 
-# break   → PARA o loop completamente
-# continue → PULA para a próxima iteração
+CONCEITO
+  break   → PARA o loop completamente
+  continue → PULA para a próxima iteração
 
-# Break
+NESTE ARQUIVO
+  1. Break
+  2. Break em while (padrão usado)
+  3. Break em loop aninhado (só para o loop mais interno)
+  4. Buscando listas com break
+  5. Continue
+  6. Pulando valores inválidos
+  7. Continue em while
+  8. Padrão real: validar e processar
+  9. For / while com else
+"""
+
+# ----------------------------------------------------------------------
+# 1. Break
+# ----------------------------------------------------------------------
 
 # Parando ao encontrar um valor
 numeros = [1, 3, 5, 8, 9, 11]
@@ -14,7 +32,10 @@ for numero in numeros:
         print(f"Primeiro par encontrado: {numero}")
         break  # para tudo ao achar o primeiro par
 
-# Break em while (padrão usado)
+
+# ----------------------------------------------------------------------
+# 2. Break em while (padrão usado)
+# ----------------------------------------------------------------------
 
 tentativa = 0
 
@@ -25,7 +46,10 @@ while True:
         print("Sucesso!")
         break
 
-# Break em loop aninhado (só para o loop mais interno)
+
+# ----------------------------------------------------------------------
+# 3. Break em loop aninhado (só para o loop mais interno)
+# ----------------------------------------------------------------------
 
 for i in range(3):
     for j in range(3):
@@ -33,7 +57,10 @@ for i in range(3):
             break
         print(f"i={i}, j={j}")
 
-# Buscando listas com break
+
+# ----------------------------------------------------------------------
+# 4. Buscando listas com break
+# ----------------------------------------------------------------------
 
 usuarios = ["ana", "carlos", "miguel", "joao"]
 busca = "miguel"
@@ -49,7 +76,10 @@ if encontrado:
 else:
     print("Fracasso!")
 
-# Continue
+
+# ----------------------------------------------------------------------
+# 5. Continue
+# ----------------------------------------------------------------------
 
 # Pulando números pares
 for numero in range(1, 11):
@@ -57,7 +87,10 @@ for numero in range(1, 11):
         continue # pula pares, continua o loop
     print(numero)
 
-# Pulando valores inválidos
+
+# ----------------------------------------------------------------------
+# 6. Pulando valores inválidos
+# ----------------------------------------------------------------------
 
 dados = [10, None, 20, None, 30, 0, 40]
 
@@ -70,7 +103,10 @@ for dado in dados:
 
 print(total)  # 100 → só somou os válidos
 
-# Continue em while
+
+# ----------------------------------------------------------------------
+# 7. Continue em while
+# ----------------------------------------------------------------------
 
 contador = 0
 
@@ -80,7 +116,11 @@ while contador <10:
         continue # pula múltiplos de 3
     print(contador)
 
-# Padrão real: validar e processar
+
+# ----------------------------------------------------------------------
+# 8. Padrão real: validar e processar
+# ----------------------------------------------------------------------
+
 pedidos = [
     {"id": 1, "valor": 150, "status": "aprovado"},
     {"id": 2, "valor": 80,  "status": "cancelado"},
@@ -97,7 +137,10 @@ for pedido in pedidos:
 
 print(f"Total aprovado: {total_aprovado}")
 
-# For / while com else
+
+# ----------------------------------------------------------------------
+# 9. For / while com else
+# ----------------------------------------------------------------------
 
 # else executa APENAS se o loop terminou sem break
 
@@ -112,3 +155,13 @@ for produto in produtos:
         break
 else:
     print(f"{busca} não está na lista")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Em loops aninhados, o break para qual deles?
+# R: Só o mais interno.
+#
+# P: Quando roda o else de um loop?
+# R: Quando o loop termina sem passar por um break.

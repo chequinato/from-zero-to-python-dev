@@ -1,12 +1,30 @@
+"""
+FASE 06 | 38 - DATACLASSES
+========================================================================
 
-# DATACLASSES
+EM UMA FRASE: Geram sozinhas o código repetitivo de classes que guardam dados.
 
-# @dataclass gera automaticamente __init__, __repr__, __eq__
-# Ideal para classes que só guardam dados
+CONCEITO
+  @dataclass gera automaticamente __init__, __repr__, __eq__
+  Ideal para classes que só guardam dados
+
+NESTE ARQUIVO
+  1. Sem dataclass (verboso)
+  2. Com dataclass (muito mais simples)
+  3. Valores padrão
+  4. Campos mutáveis (field)
+  5. Métodos em dataclass
+  6. Dataclass imutável (frozen)
+  7. Ordenação automática (order=True)
+  8. Quando usar dataclass
+"""
 
 from dataclasses import dataclass, field
 
-# SEM DATACLASS (verboso)
+
+# ----------------------------------------------------------------------
+# 1. Sem dataclass (verboso)
+# ----------------------------------------------------------------------
 
 class PontoTradicional:
     def __init__(self, x, y):
@@ -19,7 +37,10 @@ class PontoTradicional:
     def __eq__(self, other):
         return self.x == other.x and self.y == other.y
 
-# COM DATACLASS (muito mais simples)
+
+# ----------------------------------------------------------------------
+# 2. Com dataclass (muito mais simples)
+# ----------------------------------------------------------------------
 
 @dataclass
 class Ponto:
@@ -33,7 +54,10 @@ print(p1)            # Ponto(x=2, y=3) → __repr__ automático
 print(p1 == p2)       # True → __eq__ automático
 print(p1.x, p1.y)     # 2 3
 
-# VALORES PADRÃO
+
+# ----------------------------------------------------------------------
+# 3. Valores padrão
+# ----------------------------------------------------------------------
 
 @dataclass
 class Produto:
@@ -48,7 +72,10 @@ produto2 = Produto("Mouse", 150, estoque=50)
 print(produto1)   # Produto(nome='Notebook', preco=3500, estoque=0, ativo=True)
 print(produto2)   # Produto(nome='Mouse', preco=150, estoque=50, ativo=True)
 
-# CAMPOS MUTÁVEIS (field)
+
+# ----------------------------------------------------------------------
+# 4. Campos mutáveis (field)
+# ----------------------------------------------------------------------
 
 # Não pode usar lista/dict direto como padrão
 # @dataclass
@@ -68,7 +95,10 @@ carrinho1.itens.append("Notebook")
 print(carrinho1.itens)   # ['Notebook']
 print(carrinho2.itens)   # [] → independente!
 
-# MÉTODOS EM DATACLASS
+
+# ----------------------------------------------------------------------
+# 5. Métodos em dataclass
+# ----------------------------------------------------------------------
 
 @dataclass
 class ContaBancaria:
@@ -88,7 +118,10 @@ conta = ContaBancaria("Miguel", 1000)
 conta.depositar(500)
 print(conta.saldo)   # 1500
 
-# DATACLASS IMUTÁVEL (frozen)
+
+# ----------------------------------------------------------------------
+# 6. Dataclass imutável (frozen)
+# ----------------------------------------------------------------------
 
 @dataclass(frozen=True)
 class Coordenada:
@@ -100,7 +133,10 @@ print(coord)   # Coordenada(latitude=40.7128, longitude=-74.006)
 
 # coord.latitude = 0   # FrozenInstanceError — imutável!
 
-# ORDENAÇÃO AUTOMÁTICA (order=True)
+
+# ----------------------------------------------------------------------
+# 7. Ordenação automática (order=True)
+# ----------------------------------------------------------------------
 
 @dataclass(order=True)
 class Produto:
@@ -115,7 +151,10 @@ print(p1 < p2)   # True → compara pela ordem dos campos (nome primeiro)
 produtos = [Produto("Teclado", 250), Produto("Mouse", 150), Produto("Monitor", 1200)]
 print(sorted(produtos))
 
-# QUANDO USAR DATACLASS
+
+# ----------------------------------------------------------------------
+# 8. Quando usar dataclass
+# ----------------------------------------------------------------------
 
 # Classes que armazenam dados (DTOs, modelos simples)
 # Substituir namedtuple ou dict com estrutura fixa
@@ -123,3 +162,13 @@ print(sorted(produtos))
 
 # Evite quando a classe tem MUITA lógica de negócio
 # → nesse caso, classe normal com __init__ explícito é mais clara
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que @dataclass cria para você?
+# R: __init__, __repr__ e __eq__.
+#
+# P: Como usar lista como valor padrão?
+# R: field(default_factory=list)

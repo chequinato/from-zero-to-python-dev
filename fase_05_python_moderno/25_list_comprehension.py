@@ -1,11 +1,24 @@
+"""
+FASE 05 | 25 - LIST COMPREHENSION
+========================================================================
 
+EM UMA FRASE: Cria uma lista em uma linha, a partir de outro iterável.
 
-# List Comprehension
+CONCEITO
+  Forma pythônica de criar listas em uma linha
+  [expressão for item in iterável if condição]
 
-# Forma pythônica de criar listas em uma linha
-# [expressão for item in iterável if condição]
+NESTE ARQUIVO
+  1. Básico
+  2. Com condição (filtro)
+  3. Com if e else (ternário)
+  4. Aninhada
+  5. Exemplos reais
+"""
 
-# Básico
+# ----------------------------------------------------------------------
+# 1. Básico
+# ----------------------------------------------------------------------
 
 quadrados = []
 for x in range (1, 6):
@@ -31,7 +44,10 @@ nomes = ["miguel", "joão", "ana"]
 maiusculos = [nome.upper() for nome in nomes]
 print(maiusculos)  # ['MIGUEL', 'JOÃO', 'ANA']
 
-# Com condição (filtro)
+
+# ----------------------------------------------------------------------
+# 2. Com condição (filtro)
+# ----------------------------------------------------------------------
 
 # [expressão for item in iterável if condição]
 pares = [x for x in numeros if x % 2 == 0]
@@ -53,7 +69,10 @@ dados = [1, None, 2, None, 3, None]
 validos = [x for x in dados if x is not None]
 print(validos)  # [1, 2, 3]
 
-# Com if e else (ternário)
+
+# ----------------------------------------------------------------------
+# 3. Com if e else (ternário)
+# ----------------------------------------------------------------------
 
 # [valor_se_true if condição else valor_se_false for item in iterável]
 numeros = [1, 2, 3, 4, 5, 6]
@@ -66,7 +85,10 @@ dados = [10, None, 20, None, 30]
 limpos = [x if x is not None else 0 for x in dados]
 print(limpos)  # [10, 0, 20, 0, 30]
 
-# Aninhada
+
+# ----------------------------------------------------------------------
+# 4. Aninhada
+# ----------------------------------------------------------------------
 
 # Lista de listas → lista plana
 matriz = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
@@ -79,7 +101,10 @@ numeros = [1, 2, 3]
 combinacoes = [f"{l}{n}" for l in letras for n in numeros]
 print(combinacoes)  # ['a1', 'a2', 'a3', 'b1', 'b2', 'b3', 'c1', 'c2', 'c3']
 
-# Exemplos reais
+
+# ----------------------------------------------------------------------
+# 5. Exemplos reais
+# ----------------------------------------------------------------------
 
 # Extraindo campo de lista de dicionários
 usuarios = [
@@ -106,3 +131,13 @@ print(limpos)  # ['Miguel', 'João', 'Ana']
 arquivos = ["relatorio.pdf", "dados.csv", "foto.jpg", "script.py", "notas.csv"]
 csvs = [a for a in arquivos if a.endswith(".csv")]
 print(csvs)  # ['dados.csv', 'notas.csv']
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Onde fica o if que filtra?
+# R: No final: [x for x in lista if condicao].
+#
+# P: E o if/else que escolhe o valor?
+# R: No começo: [a if condicao else b for x in lista].

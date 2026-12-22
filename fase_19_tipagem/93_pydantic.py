@@ -1,22 +1,40 @@
-# Pydantic - Validação de Dados com Type Hints
-
 """
-Pydantic é uma biblioteca de validação de dados que usa type hints
-para validar e converter dados automaticamente.
+FASE 19 | 93 - PYDANTIC
+========================================================================
 
-Instalação: pip install "pydantic[email]"
+EM UMA FRASE: Valida e converte dados usando type hints.
 
-Este arquivo usa o Pydantic v2. Em código antigo (v1) você vai ver:
-- @validator      → hoje é @field_validator
-- objeto.dict()   → hoje é objeto.model_dump()
-- objeto.json()   → hoje é objeto.model_dump_json()
+CONCEITO
+  Pydantic é uma biblioteca de validação de dados que usa type hints
+  para validar e converter dados automaticamente.
+
+  Instalação: pip install "pydantic[email]"
+
+  Este arquivo usa o Pydantic v2. Em código antigo (v1) você vai ver:
+  - @validator      → hoje é @field_validator
+  - objeto.dict()   → hoje é objeto.model_dump()
+  - objeto.json()   → hoje é objeto.model_dump_json()
+
+NESTE ARQUIVO
+  1. Modelo básico
+  2. Validação automática
+  3. Tipos especiais
+  4. Validators customizados
+  5. Modelos aninhados
+  6. Listas e modelos
+  7. Campos opcionais
+  8. Field com validação
+  9. Melhores práticas
 """
 
 from pydantic import BaseModel, Field, field_validator, EmailStr, HttpUrl
 from typing import Optional, List
 from datetime import datetime
 
-# ==================== MODELO BÁSICO ====================
+
+# ----------------------------------------------------------------------
+# 1. Modelo básico
+# ----------------------------------------------------------------------
 
 class Usuario(BaseModel):
     """Modelo básico de usuário"""
@@ -30,7 +48,10 @@ print(usuario)
 print(usuario.model_dump_json())
 print(usuario.model_dump())
 
-# ==================== VALIDAÇÃO AUTOMÁTICA ====================
+
+# ----------------------------------------------------------------------
+# 2. Validação automática
+# ----------------------------------------------------------------------
 
 class Produto(BaseModel):
     """Modelo com validação automática"""
@@ -47,7 +68,10 @@ try:
 except Exception as e:
     print(f"Erro de validação: {e}")
 
-# ==================== TIPOS ESPECIAIS ====================
+
+# ----------------------------------------------------------------------
+# 3. Tipos especiais
+# ----------------------------------------------------------------------
 
 class Contato(BaseModel):
     """Modelo com tipos especiais do pydantic"""
@@ -65,7 +89,10 @@ try:
 except Exception as e:
     print(f"Erro: {e}")
 
-# ==================== VALIDATORS CUSTOMIZADOS ====================
+
+# ----------------------------------------------------------------------
+# 4. Validators customizados
+# ----------------------------------------------------------------------
 
 class Pessoa(BaseModel):
     """Modelo com validators customizados"""
@@ -96,7 +123,10 @@ try:
 except Exception as e:
     print(f"Erro: {e}")
 
-# ==================== MODELOS ANINHADOS ====================
+
+# ----------------------------------------------------------------------
+# 5. Modelos aninhados
+# ----------------------------------------------------------------------
 
 class Endereco(BaseModel):
     """Modelo de endereço"""
@@ -123,7 +153,10 @@ cliente = Cliente(
 )
 print(f"Cliente: {cliente}")
 
-# ==================== LISTAS E MODELOS ====================
+
+# ----------------------------------------------------------------------
+# 6. Listas e modelos
+# ----------------------------------------------------------------------
 
 class Pedido(BaseModel):
     """Modelo de pedido"""
@@ -136,7 +169,10 @@ pedido = Pedido(
 )
 print(f"Pedido: {pedido}")
 
-# ==================== CAMPOS OPCIONAIS ====================
+
+# ----------------------------------------------------------------------
+# 7. Campos opcionais
+# ----------------------------------------------------------------------
 
 class Configuracao(BaseModel):
     """Modelo com campos opcionais"""
@@ -151,7 +187,10 @@ print(f"Config padrão: {config}")
 config_custom = Configuracao(host="192.168.1.1", porta=3000, debug=True)
 print(f"Config custom: {config_custom}")
 
-# ==================== FIELD COM VALIDAÇÃO ====================
+
+# ----------------------------------------------------------------------
+# 8. Field com validação
+# ----------------------------------------------------------------------
 
 class ProdutoAvancado(BaseModel):
     """Modelo com Field para validação avançada"""
@@ -171,7 +210,10 @@ try:
 except Exception as e:
     print(f"Erro: {e}")
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 9. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS PARA PYDANTIC:
@@ -210,3 +252,13 @@ if __name__ == "__main__":
         print(f"\nPessoa válida: {pessoa}")
     except Exception as e:
         print(f"\nErro: {e}")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Qual a diferença para os type hints comuns?
+# R: O Pydantic valida de verdade durante a execução.
+#
+# P: O que significam ge e gt?
+# R: ge: maior ou igual. gt: maior que.

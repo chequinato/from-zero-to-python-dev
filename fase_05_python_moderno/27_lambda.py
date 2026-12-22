@@ -1,10 +1,24 @@
+"""
+FASE 05 | 27 - LAMBDA
+========================================================================
 
-# Lambda em Python
+EM UMA FRASE: Função anônima de uma linha só.
 
-# Lambda = função anônima de uma linha
-# lambda parâmetros: expressão
+CONCEITO
+  Lambda = função anônima de uma linha
+  lambda parâmetros: expressão
 
-# Básico
+NESTE ARQUIVO
+  1. Básico
+  2. Lambda com sorted
+  3. Lambda com filter e map
+  4. Lambda vs função normal
+  5. Lambda em dicionário de informações
+"""
+
+# ----------------------------------------------------------------------
+# 1. Básico
+# ----------------------------------------------------------------------
 
 # Função normal
 def dobrar(x):
@@ -26,7 +40,10 @@ paridade = lambda x: "par" if x % 2 == 0 else "ímpar"
 print(paridade(4))  # par
 print(paridade(7))  # ímpar
 
-# Lambda com sorted
+
+# ----------------------------------------------------------------------
+# 2. Lambda com sorted
+# ----------------------------------------------------------------------
 
 pessoas = [
     {"nome": "Carlos", "idade": 35, "salario": 5000},
@@ -46,7 +63,10 @@ pontos = [(1, 5), (3, 2), (2, 8), (4, 1)]
 por_segundo = sorted(pontos, key=lambda p: p[1])
 print(por_segundo)  # [(4, 1), (3, 2), (1, 5), (2, 8)]
 
-# Lambda com filter e map
+
+# ----------------------------------------------------------------------
+# 3. Lambda com filter e map
+# ----------------------------------------------------------------------
 
 numeros = [1, 2, 3, 4, 5]
 
@@ -61,7 +81,10 @@ resultado = list(map(lambda x: x ** 2,
                      filter(lambda x: x % 2 == 0, numeros)))
 print(resultado)  # [4, 16] → quadrado dos pares
 
-# Lambda vs função normal
+
+# ----------------------------------------------------------------------
+# 4. Lambda vs função normal
+# ----------------------------------------------------------------------
 
 # Lambda → use quando a função é simples e usada uma vez
 chave_ordenacao = lambda x: x["idade"]
@@ -74,7 +97,10 @@ def criterio_ordenacao(pessoa):
 
 ordenados = sorted(pessoas, key=criterio_ordenacao)
 
-# Lambda em dicionário de informações
+
+# ----------------------------------------------------------------------
+# 5. Lambda em dicionário de informações
+# ----------------------------------------------------------------------
 
 operacoes = {
     "somar":      lambda a, b: a + b,
@@ -90,3 +116,13 @@ print(operacoes["dividir"](10, 0))      # erro
 # Executando todas
 for nome, op in operacoes.items():
     print(f"{nome}(10, 2) = {op(10, 2)}")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Quando usar?
+# R: Quando a função é simples e usada uma vez, como no key do sorted().
+#
+# P: O que não cabe em um lambda?
+# R: Várias linhas ou comandos: ele aceita só uma expressão.

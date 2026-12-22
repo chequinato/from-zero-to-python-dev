@@ -1,10 +1,26 @@
+"""
+FASE 06 | 34 - HERANÇA
+========================================================================
 
-# Herança em Python
+EM UMA FRASE: Uma classe reaproveita atributos e métodos de outra.
 
-# Herança permite que uma classe (filha) reaproveite
-# atributos e métodos de outra classe (pai)
+CONCEITO
+  Herança permite que uma classe (filha) reaproveite
+  atributos e métodos de outra classe (pai)
 
-# Herança básica
+NESTE ARQUIVO
+  1. Herança básica
+  2. Sobrescrevendo métodos (override)
+  3. super() → chamando o método do pai
+  4. Herança Multinível
+  5. Herança Múltipla
+  6. Mixins → uso real de herança múltipla
+  7. Quando usar herança
+"""
+
+# ----------------------------------------------------------------------
+# 1. Herança básica
+# ----------------------------------------------------------------------
 
 class Animal:
     def __init__(self, nome):
@@ -28,7 +44,10 @@ cachorro.latir()        # próprio de Cachorro: Rex está latindo
 print(isinstance(cachorro, Animal))     # True
 print(isinstance(cachorro, Cachorro))   # True
 
-# Sobreescrevendo métodos (override)
+
+# ----------------------------------------------------------------------
+# 2. Sobrescrevendo métodos (override)
+# ----------------------------------------------------------------------
 
 class Animal:
     def __init__(self, nome):
@@ -52,7 +71,10 @@ for animal in animais:
 # Mimi faz: Miau!
 # Donald faz: Quack!
 
-# super() -> chamando o método do pai
+
+# ----------------------------------------------------------------------
+# 3. super() → chamando o método do pai
+# ----------------------------------------------------------------------
 
 class Funcionario:
     def __init__(self, nome, salario):
@@ -74,7 +96,10 @@ class Gerente(Funcionario):
 gerente = Gerente("Gerente", 250, 5)
 print(gerente.descricao())
 
-# Herança Multinível
+
+# ----------------------------------------------------------------------
+# 4. Herança Multinível
+# ----------------------------------------------------------------------
 
 class Veiculo:
     def __init__(self, marca):
@@ -101,7 +126,11 @@ tesla.mover()
 tesla.carregar()
 print(tesla.marca, tesla.modelo, tesla.autonomia)   # Tesla Model 3 500
 
-# Herança Múltipla
+
+# ----------------------------------------------------------------------
+# 5. Herança Múltipla
+# ----------------------------------------------------------------------
+
 class Nadador:
     def nadar(self):
         print("Nadando...")
@@ -123,7 +152,11 @@ print(Atleta.__mro__)
 # Se dois pais têm o mesmo método, vale a ordem do MRO:
 # da esquerda para a direita, como foi escrito na herança.
 
-# Mixins → uso real de herança múltipla
+
+# ----------------------------------------------------------------------
+# 6. Mixins → uso real de herança múltipla
+# ----------------------------------------------------------------------
+
 # Classes pequenas que só "encaixam" uma habilidade em outra classe
 class Logavel:
     def log(self):
@@ -141,7 +174,10 @@ usuario = Usuario("Miguel")
 usuario.log()             # [LOG] {'nome': 'Miguel'} → herdado de Logavel
 print(usuario.to_dict())  # {'nome': 'Miguel'}       → herdado de Serializavel
 
-# Quando usar herança
+
+# ----------------------------------------------------------------------
+# 7. Quando usar herança
+# ----------------------------------------------------------------------
 
 # Use herança quando existe relação "é um" (is-a)
 # Cachorro É UM Animal
@@ -161,3 +197,12 @@ class Carro:
 carro = Carro("Civic", 150)
 print(carro.motor.potencia)  # 150
 
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Para que serve o super()?
+# R: Para chamar o método da classe pai.
+#
+# P: Quando NÃO usar herança?
+# R: Quando a relação é "tem um" (carro tem motor). Aí se usa composição.

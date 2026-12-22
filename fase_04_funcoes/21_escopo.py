@@ -1,15 +1,33 @@
+"""
+FASE 04 | 21 - ESCOPO
+========================================================================
 
+EM UMA FRASE: Define de onde cada variável pode ser acessada.
 
-# Escopo em Python
+CONCEITO
+  Escopo define onde uma variável pode ser acessada
+  Python usa a regra LEGB:
+  L → Local
+  E → Enclosing (função exterior)
+  G → Global
+  B → Built-in (print, len, type...)
 
-# Escopo define onde uma variável pode ser acessada
-# Python usa a regra LEGB:
-# L → Local
-# E → Enclosing (função exterior)
-# G → Global
-# B → Built-in (print, len, type...)
+NESTE ARQUIVO
+  1. Local
+  2. Global
+  3. Modificando global com global keyword
+  4. Melhor alternativa: passar e retornar
+  5. Enclosing (LEGB - E)
+  6. Modificando variável enclosing com nonlocal
+  7. Built-in (LEGB - B)
+  8. Regra LEGB na prática
+  9. Escopos em loops e condicionais
+"""
 
-# Local
+# ----------------------------------------------------------------------
+# 1. Local
+# ----------------------------------------------------------------------
+
 def minha_funcao():
     variavel_local = "só existo aqui dentro"
     print(variavel_local) # funciona
@@ -25,7 +43,11 @@ def contador():
 print(contador())  # 1
 print(contador())  # 1 → sempre começa do zero
 
-# Global
+
+# ----------------------------------------------------------------------
+# 2. Global
+# ----------------------------------------------------------------------
+
 nome_global = "Miguel"
 versao = "1.0.0"
 
@@ -43,7 +65,11 @@ def incrementar_errado():
     # Python acha que é local pois está sendo atribuída
     pass
 
-# Modificando global com global keyword
+
+# ----------------------------------------------------------------------
+# 3. Modificando global com global keyword
+# ----------------------------------------------------------------------
+
 def incrementar():
     global contador_global
     contador_global += 1
@@ -55,7 +81,10 @@ print(contador_global) # 2
 #  Use global com moderação, dificulta testes e manutenção
 
 
-# Melhor alternativa: passar e retornar
+# ----------------------------------------------------------------------
+# 4. Melhor alternativa: passar e retornar
+# ----------------------------------------------------------------------
+
 def incrementar_melhor(contador):
     return contador + 1
 
@@ -64,7 +93,11 @@ contador = incrementar_melhor(contador)
 contador = incrementar_melhor(contador)
 print(contador)  # 2
 
-# Enclosing (LEGB - E)
+
+# ----------------------------------------------------------------------
+# 5. Enclosing (LEGB - E)
+# ----------------------------------------------------------------------
+
 # Variável da função exterior visível na interior
 def exterior():
     mensagem = "Olá do exterior"
@@ -76,7 +109,10 @@ def exterior():
 
 exterior()
 
-# Modificando variável enclosing com nonlocal
+
+# ----------------------------------------------------------------------
+# 6. Modificando variável enclosing com nonlocal
+# ----------------------------------------------------------------------
 
 def criar_contador():
     total = 0
@@ -93,7 +129,10 @@ print(contar())  # 1
 print(contar())  # 2
 print(contar())  # 3
 
-# Built-in (LEGB - B)
+
+# ----------------------------------------------------------------------
+# 7. Built-in (LEGB - B)
+# ----------------------------------------------------------------------
 
 # Python tem funções built-in disponíveis em qualquer escopo
 print(len([1, 2, 3]))   # len é built-in
@@ -104,7 +143,10 @@ print(range(5))         # range é built-in
 # list = [1, 2, 3]   # Errado - agora 'list' não é mais a função built-in
 # print = "texto"    # Errado - agora 'print' não funciona mais
 
-# Regra LEGB na prática
+
+# ----------------------------------------------------------------------
+# 8. Regra LEGB na prática
+# ----------------------------------------------------------------------
 
 x = "global"
 
@@ -129,7 +171,10 @@ def mostrar_y():
 
 mostrar_y()
 
-# Escopos em loops e condicionais
+
+# ----------------------------------------------------------------------
+# 9. Escopos em loops e condicionais
+# ----------------------------------------------------------------------
 
 # Em Python, if/for/while NÃO criam escopo próprio!
 for i in range(5):
@@ -142,3 +187,13 @@ if True:
     criada_no_if = "existo fora do if"
 
 print(criada_no_if)  # funciona, diferente de outras linguagens!
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que é a regra LEGB?
+# R: A ordem de busca: Local, Enclosing, Global, Built-in.
+#
+# P: Qual a diferença entre global e nonlocal?
+# R: global altera a variável do módulo; nonlocal altera a da função de fora.

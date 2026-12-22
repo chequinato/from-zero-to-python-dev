@@ -1,14 +1,31 @@
+"""
+FASE 04 | 23 - HIGHER ORDER FUNCTIONS
+========================================================================
 
-# Higher Order Functions
+EM UMA FRASE: Funções que recebem ou devolvem outras funções.
 
-# Funções de ordem superior:
-# 1. Recebem funções como parâmetro
-# 2. Retornam funções como resultado
+CONCEITO
+  Funções de ordem superior:
+  1. Recebem funções como parâmetro
+  2. Retornam funções como resultado
 
-# Em Python, funções são "cidadãos de primeira classe":
-# podem ser atribuídas a variáveis, passadas e retornadas
+  Em Python, funções são "cidadãos de primeira classe":
+  podem ser atribuídas a variáveis, passadas e retornadas
 
-# Funções como variável
+NESTE ARQUIVO
+  1. Funções como variável
+  2. Funções que recebem funções
+  3. Funções que retornam funções
+  4. sorted() com key
+  5. Map
+  6. Filter
+  7. Map e filter vs list comprehension
+  8. Any e All
+"""
+
+# ----------------------------------------------------------------------
+# 1. Funções como variável
+# ----------------------------------------------------------------------
 
 def saudar(nome):
     return f"Olá, {nome}!"
@@ -29,7 +46,10 @@ operacoes = [dobrar, triplicar, ao_quadrado]
 for operacao in operacoes:
     print(f"{operacao.__name__}(5) = {operacao(5)}")
 
-# Funções que recebem funções
+
+# ----------------------------------------------------------------------
+# 2. Funções que recebem funções
+# ----------------------------------------------------------------------
 
 def aplicar(funcao, valor):
     return funcao(valor)
@@ -50,7 +70,11 @@ numeros = [1, 2, 3, 4, 5]
 print(aplicar_em_lista(dobrar, numeros))        # [2, 4, 6, 8, 10]
 print(aplicar_em_lista(ao_quadrado, numeros))   # [1, 4, 9, 16, 25]
 
-# Funções que retornam funções
+
+# ----------------------------------------------------------------------
+# 3. Funções que retornam funções
+# ----------------------------------------------------------------------
+
 def criar_multiplicador(fator):
     def multiplicar(numero):
         return numero * fator
@@ -79,7 +103,11 @@ print(validar_nota(11))    # False
 print(validar_idade(30))   # True
 print(validar_percentual(110))  # False
 
-# Sorted Key
+
+# ----------------------------------------------------------------------
+# 4. sorted() com key
+# ----------------------------------------------------------------------
+
 # sorted() aceita função como key para definir critério de ordenação
 
 pessoas = [
@@ -118,7 +146,11 @@ ordenados = sorted(alunos, key=lambda x: (-x[1], x[0]))
 print(ordenados)
 # [('Ana', 9.0), ('Miguel', 9.0), ('João', 7.5), ('Paula', 7.5)]
 
-# Map
+
+# ----------------------------------------------------------------------
+# 5. Map
+# ----------------------------------------------------------------------
+
 # map(funcao, iteravel) → aplica função em cada item
 
 # Com função nomeada
@@ -136,7 +168,10 @@ b = [10, 20, 30]
 somados = list(map(lambda x, y: x + y, a, b))
 print(somados)   # [11, 22, 33]
 
-# Filter
+
+# ----------------------------------------------------------------------
+# 6. Filter
+# ----------------------------------------------------------------------
 
 # filter(funcao, iteravel) → mantém itens onde função retorna True
 numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
@@ -154,7 +189,10 @@ usuarios = [
 ativos = list(filter(lambda u: u["ativo"], usuarios))
 print(ativos)
 
-# Map e filter vs list comprehension
+
+# ----------------------------------------------------------------------
+# 7. Map e filter vs list comprehension
+# ----------------------------------------------------------------------
 
 numeros = [1, 2, 3, 4, 5]
 
@@ -169,7 +207,10 @@ print(dobrados_pares)  # [4, 8]
 # Use list comprehension no dia a dia
 # map/filter aparecem em código legado e em contextos funcionais
 
-# Any e All
+
+# ----------------------------------------------------------------------
+# 8. Any e All
+# ----------------------------------------------------------------------
 
 # any() → True se PELO MENOS UM for True
 # all() → True se TODOS forem True
@@ -191,3 +232,13 @@ necessarias = ["ler", "deletar"]
 
 tem_todas = all(p in permissoes for p in necessarias)
 print(tem_todas)  # False → não tem "deletar"
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Qual a diferença entre saudar e saudar()?
+# R: saudar é a função em si; saudar() executa e dá o resultado.
+#
+# P: Para que serve o key do sorted()?
+# R: Recebe uma função que diz por qual critério ordenar.

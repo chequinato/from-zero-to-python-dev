@@ -1,7 +1,27 @@
+"""
+FASE 09 | 48 - EXCEÇÕES COMUNS
+========================================================================
 
-# EXCEPTIONS COMUNS DO PYTHON
+EM UMA FRASE: Os erros que mais aparecem e o que cada um quer dizer.
 
-# ValueError
+NESTE ARQUIVO
+  1. ValueError
+  2. TypeError
+  3. KeyError
+  4. IndexError
+  5. AttributeError
+  6. FileNotFoundError
+  7. json.JSONDecodeError
+  8. ZeroDivisionError
+  9. NameError
+  10. OverflowError e MemoryError
+  11. Hierarquia das exceptions
+  12. Resumo: quando cada um aparece
+"""
+
+# ----------------------------------------------------------------------
+# 1. ValueError
+# ----------------------------------------------------------------------
 
 # Tipo certo, valor errado
 try:
@@ -26,7 +46,10 @@ try:
 except ValueError as e:
     print(e)
 
-# TypeError
+
+# ----------------------------------------------------------------------
+# 2. TypeError
+# ----------------------------------------------------------------------
 
 # Operação com tipo errado
 try:
@@ -46,7 +69,10 @@ try:
 except TypeError as e:
     print(f"TypeError: {e}")   # takes 2 positional arguments but 3 were given
 
-# KeyError
+
+# ----------------------------------------------------------------------
+# 3. KeyError
+# ----------------------------------------------------------------------
 
 # Chave não existe no dicionário
 usuario = {"nome": "Miguel", "idade": 30}
@@ -60,7 +86,10 @@ except KeyError as e:
 email = usuario.get("email", "não informado")
 print(email)   # não informado → sem exceção
 
-# IndexError
+
+# ----------------------------------------------------------------------
+# 4. IndexError
+# ----------------------------------------------------------------------
 
 # Índice fora do range da lista
 lista = [1, 2, 3]
@@ -76,7 +105,10 @@ if len(lista) > 5:
 else:
     print("Índice não existe")
 
-# AttributeError
+
+# ----------------------------------------------------------------------
+# 5. AttributeError
+# ----------------------------------------------------------------------
 
 # Atributo ou método não existe no objeto
 try:
@@ -97,7 +129,10 @@ except AttributeError as e:
 if usuario is not None:
     print(usuario.nome)
 
-# FileNotFoundError
+
+# ----------------------------------------------------------------------
+# 6. FileNotFoundError
+# ----------------------------------------------------------------------
 
 try:
     with open("arquivo_inexistente.txt") as f:
@@ -114,7 +149,10 @@ if caminho.exists():
 else:
     print("Arquivo não existe")
 
-# json.JSONDecodeError
+
+# ----------------------------------------------------------------------
+# 7. json.JSONDecodeError
+# ----------------------------------------------------------------------
 
 import json
 
@@ -131,7 +169,10 @@ def parsear_resposta(texto):
         print("Resposta da API não é JSON válido")
         return None
 
-# ZeroDivisionError
+
+# ----------------------------------------------------------------------
+# 8. ZeroDivisionError
+# ----------------------------------------------------------------------
 
 try:
     resultado = 10 / 0
@@ -145,7 +186,10 @@ if divisor != 0:
 else:
     resultado = None
 
-# NameError
+
+# ----------------------------------------------------------------------
+# 9. NameError
+# ----------------------------------------------------------------------
 
 # Variável não foi definida
 try:
@@ -153,7 +197,10 @@ try:
 except NameError as e:
     print(f"NameError: {e}")   # name 'variavel_inexistente' is not defined
 
-# OverflowError e MemoryError
+
+# ----------------------------------------------------------------------
+# 10. OverflowError e MemoryError
+# ----------------------------------------------------------------------
 
 try:
     import math
@@ -161,7 +208,10 @@ try:
 except OverflowError as e:
     print(f"OverflowError: {e}")
 
-# HIERARQUIA DAS EXCEPTIONS
+
+# ----------------------------------------------------------------------
+# 11. Hierarquia das exceptions
+# ----------------------------------------------------------------------
 
 # BaseException
 # ├── SystemExit            → sys.exit()
@@ -179,7 +229,10 @@ except OverflowError as e:
 #     ├── json.JSONDecodeError (→ ValueError)
 #     └── StopIteration
 
-# RESUMO: QUANDO CADA UM APARECE
+
+# ----------------------------------------------------------------------
+# 12. Resumo: quando cada um aparece
+# ----------------------------------------------------------------------
 
 # ValueError          → tipo certo, valor errado (int("abc"), idade=-1)
 # TypeError           → tipo errado na operação ("a" + 1, len(42))
@@ -191,3 +244,13 @@ except OverflowError as e:
 # ZeroDivisionError   → divisão por zero
 # NameError           → variável não definida
 # StopIteration       → iterator esgotado
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Qual a diferença entre TypeError e ValueError?
+# R: TypeError: tipo errado ("a" + 1). ValueError: tipo certo, valor inválido (int("abc")).
+#
+# P: O que costuma causar 'NoneType' has no attribute?
+# R: Usar o resultado de algo que devolveu None sem checar antes.

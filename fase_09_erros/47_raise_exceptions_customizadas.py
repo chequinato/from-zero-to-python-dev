@@ -1,7 +1,19 @@
+"""
+FASE 09 | 47 - RAISE E EXCEÇÕES PRÓPRIAS
+========================================================================
 
-# RAISE E EXCEPTIONS CUSTOMIZADAS
+EM UMA FRASE: Lançar erros de propósito e criar os seus.
 
-# RAISE
+NESTE ARQUIVO
+  1. Raise
+  2. Exceptions customizadas
+  3. Hierarquia de exceptions
+  4. Boas práticas
+"""
+
+# ----------------------------------------------------------------------
+# 1. Raise
+# ----------------------------------------------------------------------
 
 # raise → lança uma exceção manualmente
 
@@ -42,7 +54,10 @@ except ValueError as e:
     print(e)
     print(f"Causa: {e.__cause__}")
 
-# EXCEPTIONS CUSTOMIZADAS
+
+# ----------------------------------------------------------------------
+# 2. Exceptions customizadas
+# ----------------------------------------------------------------------
 
 # Crie suas próprias herdando de Exception
 
@@ -96,7 +111,10 @@ except ErroRecursoNaoEncontrado as e:
     print(e.recurso)    # Usuário
     print(e.id)         # 99
 
-# HIERARQUIA DE EXCEPTIONS
+
+# ----------------------------------------------------------------------
+# 3. Hierarquia de exceptions
+# ----------------------------------------------------------------------
 
 # Organizar exceções em hierarquia permite capturar no nível certo
 class ErroAWS(ErroBase):
@@ -121,7 +139,10 @@ except ErroAWS as e:
 except ErroBase as e:
     print(f"Erro geral: {e}")  # captura qualquer erro da app
 
-# BOAS PRÁTICAS
+
+# ----------------------------------------------------------------------
+# 4. Boas práticas
+# ----------------------------------------------------------------------
 
 
 # Crie uma exceção base para sua aplicação
@@ -151,3 +172,13 @@ try:
     converter("abc")
 except ValueError:
     print("Quem chamou ficou sabendo do erro e decide o que fazer")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Como criar uma exceção própria?
+# R: Criando uma classe que herda de Exception.
+#
+# P: O que faz um raise sozinho dentro do except?
+# R: Relança o mesmo erro para quem chamou.

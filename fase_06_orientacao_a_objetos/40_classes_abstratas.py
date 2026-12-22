@@ -1,18 +1,37 @@
-# CLASSES ABSTRATAS (ABC)
+"""
+FASE 06 | 40 - CLASSES ABSTRATAS
+========================================================================
 
-# Classe abstrata = não pode ser instanciada diretamente
-# Define um "contrato" que as subclasses DEVEM implementar
+EM UMA FRASE: Um contrato que as subclasses são obrigadas a cumprir.
+
+CONCEITO
+  Classe abstrata = não pode ser instanciada diretamente
+  Define um "contrato" que as subclasses DEVEM implementar
+
+NESTE ARQUIVO
+  1. Problema sem ABC
+  2. Com ABC (mais seguro)
+  3. Obrigando implementação
+  4. Uso real: portas/adaptadores (arquitetura hexagonal)
+  5. Quando usar ABC
+"""
 
 from abc import ABC, abstractmethod
 
-# PROBLEMA SEM ABC
+
+# ----------------------------------------------------------------------
+# 1. Problema sem ABC
+# ----------------------------------------------------------------------
 
 class Forma:
     def area(self):
         raise NotImplementedError("Implemente area()")
         # funciona, mas só falha em TEMPO DE EXECUÇÃO, não avisa antes
 
-# COM ABC (mais seguro)
+
+# ----------------------------------------------------------------------
+# 2. Com ABC (mais seguro)
+# ----------------------------------------------------------------------
 
 class FormaAbstrata(ABC):
     @abstractmethod
@@ -45,7 +64,10 @@ print(retangulo.area())        # 15
 print(retangulo.perimetro())   # 16
 print(retangulo.descricao())   # Esta forma tem área 15.00
 
-# OBRIGANDO IMPLEMENTAÇÃO
+
+# ----------------------------------------------------------------------
+# 3. Obrigando implementação
+# ----------------------------------------------------------------------
 
 class Circulo(FormaAbstrata):
     def __init__(self, raio):
@@ -58,7 +80,10 @@ class Circulo(FormaAbstrata):
 # circulo = Circulo(5)   # TypeError: Can't instantiate
 # Python avisa de cara que falta implementar um método abstrato
 
-# USO REAL: PORTAS/ADAPTADORES (arquitetura hexagonal)
+
+# ----------------------------------------------------------------------
+# 4. Uso real: portas/adaptadores (arquitetura hexagonal)
+# ----------------------------------------------------------------------
 
 class RepositorioPort(ABC):
     @abstractmethod
@@ -98,9 +123,22 @@ repo_s3 = RepositorioS3()
 processar(repo_memoria, {"id": 1, "nome": "Miguel"})
 processar(repo_s3, {"id": 2, "nome": "João"})
 
-# QUANDO USAR ABC
+
+# ----------------------------------------------------------------------
+# 5. Quando usar ABC
+# ----------------------------------------------------------------------
 
 # Quando quer GARANTIR que subclasses implementem certos métodos
 # Definir contratos/interfaces (muito usado em arquitetura hexagonal)
 # Trocar implementações facilmente (memória, S3, banco) sem mudar o resto do código
 # Deixar erros de implementação explícitos cedo, não em produção
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que acontece ao instanciar uma classe abstrata?
+# R: TypeError.
+#
+# P: Qual a vantagem sobre raise NotImplementedError?
+# R: O erro aparece ao criar o objeto, não só quando o método é chamado.

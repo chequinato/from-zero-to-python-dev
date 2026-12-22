@@ -1,10 +1,25 @@
-# @staticmethod E @classmethod
+"""
+FASE 06 | 37 - @staticmethod e @classmethod
+========================================================================
 
-# Método normal → recebe self (a instância)
-# @classmethod   → recebe cls (a classe)
-# @staticmethod  → não recebe nem self nem cls
+EM UMA FRASE: Métodos que não dependem de um objeto específico.
 
-# MÉTODO DE INSTÂNCIA (padrão)
+CONCEITO
+  Método normal → recebe self (a instância)
+  @classmethod   → recebe cls (a classe)
+  @staticmethod  → não recebe nem self nem cls
+
+NESTE ARQUIVO
+  1. Método de instância (padrão)
+  2. @staticmethod
+  3. @classmethod
+  4. Classmethod para contar instâncias
+  5. Comparando os três tipos
+"""
+
+# ----------------------------------------------------------------------
+# 1. Método de instância (padrão)
+# ----------------------------------------------------------------------
 
 class Pessoa:
     def __init__(self, nome):
@@ -16,7 +31,10 @@ class Pessoa:
 pessoa = Pessoa("Miguel")
 print(pessoa.apresentar())   # Olá, sou Miguel
 
-# @staticmethod
+
+# ----------------------------------------------------------------------
+# 2. @staticmethod
+# ----------------------------------------------------------------------
 
 # Não acessa self nem cls
 # Função "utilitária" que faz sentido dentro da classe, mas não usa seus dados
@@ -51,7 +69,10 @@ class Validador:
 print(Validador.validar_email("miguel@email.com"))   # True
 print(Validador.validar_cpf("123.456.789-00"))         # True
 
-# @classmethod
+
+# ----------------------------------------------------------------------
+# 3. @classmethod
+# ----------------------------------------------------------------------
 
 # Recebe cls (a própria classe), não a instância
 # Muito usado para criar "construtores alternativos"
@@ -81,7 +102,10 @@ pessoa3 = Pessoa.a_partir_de_dict({"nome": "Ana", "idade": 28})
 print(pessoa2.nome, pessoa2.idade)   # João 25
 print(pessoa3.nome, pessoa3.idade)   # Ana 28
 
-# CLASSMETHOD PARA CONTAR INSTÂNCIAS
+
+# ----------------------------------------------------------------------
+# 4. Classmethod para contar instâncias
+# ----------------------------------------------------------------------
 
 class Funcionario:
     total = 0   # atributo de classe
@@ -100,7 +124,10 @@ Funcionario("Ana")
 
 print(Funcionario.quantidade_funcionarios())   # 3
 
-# COMPARANDO OS TRÊS TIPOS
+
+# ----------------------------------------------------------------------
+# 5. Comparando os três tipos
+# ----------------------------------------------------------------------
 
 class Exemplo:
     valor_classe = "compartilhado"
@@ -131,3 +158,13 @@ print(obj.metodo_estatico())    # não preciso de nada da classe
 print(Exemplo.metodo_classe())    # funciona
 print(Exemplo.metodo_estatico())  # funciona
 # Exemplo.metodo_instancia()      #  erro, falta self
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que cada um recebe?
+# R: Método normal: self. classmethod: cls. staticmethod: nenhum dos dois.
+#
+# P: Qual o uso mais comum de classmethod?
+# R: Construtores alternativos, como Pessoa.a_partir_de_dict(...).

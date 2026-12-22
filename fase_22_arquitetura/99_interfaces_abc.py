@@ -1,14 +1,31 @@
-# Interfaces ABC - Abstract Base Classes
-
 """
-ABC (Abstract Base Classes) permite definir interfaces formais em Python,
-garantindo que classes derivadas implementem métodos obrigatórios.
+FASE 22 | 99 - INTERFACES COM ABC
+========================================================================
+
+EM UMA FRASE: Definir contratos formais entre classes.
+
+CONCEITO
+  ABC (Abstract Base Classes) permite definir interfaces formais em Python,
+  garantindo que classes derivadas implementem métodos obrigatórios.
+
+NESTE ARQUIVO
+  1. Interface básica
+  2. Métodos abstratos com parâmetros
+  3. Métodos concretos em ABC
+  4. Properties abstratas
+  5. Classmethods abstratos
+  6. Verificação de instância
+  7. Subclasshook
+  8. Melhores práticas
 """
 
 from abc import ABC, abstractmethod
 from typing import List
 
-# ==================== INTERFACE BÁSICA ====================
+
+# ----------------------------------------------------------------------
+# 1. Interface básica
+# ----------------------------------------------------------------------
 
 class FormaGeometrica(ABC):
     """Interface abstrata para formas geométricas"""
@@ -48,7 +65,10 @@ class Circulo(FormaGeometrica):
         import math
         return 2 * math.pi * self.raio
 
-# ==================== MÉTODOS ABSTRATOS COM PARÂMETROS ====================
+
+# ----------------------------------------------------------------------
+# 2. Métodos abstratos com parâmetros
+# ----------------------------------------------------------------------
 
 class ProcessadorDados(ABC):
     """Interface para processamento de dados"""
@@ -71,7 +91,10 @@ class ProcessadorJSON(ProcessadorDados):
     def validar(self, dado: dict) -> bool:
         return "id" in dado and "valor" in dado
 
-# ==================== MÉTODOS CONCRETOS EM ABC ====================
+
+# ----------------------------------------------------------------------
+# 3. Métodos concretos em ABC
+# ----------------------------------------------------------------------
 
 class Veiculo(ABC):
     """Classe abstrata com métodos concretos e abstratos"""
@@ -103,7 +126,10 @@ class Carro(Veiculo):
     def frear(self, decremento: float):
         self._velocidade = max(0, self._velocidade - decremento)
 
-# ==================== PROPERTIES ABSTRATAS ====================
+
+# ----------------------------------------------------------------------
+# 4. Properties abstratas
+# ----------------------------------------------------------------------
 
 class Repositorio(ABC):
     """Interface com properties abstratas"""
@@ -137,7 +163,10 @@ class RepositorioSQL(Repositorio):
     def buscar(self, id: int):
         print(f"Buscando no SQL: {id}")
 
-# ==================== CLASSMETHODS ABSTRATOS ====================
+
+# ----------------------------------------------------------------------
+# 5. Classmethods abstratos
+# ----------------------------------------------------------------------
 
 class Factory(ABC):
     """Factory com classmethod abstrato"""
@@ -172,14 +201,20 @@ class Gato(Animal):
     def fazer_som(self):
         return "Miau!"
 
-# ==================== VERIFICAÇÃO DE INSTÂNCIA ====================
+
+# ----------------------------------------------------------------------
+# 6. Verificação de instância
+# ----------------------------------------------------------------------
 
 def verificar_forma(forma: FormaGeometrica):
     """Função que usa a interface"""
     print(f"Área: {forma.area():.2f}")
     print(f"Perímetro: {forma.perimetro():.2f}")
 
-# ==================== SUBCLASSHOOK ====================
+
+# ----------------------------------------------------------------------
+# 7. Subclasshook
+# ----------------------------------------------------------------------
 
 class MinhaInterface(ABC):
     """Interface com __subclasshook__ customizado"""
@@ -196,7 +231,10 @@ class ClasseComMetodo:
     def metodo_obrigatorio(self):
         return "Implementado"
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 8. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS PARA ABC:
@@ -241,3 +279,13 @@ if __name__ == "__main__":
     print("\n--- Verificação de Instância ---")
     print(f"Retângulo é FormaGeometrica: {isinstance(retangulo, FormaGeometrica)}")
     print(f"ClasseComMetodo é MinhaInterface: {issubclass(ClasseComMetodo, MinhaInterface)}")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Uma ABC pode ter métodos prontos?
+# R: Sim, pode misturar abstratos e concretos.
+#
+# P: ABC ou Protocol?
+# R: ABC exige herança; Protocol aceita qualquer classe com os métodos certos.

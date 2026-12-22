@@ -1,11 +1,32 @@
-# Mypy - Verificação Estática de Tipos
-
 """
-Mypy é um verificador estático de tipos para Python que ajuda
-a encontrar erros de tipo antes de executar o código.
+FASE 19 | 92 - MYPY
+========================================================================
+
+EM UMA FRASE: Encontra erros de tipo sem rodar o código.
+
+CONCEITO
+  Mypy é um verificador estático de tipos para Python que ajuda
+  a encontrar erros de tipo antes de executar o código.
+
+NESTE ARQUIVO
+  1. Configuração básica
+  2. Verificação de tipos básica
+  3. Verificação de retorno
+  4. Verificação de parâmetros
+  5. Verificação de optional
+  6. Verificação de listas
+  7. Verificação de dicionários
+  8. Type ignore
+  9. Cast
+  10. Type guards
+  11. Verificação de classes
+  12. Configuração strict
+  13. Melhores práticas
 """
 
-# ==================== CONFIGURAÇÃO BÁSICA ====================
+# ----------------------------------------------------------------------
+# 1. Configuração básica
+# ----------------------------------------------------------------------
 
 # mypy.ini
 """
@@ -16,7 +37,10 @@ warn_unused_configs = True
 disallow_untyped_defs = True
 """
 
-# ==================== VERIFICAÇÃO DE TIPOS BÁSICA ====================
+
+# ----------------------------------------------------------------------
+# 2. Verificação de tipos básica
+# ----------------------------------------------------------------------
 
 def soma_correta(a: int, b: int) -> int:
     """Função com tipos corretos"""
@@ -26,7 +50,10 @@ def soma_incorreta(a: int, b: int) -> int:
     """Função com erro de tipo (mypy vai reclamar)"""
     return str(a) + str(b)  # type: ignore
 
-# ==================== VERIFICAÇÃO DE RETORNO ====================
+
+# ----------------------------------------------------------------------
+# 3. Verificação de retorno
+# ----------------------------------------------------------------------
 
 def obter_valor() -> int:
     """Retorna int corretamente"""
@@ -36,7 +63,10 @@ def obter_valor_errado() -> int:
     """Retorna str quando deveria retornar int (erro mypy)"""
     return "42"  # type: ignore
 
-# ==================== VERIFICAÇÃO DE PARÂMETROS ====================
+
+# ----------------------------------------------------------------------
+# 4. Verificação de parâmetros
+# ----------------------------------------------------------------------
 
 def processar_string(texto: str) -> str:
     """Processa string corretamente"""
@@ -50,7 +80,10 @@ def chamada_incorreta():
     """Chama função com tipo errado (erro mypy)"""
     return processar_string(123)  # type: ignore
 
-# ==================== VERIFICAÇÃO DE OPTIONAL ====================
+
+# ----------------------------------------------------------------------
+# 5. Verificação de optional
+# ----------------------------------------------------------------------
 
 from typing import Optional
 
@@ -70,9 +103,13 @@ def usar_usuario_correto(usuario_id: int) -> str:
 def usar_usuario_incorreto(usuario_id: int) -> str:
     """Não verifica None (erro mypy)"""
     usuario = obter_usuario(usuario_id)
-    return usuario.upper()  # type: ignore  (se vier None → AttributeError)
+    # O "type: ignore" só cala o mypy: se vier None, ainda dá AttributeError
+    return usuario.upper()  # type: ignore
 
-# ==================== VERIFICAÇÃO DE LISTAS ====================
+
+# ----------------------------------------------------------------------
+# 6. Verificação de listas
+# ----------------------------------------------------------------------
 
 from typing import List
 
@@ -88,7 +125,10 @@ def chamada_lista_incorreta():
     """Chama com lista incorreta (erro mypy)"""
     return processar_lista(["1", "2", "3"])  # type: ignore
 
-# ==================== VERIFICAÇÃO DE DICIONÁRIOS ====================
+
+# ----------------------------------------------------------------------
+# 7. Verificação de dicionários
+# ----------------------------------------------------------------------
 
 from typing import Dict
 
@@ -104,7 +144,10 @@ def chamada_dict_incorreta():
     """Chama com dict incorreto (erro mypy)"""
     return processar_dict({"a": "1", "b": "2"})  # type: ignore
 
-# ==================== TYPE IGNORE ====================
+
+# ----------------------------------------------------------------------
+# 8. Type ignore
+# ----------------------------------------------------------------------
 
 def funcao_com_type_ignore(valor: int) -> str:
     """Função que usa type: ignore para suprimir erro"""
@@ -112,7 +155,10 @@ def funcao_com_type_ignore(valor: int) -> str:
     # use apenas quando o mypy não consegue inferir o tipo
     return str(valor)  # type: ignore
 
-# ==================== CAST ====================
+
+# ----------------------------------------------------------------------
+# 9. Cast
+# ----------------------------------------------------------------------
 
 from typing import cast
 
@@ -124,7 +170,10 @@ def processar_union(valor: int | str) -> int:
         return valor_int * 2
     return valor * 2
 
-# ==================== TYPE GUARDS ====================
+
+# ----------------------------------------------------------------------
+# 10. Type guards
+# ----------------------------------------------------------------------
 
 from typing import Any, TypeGuard  # TypeGuard: Python 3.10+
 
@@ -139,7 +188,10 @@ def processar_com_type_guard(valor: Any) -> str:
         return valor.upper()
     return str(valor)
 
-# ==================== VERIFICAÇÃO DE CLASSES ====================
+
+# ----------------------------------------------------------------------
+# 11. Verificação de classes
+# ----------------------------------------------------------------------
 
 class Usuario:
     def __init__(self, nome: str, idade: int):
@@ -162,7 +214,10 @@ def chamada_classe_incorreta():
     """Chama com objeto incorreto (erro mypy)"""
     return processar_usuario("João")  # type: ignore
 
-# ==================== CONFIGURAÇÃO STRICT ====================
+
+# ----------------------------------------------------------------------
+# 12. Configuração strict
+# ----------------------------------------------------------------------
 
 # Para habilitar modo strict no mypy.ini:
 """
@@ -183,7 +238,10 @@ strict = True
 # - warn_return_any
 # - no_implicit_reexport
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 13. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS PARA MYPY:
@@ -220,3 +278,13 @@ if __name__ == "__main__":
     print("\nPara verificar tipos com mypy:")
     print("mypy fase_19_tipagem/92_mypy.py")
     print("mypy --strict fase_19_tipagem/92_mypy.py")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O mypy muda a execução do programa?
+# R: Não, só analisa o código.
+#
+# P: Quando usar # type: ignore?
+# R: Raramente: quando o mypy erra e não há outra saída.

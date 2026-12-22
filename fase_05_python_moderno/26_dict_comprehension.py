@@ -1,10 +1,24 @@
+"""
+FASE 05 | 26 - DICT E SET COMPREHENSION
+========================================================================
 
-# Dict Comprehension
+EM UMA FRASE: A mesma ideia da list comprehension, para dicionários e sets.
 
-# Forma pythônica de criar dicionários em uma linha
-# {chave: valor for item in iterável if condição}
+CONCEITO
+  Forma pythônica de criar dicionários em uma linha
+  {chave: valor for item in iterável if condição}
 
-# Básico
+NESTE ARQUIVO
+  1. Básico
+  2. Com condição
+  3. Transformando valores
+  4. Exemplos reais
+  5. Set comprehension (bônus)
+"""
+
+# ----------------------------------------------------------------------
+# 1. Básico
+# ----------------------------------------------------------------------
 
 # Quadrados como dicionário
 quadrados = {x: x ** 2 for x in range(1, 6)}
@@ -21,7 +35,11 @@ valores = ["Miguel", 30, "Jundiaí"]
 dicionario = {k: v for k, v in zip(chaves, valores)}
 print(dicionario)  # {'nome': 'Miguel', 'idade': 30, 'cidade': 'Jundiaí'}
 
-# Com condição
+
+# ----------------------------------------------------------------------
+# 2. Com condição
+# ----------------------------------------------------------------------
+
 numeros = {x: x ** 2 for x in range(1, 11) if x % 2 == 0}
 print(numeros)  # {2: 4, 4: 16, 6: 36, 8: 64, 10: 100}
 
@@ -34,7 +52,10 @@ print(caros)  # {'notebook': 3500, 'monitor': 1200}
 baratos = {k: v for k, v in precos.items() if v <= 250}
 print(baratos)  # {'mouse': 150, 'teclado': 250}
 
-# Transformando valores
+
+# ----------------------------------------------------------------------
+# 3. Transformando valores
+# ----------------------------------------------------------------------
 
 # Aplicando desconto
 precos = {"notebook": 3500, "mouse": 150, "teclado": 250}
@@ -51,7 +72,10 @@ dados_sujos = {"  Nome  ": "Miguel", "  Idade  ": 30}
 limpo = {k.strip().lower(): v for k, v in dados_sujos.items()}
 print(limpo)  # {'nome': 'Miguel', 'idade': 30}
 
-# Exemplos reais
+
+# ----------------------------------------------------------------------
+# 4. Exemplos reais
+# ----------------------------------------------------------------------
 
 # Indexando lista por campo (muito usado!)
 usuarios = [
@@ -72,9 +96,23 @@ palavras = ["python", "java", "python", "go", "python", "java"]
 contagem = {p: palavras.count(p) for p in set(palavras)}
 print(contagem)  # {'go': 1, 'java': 2, 'python': 3}
 
-# Set comprehension (bônus)
+
+# ----------------------------------------------------------------------
+# 5. Set comprehension (bônus)
+# ----------------------------------------------------------------------
+
 numeros = [1, 2, 2, 3, 3, 3, 4]
 unicos = {x for x in numeros}
 print(unicos)   # {1, 2, 3, 4}
 pares_unicos = {x for x in numeros if x % 2 == 0}
 print(pares_unicos)  # {2, 4}
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Como inverter chave e valor?
+# R: {v: k for k, v in d.items()}
+#
+# P: O que diferencia dict de set comprehension?
+# R: O dict tem chave: valor; o set tem só o valor.

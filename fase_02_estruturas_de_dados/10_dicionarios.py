@@ -1,8 +1,32 @@
+"""
+FASE 02 | 10 - DICIONÁRIOS
+========================================================================
 
-# Dicionários em Python
+EM UMA FRASE: Coleção de pares chave: valor, com busca rápida pela chave.
 
-# Dicionário é uma coleção de pares chave:valor
-# Ordenado (Python 3.7+), mutável, chaves únicas
+CONCEITO
+  Dicionário é uma coleção de pares chave:valor
+  Ordenado (Python 3.7+), mutável, chaves únicas
+
+NESTE ARQUIVO
+  1. Criando dicionários e acessando pela chave
+  2. get() → mais seguro, não gera erro se a chave não existir
+  3. Modificando valores
+  4. Adicionando novas chaves
+  5. Removendo chaves
+  6. update() → atualiza com outro dicionário
+  7. Métodos essenciais
+  8. Iterando sobre dicionário
+  9. in → verificando se chave existe
+  10. setdefault() → define valor se chave não existir
+  11. copy() → cópia independente
+  12. Dicionários aninhados
+  13. Padrões reais com dicionários
+"""
+
+# ----------------------------------------------------------------------
+# 1. Criando dicionários e acessando pela chave
+# ----------------------------------------------------------------------
 
 vazio = {}
 cliente = {
@@ -22,7 +46,10 @@ print(cliente["idade"])
 print(cliente["ativo"])
 print(cliente["saldo"])
 
-# get() → mais seguro, não gera erro se a chave não existir
+
+# ----------------------------------------------------------------------
+# 2. get() → mais seguro, não gera erro se a chave não existir
+# ----------------------------------------------------------------------
 
 print(cliente.get("idade"))
 print(cliente.get("nome"))
@@ -30,11 +57,19 @@ print(cliente.get("ativo"))
 
 print(cliente.get("Email", "N/A"))
 
-# Modificando valores
+
+# ----------------------------------------------------------------------
+# 3. Modificando valores
+# ----------------------------------------------------------------------
+
 cliente["idade"] = 31
 print(cliente["idade"])  # 31
 
-# Adicionando novas chaves
+
+# ----------------------------------------------------------------------
+# 4. Adicionando novas chaves
+# ----------------------------------------------------------------------
+
 cliente["email"] = "miguel@email.com"
 cliente["cidade"] = "São Paulo"
 print(cliente)
@@ -42,7 +77,11 @@ print(cliente)
 cliente["endereço"] = "Rua abc"
 print(cliente)
 
-# Removendo chaves
+
+# ----------------------------------------------------------------------
+# 5. Removendo chaves
+# ----------------------------------------------------------------------
+
 del cliente["cidade"]
 print(cliente)
 
@@ -50,11 +89,18 @@ removido = cliente.pop("email")   # remove e retorna o valor
 print(removido)   # miguel@email.com
 print(cliente)
 
-# update() → atualiza com outro dicionário
+
+# ----------------------------------------------------------------------
+# 6. update() → atualiza com outro dicionário
+# ----------------------------------------------------------------------
+
 cliente.update({"cidade": "Jundiaí", "telefone": "11-99999-9999"})
 print(cliente)
 
-# Métodos essenciais
+
+# ----------------------------------------------------------------------
+# 7. Métodos essenciais
+# ----------------------------------------------------------------------
 
 produto = {
     "nome": "Notebook",
@@ -75,7 +121,10 @@ print(produto.values())
 print(produto.items())
 # dict_items([('nome', 'Notebook'), ('preco', 3500.0), ...])
 
-# Iterando sobre dicionário
+
+# ----------------------------------------------------------------------
+# 8. Iterando sobre dicionário
+# ----------------------------------------------------------------------
 
 for chave in produto:  # percorrer o dicionário direto = percorrer as chaves
     print(chave)
@@ -86,25 +135,41 @@ for valor in produto.values():
 for chave, valor in produto.items():
     print(chave, valor)
 
-# in → verificando se chave existe
+
+# ----------------------------------------------------------------------
+# 9. in → verificando se chave existe
+# ----------------------------------------------------------------------
+
 print("nome" in produto)      # True
 print("desconto" in produto)  # False
 
-# setdefault() → define valor se chave não existir
+
+# ----------------------------------------------------------------------
+# 10. setdefault() → define valor se chave não existir
+# ----------------------------------------------------------------------
+
 produto.setdefault("desconto", 0)
 print(produto["desconto"])  # 0
 
 produto.setdefault("nome", "Outro")  # não muda, já existe
 print(produto["nome"])  # Notebook
 
-# copy() → cópia independente
+
+# ----------------------------------------------------------------------
+# 11. copy() → cópia independente
+# ----------------------------------------------------------------------
+
 original = {"a": 1, "b": 2}
 copia = original.copy()
 copia["c"] = 3
 print(original)  # {"a": 1, "b": 2} → não afetado
 print(copia)
 
-# Dicionários aninhados
+
+# ----------------------------------------------------------------------
+# 12. Dicionários aninhados
+# ----------------------------------------------------------------------
+
 usuarios = {
     "miguel": {
         "email": "miguel@email.com",
@@ -129,7 +194,10 @@ for usuario, dados in usuarios.items():
     for chave, valor in dados.items():
         print(f"  {chave}: {valor}")
 
-# Padrões reais com dicionários
+
+# ----------------------------------------------------------------------
+# 13. Padrões reais com dicionários
+# ----------------------------------------------------------------------
 
 # Resposta de API (JSON vira dicionário)
 resposta_api = {
@@ -168,3 +236,13 @@ print(nome)  # Guilherme
 resposta_api3 = {}
 nome = resposta_api3.get("data", {}).get("nome", "usuário desconhecido")
 print(nome)  # usuário desconhecido
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Qual a diferença entre d["x"] e d.get("x")?
+# R: Se a chave não existir, d["x"] dá KeyError e d.get("x") devolve None (ou o padrão que você passar).
+#
+# P: Como percorrer chave e valor juntos?
+# R: for chave, valor in d.items():

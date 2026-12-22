@@ -1,6 +1,19 @@
-# IMPORT EM PYTHON
+"""
+FASE 10 | 49 - IMPORTS
+========================================================================
 
-# FORMAS DE IMPORTAR
+EM UMA FRASE: Trazer código de outros módulos para o seu.
+
+NESTE ARQUIVO
+  1. Formas de importar
+  2. Biblioteca padrão (stdlib)
+  3. Ordem de busca do Python
+  4. Importação lazy (dentro de função)
+"""
+
+# ----------------------------------------------------------------------
+# 1. Formas de importar
+# ----------------------------------------------------------------------
 
 # --- import simples ---
 import math
@@ -34,7 +47,10 @@ print(raiz_quadrada(64))   # 8.0
 # from math import *   # traz tudo, polui o namespace
 # print(sqrt(4))       # funciona mas não fica claro de onde veio
 
-# BIBLIOTECA PADRÃO (stdlib)
+
+# ----------------------------------------------------------------------
+# 2. Biblioteca padrão (stdlib)
+# ----------------------------------------------------------------------
 
 # Já vem com Python, não precisa instalar
 
@@ -104,7 +120,10 @@ if email:
 todos_numeros = re.findall(r"\d+", texto)
 print(todos_numeros)   # ['11', '99999', '9999']
 
-# ORDEM DE BUSCA DO PYTHON
+
+# ----------------------------------------------------------------------
+# 3. Ordem de busca do Python
+# ----------------------------------------------------------------------
 
 # Quando você faz "import X", Python busca nessa ordem:
 # 1. sys.modules (cache — já foi importado antes?)
@@ -113,7 +132,10 @@ print(todos_numeros)   # ['11', '99999', '9999']
 
 print(sys.path)   # lista de caminhos que Python busca
 
-# IMPORTAÇÃO LAZY (dentro de função)
+
+# ----------------------------------------------------------------------
+# 4. Importação lazy (dentro de função)
+# ----------------------------------------------------------------------
 
 # Importar dentro de função → só carrega quando necessário
 def processar_csv(caminho):
@@ -122,3 +144,13 @@ def processar_csv(caminho):
         return list(csv.reader(f))
 
 # Útil quando o módulo é pesado e nem sempre necessário
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Por que evitar "from x import *"?
+# R: Traz tudo e fica difícil saber de onde veio cada nome.
+#
+# P: O que é a biblioteca padrão?
+# R: Os módulos que já vêm com o Python, sem precisar de pip.

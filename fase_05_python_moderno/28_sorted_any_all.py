@@ -1,7 +1,19 @@
+"""
+FASE 05 | 28 - SORTED, ANY E ALL
+========================================================================
 
-# Sorted, any e all
+EM UMA FRASE: Ordenar e testar condições em coleções inteiras.
 
-# Sorted
+NESTE ARQUIVO
+  1. Sorted
+  2. Any
+  3. All
+  4. Any vs All
+"""
+
+# ----------------------------------------------------------------------
+# 1. Sorted
+# ----------------------------------------------------------------------
 
 # sorted() → retorna NOVA lista ordenada (não modifica original)
 # list.sort() → modifica a lista no lugar, retorna None
@@ -45,7 +57,10 @@ ordenados = sorted(alunos, key=lambda a: (-a["nota"], a["nome"]))
 for a in ordenados:
     print(f"{a['nome']}: {a['nota']}")
 
-# Any
+
+# ----------------------------------------------------------------------
+# 2. Any
+# ----------------------------------------------------------------------
 
 # any() → True se PELO MENOS UM elemento for True
 # Para no primeiro True que encontrar (não olha o resto)
@@ -70,7 +85,10 @@ permissoes_usuario = ["ler", "escrever"]
 pode_acessar = any(p in permissoes_usuario for p in ["deletar", "escrever"])
 print(pode_acessar)  # True → tem pelo menos "escrever"
 
-# All
+
+# ----------------------------------------------------------------------
+# 3. All
+# ----------------------------------------------------------------------
 
 # all() → True se TODOS os elementos forem True
 # Para quando achar o primeiro False
@@ -102,7 +120,10 @@ pedidos = [
 todos_aprovados = all(p["status"] == "aprovado" for p in pedidos)
 print(todos_aprovados)  # False
 
-# Any vs All
+
+# ----------------------------------------------------------------------
+# 4. Any vs All
+# ----------------------------------------------------------------------
 
 estoque = [0, 0, 5, 0, 0]
 
@@ -110,3 +131,13 @@ print(any(x > 0 for x in estoque))   # True  → tem algum disponível
 print(all(x > 0 for x in estoque))   # False → nem todos disponíveis
 print(all(x == 0 for x in estoque))  # False → nem todos zerados
 print(any(x == 0 for x in estoque))  # True  → algum zerado
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Qual a diferença entre sorted() e .sort()?
+# R: sorted() devolve uma nova lista; .sort() altera a original e devolve None.
+#
+# P: Quanto dá all([])?
+# R: True (não há nenhum item falso). Já any([]) é False.

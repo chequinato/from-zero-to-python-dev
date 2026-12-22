@@ -1,10 +1,23 @@
+"""
+FASE 14 | 68 - STATUS CODES
+========================================================================
 
-'''
+EM UMA FRASE: O número que diz o que aconteceu com a requisição.
 
-Status codes são números de 3 dígitos que a API devolve pra dizer o que aconteceu com a requisição.
-Eles são agrupados por faixa — o primeiro dígito já te diz a categoria geral.
+CONCEITO
+  Status codes são números de 3 dígitos que a API devolve pra dizer o que aconteceu com a requisição.
+  Eles são agrupados por faixa — o primeiro dígito já te diz a categoria geral.
 
-'''
+NESTE ARQUIVO
+  1. As faixas (o primeiro dígito)
+  2. Os mais comuns do dia a dia
+  3. Verificando status code na prática
+  4. Atalho útil - ok e raise_for_status
+"""
+
+# ----------------------------------------------------------------------
+# 1. As faixas (o primeiro dígito)
+# ----------------------------------------------------------------------
 
 # 1xx - informational (requisição recebida, processando)
 # 2xx - success (deu certo)
@@ -12,7 +25,10 @@ Eles são agrupados por faixa — o primeiro dígito já te diz a categoria gera
 # 4xx - client error (erro do lado de quem fez a requisição)
 # 5xx - server error (erro do lado do servidor)
 
-# Os mais comuns do dia a dia:
+
+# ----------------------------------------------------------------------
+# 2. Os mais comuns do dia a dia
+# ----------------------------------------------------------------------
 
 # 2xx - Sucesso
 # 200 OK              → deu tudo certo (GET, PUT, PATCH, DELETE)
@@ -31,7 +47,11 @@ Eles são agrupados por faixa — o primeiro dígito já te diz a categoria gera
 # 502 Bad Gateway           → servidor intermediário recebeu resposta inválida
 # 503 Service Unavailable   → servidor fora do ar/sobrecarregado
 
-# Verificando status code na prática:
+
+# ----------------------------------------------------------------------
+# 3. Verificando status code na prática
+# ----------------------------------------------------------------------
+
 import requests
 
 resposta = requests.get("https://jsonplaceholder.typicode.com/users")
@@ -46,7 +66,10 @@ elif resposta.status_code == 404:
 elif resposta.status_code == 500:
     print("Erro no servidor")
 
-# Atalho útil - ok e raise_for_status
+
+# ----------------------------------------------------------------------
+# 4. Atalho útil - ok e raise_for_status
+# ----------------------------------------------------------------------
 
 resposta = requests.get("https://jsonplaceholder.typicode.com/users")
 print(resposta.ok) # True se status_code for menor que 400
@@ -59,3 +82,13 @@ try:
     resposta.raise_for_status()
 except requests.exceptions.HTTPError as erro:
     print(f"Erro HTTP: {erro}")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Quem errou em um 4xx e em um 5xx?
+# R: 4xx: quem chamou (cliente). 5xx: o servidor.
+#
+# P: Qual a diferença entre 401 e 403?
+# R: 401: não autenticado. 403: autenticado, mas sem permissão.

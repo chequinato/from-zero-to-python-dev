@@ -1,15 +1,34 @@
-# Logging - Sistema de Logs em Python
-
 """
-O módulo logging fornece um sistema flexível de eventos de logging
-para aplicações Python, permitindo diferentes níveis de severidade.
+FASE 21 | 95 - LOGGING
+========================================================================
+
+EM UMA FRASE: Registrar o que acontece no programa, no lugar do print.
+
+CONCEITO
+  O módulo logging fornece um sistema flexível de eventos de logging
+  para aplicações Python, permitindo diferentes níveis de severidade.
+
+NESTE ARQUIVO
+  1. Configuração básica
+  2. Níveis de logging
+  3. Configuração avançada
+  4. Logging em módulos
+  5. Logging com exceptions
+  6. Logging estruturado
+  7. Logging com filtros
+  8. Logging com rotation
+  9. Logging em classes
+  10. Melhores práticas
 """
 
 import logging
 import sys
 from datetime import datetime
 
-# ==================== CONFIGURAÇÃO BÁSICA ====================
+
+# ----------------------------------------------------------------------
+# 1. Configuração básica
+# ----------------------------------------------------------------------
 
 def configurar_logging_basico():
     """Configura logging básico"""
@@ -31,7 +50,10 @@ def exemplo_logging_basico():
     logger.error("Mensagem de erro")
     logger.critical("Mensagem crítica")
 
-# ==================== NÍVEIS DE LOGGING ====================
+
+# ----------------------------------------------------------------------
+# 2. Níveis de logging
+# ----------------------------------------------------------------------
 
 def exemplo_niveis():
     """Demonstra os diferentes níveis de logging"""
@@ -52,7 +74,10 @@ def exemplo_niveis():
     # CRITICAL: Erro muito sério, programa pode não continuar
     logger.critical("Sistema sem memória disponível")
 
-# ==================== CONFIGURAÇÃO AVANÇADA ====================
+
+# ----------------------------------------------------------------------
+# 3. Configuração avançada
+# ----------------------------------------------------------------------
 
 def configurar_logging_avancado():
     """Configura logging avançado com handlers"""
@@ -81,7 +106,10 @@ def configurar_logging_avancado():
     
     return logger
 
-# ==================== LOGGING EM MÓDULOS ====================
+
+# ----------------------------------------------------------------------
+# 4. Logging em módulos
+# ----------------------------------------------------------------------
 
 def criar_logger_modulo(nome_modulo):
     """Cria logger para um módulo específico"""
@@ -105,7 +133,10 @@ def exemplo_modulos():
     logger_db.info("Conectando ao banco de dados...")
     logger_api.info("Recebendo requisição HTTP...")
 
-# ==================== LOGGING COM EXCEPTIONS ====================
+
+# ----------------------------------------------------------------------
+# 5. Logging com exceptions
+# ----------------------------------------------------------------------
 
 def exemplo_exception():
     """Exemplo de logging com informações de exceção"""
@@ -118,7 +149,10 @@ def exemplo_exception():
         # Ou usando logger.exception
         logger.exception("Erro ao dividir por zero")
 
-# ==================== LOGGING ESTRUTURADO ====================
+
+# ----------------------------------------------------------------------
+# 6. Logging estruturado
+# ----------------------------------------------------------------------
 
 def exemplo_logging_estruturado():
     """Exemplo de logging estruturado"""
@@ -130,7 +164,10 @@ def exemplo_logging_estruturado():
     # Em produção, considere usar bibliotecas como structlog
     # para logging estruturado mais avançado
 
-# ==================== LOGGING COM FILTROS ====================
+
+# ----------------------------------------------------------------------
+# 7. Logging com filtros
+# ----------------------------------------------------------------------
 
 class FiltroDebug(logging.Filter):
     """Filtro personalizado para mensagens de debug"""
@@ -150,7 +187,10 @@ def exemplo_filtro():
     logger.debug("Esta mensagem vai passar")
     logger.info("Esta mensagem não vai passar")
 
-# ==================== LOGGING COM ROTATION ====================
+
+# ----------------------------------------------------------------------
+# 8. Logging com rotation
+# ----------------------------------------------------------------------
 
 def configurar_rotation():
     """Configura logging com rotação de arquivos"""
@@ -191,7 +231,10 @@ def configurar_time_rotation():
     
     logger.addHandler(handler)
 
-# ==================== LOGGING EM CLASSES ====================
+
+# ----------------------------------------------------------------------
+# 9. Logging em classes
+# ----------------------------------------------------------------------
 
 class Servico:
     """Classe com logging integrado"""
@@ -219,7 +262,10 @@ class Servico:
             self.logger.error(f"Erro no processamento: {e}")
             raise
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 10. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS PARA LOGGING:
@@ -260,3 +306,13 @@ if __name__ == "__main__":
     print("\n--- Exemplo de Classe ---")
     servico = Servico()
     servico.processar([1, 2, 3, 4, 5])
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Quais são os níveis, do menor para o maior?
+# R: DEBUG, INFO, WARNING, ERROR, CRITICAL.
+#
+# P: Como registrar um erro com o traceback?
+# R: logger.exception("mensagem") dentro do except.

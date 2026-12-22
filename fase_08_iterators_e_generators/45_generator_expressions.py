@@ -1,9 +1,24 @@
-# GENERATOR EXPRESSIONS
+"""
+FASE 08 | 45 - GENERATOR EXPRESSIONS
+========================================================================
 
-# Sintaxe igual ao list comprehension mas com ()
-# Não cria a lista — gera os valores sob demanda
+EM UMA FRASE: List comprehension com parênteses: gera sob demanda.
 
-# LIST COMPREHENSION vs GENERATOR EXPRESSION
+CONCEITO
+  Sintaxe igual ao list comprehension mas com ()
+  Não cria a lista — gera os valores sob demanda
+
+NESTE ARQUIVO
+  1. List comprehension vs generator expression
+  2. Com funções que aceitam iterável
+  3. Com condição
+  4. Quando usar cada um
+  5. Generator expression vs yield
+"""
+
+# ----------------------------------------------------------------------
+# 1. List comprehension vs generator expression
+# ----------------------------------------------------------------------
 
 # List comprehension → cria lista inteira na memória
 lista = [x ** 2 for x in range(10)]
@@ -18,13 +33,17 @@ print(type(gen))      # <class 'generator'>
 # Iterando sobre generator expression
 for valor in gen:
     print(valor, end=" ")   # 0 1 4 9 16 25 36 49 64 81
+print()   # só para pular a linha
 
 # Generator só pode ser percorrido UMA vez!
 gen = (x ** 2 for x in range(5))
 print(list(gen))   # [0, 1, 4, 9, 16]
 print(list(gen))   # [] → já foi consumido!
 
-# COM FUNÇÕES QUE ACEITAM ITERÁVEL
+
+# ----------------------------------------------------------------------
+# 2. Com funções que aceitam iterável
+# ----------------------------------------------------------------------
 
 numeros = range(1, 11)
 
@@ -45,7 +64,10 @@ print(tem_par)   # True → parou no 4, não processou o resto
 todos_positivos = all(x > 0 for x in [1, 2, 3, 4, 5])
 print(todos_positivos)   # True
 
-# COM CONDIÇÃO
+
+# ----------------------------------------------------------------------
+# 3. Com condição
+# ----------------------------------------------------------------------
 
 pares = (x for x in range(20) if x % 2 == 0)
 print(list(pares))   # [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]
@@ -54,7 +76,10 @@ print(list(pares))   # [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]
 resultado = (x ** 2 for x in range(20) if x % 2 == 0 if x > 5)
 print(list(resultado))   # [36, 64, 100, 144, 196, 256, 324]
 
-# QUANDO USAR CADA UM
+
+# ----------------------------------------------------------------------
+# 4. Quando usar cada um
+# ----------------------------------------------------------------------
 
 # List comprehension  → quando precisa reutilizar os dados
 #                     → quando precisa indexar: lista[0]
@@ -83,7 +108,10 @@ print(total_salarios)   # 11000
 media = total_salarios / sum(1 for u in usuarios if u["ativo"])
 print(media)   # 5500.0
 
-# GENERATOR EXPRESSION vs YIELD
+
+# ----------------------------------------------------------------------
+# 5. Generator expression vs yield
+# ----------------------------------------------------------------------
 
 # Generator expression → simples, uma linha
 quadrados = (x ** 2 for x in range(10))
@@ -98,3 +126,14 @@ def quadrados_pares_ate(limite):
 
 for valor in quadrados_pares_ate(20):
     print(valor, end=" ")   # 16 36 64 100 144 196 256 324
+print()   # só para pular a linha
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Dá para percorrer duas vezes?
+# R: Não. Depois de consumido, fica vazio.
+#
+# P: Quando preferir a lista?
+# R: Quando precisa reutilizar, indexar ou saber o tamanho.

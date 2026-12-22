@@ -1,14 +1,31 @@
-'''
-O módulo os é a interface do Python com o sistema operacional - navegar em pastas,
-criar diretórios, renomear arquivos, ler variáveis de ambiente...
+"""
+FASE 11 | 56 - MÓDULO OS
+========================================================================
 
-Para caminhos e arquivos, prefira o pathlib (arquivo anterior).
-O os continua muito usado para variáveis de ambiente.
-'''
+EM UMA FRASE: Conversar com o sistema operacional.
+
+CONCEITO
+  O módulo os é a interface do Python com o sistema operacional - navegar em pastas,
+  criar diretórios, renomear arquivos, ler variáveis de ambiente...
+
+  Para caminhos e arquivos, prefira o pathlib (arquivo anterior).
+  O os continua muito usado para variáveis de ambiente.
+
+NESTE ARQUIVO
+  1. Variáveis de ambiente
+  2. Criando pastas
+  3. Navegação de pastas
+  4. Renomeando e removendo
+  5. os.path (jeito antigo de lidar com caminhos)
+  6. Informações do sistema
+"""
 
 import os
 
-# Variáveis de ambiente
+
+# ----------------------------------------------------------------------
+# 1. Variáveis de ambiente
+# ----------------------------------------------------------------------
 
 valor = os.getenv("PATH")
 print(valor)
@@ -28,7 +45,10 @@ DB_HOST = os.getenv("DB_HOST", "localhost")
 DB_USER = os.getenv("DB_USER", "root")
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"   # env é sempre texto!
 
-# Criando pastas
+
+# ----------------------------------------------------------------------
+# 2. Criando pastas
+# ----------------------------------------------------------------------
 
 # Tudo dentro de uma pasta de exemplo (está no .gitignore)
 PASTA = "arquivos_exemplo"
@@ -39,7 +59,10 @@ pasta_nova = os.path.join(PASTA, "pasta_nova")
 if not os.path.exists(pasta_nova):
     os.mkdir(pasta_nova)
 
-# Navegação de pastas
+
+# ----------------------------------------------------------------------
+# 3. Navegação de pastas
+# ----------------------------------------------------------------------
 
 pasta_original = os.getcwd()   # getcwd = pasta atual
 print(pasta_original)
@@ -48,7 +71,10 @@ os.chdir(PASTA)          # entra na pasta
 print(os.listdir("."))   # lista arquivos e pastas daqui
 os.chdir(pasta_original) # volta (sempre volte!)
 
-# Renomeando e removendo
+
+# ----------------------------------------------------------------------
+# 4. Renomeando e removendo
+# ----------------------------------------------------------------------
 
 antigo = os.path.join(PASTA, "antigo.txt")
 novo = os.path.join(PASTA, "novo.txt")
@@ -60,7 +86,10 @@ os.replace(antigo, novo)   # renomeia (os.rename dá erro no Windows se o destin
 os.remove(novo)            # deleta ARQUIVO (não vai para a lixeira!)
 os.rmdir(pasta_nova)       # deleta PASTA vazia
 
-# os.path (jeito antigo de lidar com caminhos)
+
+# ----------------------------------------------------------------------
+# 5. os.path (jeito antigo de lidar com caminhos)
+# ----------------------------------------------------------------------
 
 print(os.path.join("pasta", "arquivo.txt"))     # pasta\arquivo.txt (no Linux/Mac usa /)
 print(os.path.exists("arquivo.txt"))            # True ou False
@@ -68,8 +97,21 @@ print(os.path.basename("/pasta/arquivo.txt"))   # arquivo.txt
 print(os.path.dirname("/pasta/arquivo.txt"))    # /pasta
 print(os.path.splitext("arquivo.txt"))          # ('arquivo', '.txt')
 
-# Informações do sistema
+
+# ----------------------------------------------------------------------
+# 6. Informações do sistema
+# ----------------------------------------------------------------------
 
 print(os.name)            # 'nt' no Windows, 'posix' no Linux/Mac
 print(os.sep)             # \ no Windows, / no Linux/Mac
 print(repr(os.linesep))   # '\r\n' no Windows, '\n' no Linux/Mac
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Como ler uma variável de ambiente com valor padrão?
+# R: os.getenv("NOME", "padrão")
+#
+# P: os.remove() manda para a lixeira?
+# R: Não, apaga de vez.

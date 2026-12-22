@@ -1,10 +1,24 @@
-# ITERATORS EM PYTHON
+"""
+FASE 08 | 43 - ITERATORS
+========================================================================
 
-# Iterable  = objeto que PODE ser percorrido (lista, string, dict...)
-# Iterator  = objeto que SABE qual é o próximo item (__next__)
-# Todo iterator é iterable, mas nem todo iterable é iterator
+EM UMA FRASE: Objeto que sabe entregar o próximo item.
 
-# ENTENDENDO A BASE
+CONCEITO
+  Iterable  = objeto que PODE ser percorrido (lista, string, dict...)
+  Iterator  = objeto que SABE qual é o próximo item (__next__)
+  Todo iterator é iterable, mas nem todo iterable é iterator
+
+NESTE ARQUIVO
+  1. Entendendo a base
+  2. Criando seu próprio iterator
+  3. Iterator infinito
+  4. itertools (biblioteca padrão)
+"""
+
+# ----------------------------------------------------------------------
+# 1. Entendendo a base
+# ----------------------------------------------------------------------
 
 # Por baixo dos panos, o for faz isso:
 lista = [1, 2, 3]
@@ -27,7 +41,10 @@ while True:
     except StopIteration:
         break
 
-# CRIANDO SEU PRÓPRIO ITERATOR
+
+# ----------------------------------------------------------------------
+# 2. Criando seu próprio iterator
+# ----------------------------------------------------------------------
 
 # Precisa implementar __iter__ e __next__
 
@@ -58,7 +75,10 @@ print(next(contador))   # 2
 print(next(contador))   # 3
 # print(next(contador)) # StopIteration
 
-# ITERATOR INFINITO
+
+# ----------------------------------------------------------------------
+# 3. Iterator infinito
+# ----------------------------------------------------------------------
 
 class Fibonacci:
     def __init__(self):
@@ -80,8 +100,12 @@ for i, numero in enumerate(fib):
     if i >= 10:
         break
     print(numero, end=" ")   # 0 1 1 2 3 5 8 13 21 34
+print()   # só para pular a linha
 
-# ITERTOOLS (biblioteca padrão)
+
+# ----------------------------------------------------------------------
+# 4. itertools (biblioteca padrão)
+# ----------------------------------------------------------------------
 
 import itertools
 
@@ -90,6 +114,7 @@ for i in itertools.count(start=10, step=5):
     if i > 30:
         break
     print(i, end=" ")   # 10 15 20 25 30
+print()   # só para pular a linha
 
 # cycle → repete infinitamente
 status = itertools.cycle(["ativo", "inativo"])
@@ -103,6 +128,7 @@ b = [4, 5, 6]
 c = [7, 8, 9]
 for item in itertools.chain(a, b, c):
     print(item, end=" ")   # 1 2 3 4 5 6 7 8 9
+print()   # só para pular a linha
 
 # islice → fatia um iterável (mesmo infinito)
 primeiros_5 = list(itertools.islice(itertools.count(0), 5))
@@ -115,3 +141,13 @@ print(list(numeros))   # [1, 2, 3, 4]
 # dropwhile → descarta enquanto condição for True
 numeros = itertools.dropwhile(lambda x: x < 5, [1, 2, 3, 4, 5, 6])
 print(list(numeros))   # [5, 6]
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Quais métodos ele precisa ter?
+# R: __iter__ e __next__.
+#
+# P: Como ele avisa que acabou?
+# R: Lançando StopIteration (o for trata isso sozinho).

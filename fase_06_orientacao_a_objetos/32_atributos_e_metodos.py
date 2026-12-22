@@ -1,7 +1,19 @@
+"""
+FASE 06 | 32 - ATRIBUTOS E MÉTODOS
+========================================================================
 
-# Atributos e Métodos
+EM UMA FRASE: Atributos são os dados do objeto; métodos são suas ações.
 
-# Atributos de instância vs de classe
+NESTE ARQUIVO
+  1. Atributos de instância vs de classe
+  2. Métodos de instância
+  3. Métodos que retornam valores vs modificam estado
+  4. Modificando atributos diretamente vs métodos
+"""
+
+# ----------------------------------------------------------------------
+# 1. Atributos de instância vs de classe
+# ----------------------------------------------------------------------
 
 class Funcionario:
     # Atributo de CLASSE → compartilhado por todas as instâncias
@@ -35,7 +47,10 @@ f1.empresa = "MinhaEmpresa"
 print(f1.empresa)  # MinhaEmpresa → só dessa instância
 print(f2.empresa)  # NovaCorp     → continua o da classe
 
-# Métodos de instância
+
+# ----------------------------------------------------------------------
+# 2. Métodos de instância
+# ----------------------------------------------------------------------
 
 class Produto:
     def __init__(self, nome, preco):
@@ -54,7 +69,10 @@ print(produto.descricao())   # Notebook: R$3500.00
 produto.aplicar_desconto(10)
 print(produto.descricao())   # Notebook: R$3150.00
 
-# Métodos que retornam valores vs modificam estado
+
+# ----------------------------------------------------------------------
+# 3. Métodos que retornam valores vs modificam estado
+# ----------------------------------------------------------------------
 
 class Carrinho:
     def __init__(self):
@@ -76,7 +94,10 @@ carrinho.adicionar("Mouse", 150)
 print(carrinho.quantidade_itens())  # 2
 print(carrinho.total())             # 3650
 
-# Modificando atributos diretamente vs métodos
+
+# ----------------------------------------------------------------------
+# 4. Modificando atributos diretamente vs métodos
+# ----------------------------------------------------------------------
 
 class Termometro:
     def __init__(self, celsius=0):
@@ -100,3 +121,13 @@ print(t.celsius)  # 25 → não mudou
 
 t.celsius = -300  # acesso direto ignora a validação do método!
 print(t.celsius)  # -300 → problema! (resolvido com encapsulamento)
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Qual a diferença entre atributo de classe e de instância?
+# R: O de classe é compartilhado por todos; o de instância é de cada objeto.
+#
+# P: O que acontece com f1.empresa = "X" se empresa é da classe?
+# R: Cria um atributo novo só em f1; os outros não mudam.

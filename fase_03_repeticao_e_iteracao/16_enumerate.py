@@ -1,21 +1,46 @@
+"""
+FASE 03 | 16 - ENUMERATE
+========================================================================
 
-# Enumerate em Python
+EM UMA FRASE: Entrega o índice e o valor juntos durante o loop.
 
-# enumerate() retorna o índice E o valor ao mesmo tempo
-# Evita o padrão de usar range(len(lista))
+CONCEITO
+  enumerate() retorna o índice E o valor ao mesmo tempo
+  Evita o padrão de usar range(len(lista))
 
-# Problema sem enumerate
+NESTE ARQUIVO
+  1. Problema sem enumerate
+  2. Com enumerate
+  3. Começando o índice em 1
+  4. Enumerate retorna tuplas
+  5. Usos práticos
+  6. Enumerate com string
+  7. Enumerate com dicionário
+"""
+
+# ----------------------------------------------------------------------
+# 1. Problema sem enumerate
+# ----------------------------------------------------------------------
+
 frutas = ["maçã", "banana", "uva", "manga"]
 
 # Jeito ruim
 for i in range(len(frutas)):
     print(f"{i}: {frutas[i]}")
 
-# Com enumerate
+
+# ----------------------------------------------------------------------
+# 2. Com enumerate
+# ----------------------------------------------------------------------
+
 for i, fruta in enumerate(frutas):
     print(f"{i}: {fruta}")
 
-# Começando o índice em 1
+
+# ----------------------------------------------------------------------
+# 3. Começando o índice em 1
+# ----------------------------------------------------------------------
+
 for i, fruta in enumerate(frutas, start=1):
     print(f"{i}: {fruta}")
 # 1: maçã
@@ -23,11 +48,19 @@ for i, fruta in enumerate(frutas, start=1):
 # 3: uva
 # 4: manga
 
-# Enumerate retorna tuplas
+
+# ----------------------------------------------------------------------
+# 4. Enumerate retorna tuplas
+# ----------------------------------------------------------------------
+
 for item in enumerate(frutas):
     print(item)
 
-# Usos práticos
+
+# ----------------------------------------------------------------------
+# 5. Usos práticos
+# ----------------------------------------------------------------------
+
 # Numerar itens de um menu
 opcoes = ["Criar conta", "Fazer login", "Recuperar senha", "Sair"]
 
@@ -53,12 +86,30 @@ for i, preco in enumerate(precos):
 
 print(precos)  # [100, 180.0, 270.0, 360.0]
 
-# Enumerate com string
+
+# ----------------------------------------------------------------------
+# 6. Enumerate com string
+# ----------------------------------------------------------------------
+
 for i, letra in enumerate("Python"):
     print(f"posição {i}: {letra}")
 
-# Enumerate com dicionário
+
+# ----------------------------------------------------------------------
+# 7. Enumerate com dicionário
+# ----------------------------------------------------------------------
+
 dados = {"nome": "Miguel", "idade": 30, "cidade": "Jundiaí"}
 
 for i, (chave, valor) in enumerate(dados.items(), start=1):
     print(f"{i}. {chave}: {valor}")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que ele substitui?
+# R: O padrão range(len(lista)).
+#
+# P: Como começar a contar do 1?
+# R: enumerate(lista, start=1)

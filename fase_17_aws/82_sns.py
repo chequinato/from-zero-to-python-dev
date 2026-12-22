@@ -1,8 +1,30 @@
-# AWS SNS (Simple Notification Service) - Pub/Sub Messaging
-
 """
-SNS é um serviço de mensageria pub/sub totalmente gerenciado que permite
-enviar mensagens para múltiplos assinantes de forma escalável.
+FASE 17 | 82 - AWS SNS
+========================================================================
+
+EM UMA FRASE: Envia uma mensagem para vários inscritos.
+
+CONCEITO
+  SNS é um serviço de mensageria pub/sub totalmente gerenciado que permite
+  enviar mensagens para múltiplos assinantes de forma escalável.
+
+  Atenção: precisa de credenciais (aws configure) e de uma região definida.
+  As funções que criam ou apagam mexem na sua conta de verdade e podem gerar custo.
+
+NESTE ARQUIVO
+  1. Criar tópico
+  2. Listar tópicos
+  3. Assinar tópico
+  4. Listar assinaturas
+  5. Publicar mensagem
+  6. Deletar assinatura
+  7. Deletar tópico
+  8. SMS
+  9. Email
+  10. Platform applications
+  11. Atributos do tópico
+  12. Exemplos de atributos
+  13. Melhores práticas
 """
 
 import boto3
@@ -12,7 +34,10 @@ from botocore.exceptions import ClientError
 # Inicializar cliente SNS
 sns_client = boto3.client('sns')
 
-# ==================== CRIAR TÓPICO ====================
+
+# ----------------------------------------------------------------------
+# 1. Criar tópico
+# ----------------------------------------------------------------------
 
 def create_topic(topic_name, attributes=None):
     """Cria um novo tópico SNS"""
@@ -32,7 +57,10 @@ def create_topic(topic_name, attributes=None):
     except ClientError as e:
         print(f"Erro ao criar tópico: {e}")
 
-# ==================== LISTAR TÓPICOS ====================
+
+# ----------------------------------------------------------------------
+# 2. Listar tópicos
+# ----------------------------------------------------------------------
 
 def list_topics():
     """Lista todos os tópicos SNS"""
@@ -46,7 +74,10 @@ def list_topics():
     except ClientError as e:
         print(f"Erro ao listar tópicos: {e}")
 
-# ==================== ASSINAR TÓPICO ====================
+
+# ----------------------------------------------------------------------
+# 3. Assinar tópico
+# ----------------------------------------------------------------------
 
 def subscribe_topic(topic_arn, protocol, endpoint, attributes=None):
     """Assina um endpoint a um tópico"""
@@ -68,7 +99,10 @@ def subscribe_topic(topic_arn, protocol, endpoint, attributes=None):
     except ClientError as e:
         print(f"Erro ao assinar tópico: {e}")
 
-# ==================== LISTAR ASSINATURAS ====================
+
+# ----------------------------------------------------------------------
+# 4. Listar assinaturas
+# ----------------------------------------------------------------------
 
 def list_subscriptions(topic_arn=None):
     """Lista assinaturas de um tópico ou todas"""
@@ -90,7 +124,10 @@ def list_subscriptions(topic_arn=None):
     except ClientError as e:
         print(f"Erro ao listar assinaturas: {e}")
 
-# ==================== PUBLICAR MENSAGEM ====================
+
+# ----------------------------------------------------------------------
+# 5. Publicar mensagem
+# ----------------------------------------------------------------------
 
 def publish_message(topic_arn, message, subject=None, message_attributes=None):
     """Publica uma mensagem em um tópico"""
@@ -117,7 +154,10 @@ def publish_message(topic_arn, message, subject=None, message_attributes=None):
     except ClientError as e:
         print(f"Erro ao publicar mensagem: {e}")
 
-# ==================== DELETAR ASSINATURA ====================
+
+# ----------------------------------------------------------------------
+# 6. Deletar assinatura
+# ----------------------------------------------------------------------
 
 def unsubscribe(subscription_arn):
     """Cancela uma assinatura"""
@@ -127,7 +167,10 @@ def unsubscribe(subscription_arn):
     except ClientError as e:
         print(f"Erro ao cancelar assinatura: {e}")
 
-# ==================== DELETAR TÓPICO ====================
+
+# ----------------------------------------------------------------------
+# 7. Deletar tópico
+# ----------------------------------------------------------------------
 
 def delete_topic(topic_arn):
     """Deleta um tópico SNS"""
@@ -137,7 +180,10 @@ def delete_topic(topic_arn):
     except ClientError as e:
         print(f"Erro ao deletar tópico: {e}")
 
-# ==================== SMS ====================
+
+# ----------------------------------------------------------------------
+# 8. SMS
+# ----------------------------------------------------------------------
 
 def send_sms(phone_number, message):
     """Envia uma mensagem SMS"""
@@ -151,7 +197,10 @@ def send_sms(phone_number, message):
     except ClientError as e:
         print(f"Erro ao enviar SMS: {e}")
 
-# ==================== EMAIL ====================
+
+# ----------------------------------------------------------------------
+# 9. Email
+# ----------------------------------------------------------------------
 
 def send_email(topic_arn, subject, message):
     """
@@ -163,7 +212,10 @@ def send_email(topic_arn, subject, message):
     """
     return publish_message(topic_arn, message, subject=subject)
 
-# ==================== PLATFORM APPLICATIONS ====================
+
+# ----------------------------------------------------------------------
+# 10. Platform applications
+# ----------------------------------------------------------------------
 
 def create_platform_application(platform_name, platform, credentials):
     """Cria uma aplicação de plataforma (APNS, GCM, etc)"""
@@ -179,7 +231,10 @@ def create_platform_application(platform_name, platform, credentials):
     except ClientError as e:
         print(f"Erro ao criar aplicação de plataforma: {e}")
 
-# ==================== ATRIBUTOS DO TÓPICO ====================
+
+# ----------------------------------------------------------------------
+# 11. Atributos do tópico
+# ----------------------------------------------------------------------
 
 def set_topic_attributes(topic_arn, attribute_name, attribute_value):
     """Define atributos do tópico"""
@@ -193,7 +248,10 @@ def set_topic_attributes(topic_arn, attribute_name, attribute_value):
     except ClientError as e:
         print(f"Erro ao definir atributo: {e}")
 
-# ==================== EXEMPLOS DE ATRIBUTOS ====================
+
+# ----------------------------------------------------------------------
+# 12. Exemplos de atributos
+# ----------------------------------------------------------------------
 
 # Tópico com criptografia
 ENCRYPTED_TOPIC_ATTRIBUTES = {
@@ -206,7 +264,10 @@ FAILURE_FEEDBACK_ATTRIBUTES = {
     'ApplicationFailureFeedbackRoleArn': 'arn:aws:iam::123456789012:role/SNSFailureFeedback'
 }
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 13. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS SNS:
@@ -238,3 +299,13 @@ if __name__ == "__main__":
     
     # Exemplo de publicação
     # publish_message(topic_arn, {"message": "Olá SNS!"}, "Assunto da mensagem")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Qual a diferença entre SNS e SQS?
+# R: SNS distribui para muitos na hora (pub/sub); SQS guarda na fila até alguém processar.
+#
+# P: O SNS manda email para qualquer endereço?
+# R: Não, só para quem assinou o tópico e confirmou. Email avulso é com o SES.

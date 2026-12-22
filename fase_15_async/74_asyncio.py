@@ -1,14 +1,25 @@
+"""
+FASE 15 | 74 - ASYNCIO
+========================================================================
 
-'''
+EM UMA FRASE: Gerencia várias tarefas assíncronas ao mesmo tempo.
 
-Conceito
-asyncio é a biblioteca que gerencia a execução das coroutines —
-ela decide quando cada tarefa assíncrona roda, pausa e retoma.
-O grande poder dela aparece quando você tem várias tarefas rodando "ao mesmo tempo" em vez de uma de cada vez.
+CONCEITO
+  asyncio é a biblioteca que gerencia a execução das coroutines —
+  ela decide quando cada tarefa assíncrona roda, pausa e retoma.
+  O grande poder dela aparece quando você tem várias tarefas rodando "ao mesmo tempo" em vez de uma de cada vez.
 
-'''
+NESTE ARQUIVO
+  1. asyncio.run() - ponto de entrada
+  2. asyncio.gather() - rodando várias tarefas ao mesmo tempo (concorrência)
+  3. asyncio.create_task() - disparando uma tarefa sem esperar na hora
+  4. Requests HTTP assíncronos de verdade
+"""
 
-# asyncio.run() - ponto de entrada
+# ----------------------------------------------------------------------
+# 1. asyncio.run() - ponto de entrada
+# ----------------------------------------------------------------------
+
 import asyncio
 
 async def main():
@@ -16,7 +27,10 @@ async def main():
 
 asyncio.run(main()) # cria o "loop de eventos" e roda a coroutine principal
 
-# asyncio.gather() - rodando várias tarefas ao mesmo tempo (concorrência)
+
+# ----------------------------------------------------------------------
+# 2. asyncio.gather() - rodando várias tarefas ao mesmo tempo (concorrência)
+# ----------------------------------------------------------------------
 
 async def buscar_dado(nome, tempo):
     print(f"Buscando {nome}...")
@@ -34,7 +48,11 @@ async def main():
 
 asyncio.run(main())
 
-# asyncio.create_task() - disparando uma tarefa sem esperar na hora
+
+# ----------------------------------------------------------------------
+# 3. asyncio.create_task() - disparando uma tarefa sem esperar na hora
+# ----------------------------------------------------------------------
+
 async def tarefa_demorada():
     await asyncio.sleep(2)
     print("Tarefa concluída")
@@ -46,7 +64,10 @@ async def main():
 
 asyncio.run(main())
 
-# Requests HTTP assíncronos de verdade
+
+# ----------------------------------------------------------------------
+# 4. Requests HTTP assíncronos de verdade
+# ----------------------------------------------------------------------
 
 # pip install aiohttp
 import aiohttp
@@ -64,3 +85,13 @@ async def main():
     print(resultados)
 
 asyncio.run(main())
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Para que serve o gather()?
+# R: Roda várias tarefas juntas e devolve os resultados na ordem.
+#
+# P: Async acelera cálculo pesado?
+# R: Não. Ajuda quando se espera rede, disco ou banco.

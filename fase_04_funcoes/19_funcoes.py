@@ -1,32 +1,26 @@
+"""
+FASE 04 | 19 - FUNÇÕES
+========================================================================
 
-# LEMBRETE: DOCSTRINGS
-# Docstring e uma string de documentacao que fica logo abaixo da definicao da funcao.
-# Serve pra explicar o que a funcao faz. Todo projeto profissional usa.
-#
-# Exemplo:
-#
-# def calcular_desconto(preco, percentual):
-#     """Calcula o valor do desconto sobre um preco.
-#
-#     Args:
-#         preco: valor original do produto
-#         percentual: percentual de desconto (ex: 10 para 10%)
-#
-#     Returns:
-#         O valor do desconto calculado
-#     """
-#     return preco * (percentual / 100)
-#
-# Acessando a docstring:
-#   print(calcular_desconto.__doc__)
-#   help(calcular_desconto)
+EM UMA FRASE: Bloco de código com nome, que pode ser reutilizado.
 
-# Funcoes em Python
+CONCEITO
+  Função é um bloco de código reutilizável
+  Evita repetição, organiza o código e facilita manutenção
 
-# Função é um bloco de código reutilizável
-# Evita repetição, organiza o código e facilita manutenção
+NESTE ARQUIVO
+  1. Definindo e chamando
+  2. Função sem return → retorna None
+  3. Desempacotando o retorno
+  4. Return antecipado (early return)
+  5. Funções como documentação
+  6. Funções dentro de funções
+  7. Boas práticas
+"""
 
-# Definindo e chamando
+# ----------------------------------------------------------------------
+# 1. Definindo e chamando
+# ----------------------------------------------------------------------
 
 # Função simples
 
@@ -48,7 +42,11 @@ print(verificar_idade(18))
 print(verificar_idade(7))
 print(verificar_idade(-12))
 
-# Função sem return -> retorna None
+
+# ----------------------------------------------------------------------
+# 2. Função sem return → retorna None
+# ----------------------------------------------------------------------
+
 def sem_retorno():
     print("Executo mas não retorno nada")
 
@@ -63,7 +61,11 @@ resultado = calcular(1, 2)
 print(resultado)
 print(type(resultado)) # Retorna uma tupla
 
-# Desempacotando o retorno
+
+# ----------------------------------------------------------------------
+# 3. Desempacotando o retorno
+# ----------------------------------------------------------------------
+
 soma, sub, multi = calcular(10, 3)
 print(soma)   # 13
 print(sub)    # 7
@@ -74,7 +76,11 @@ soma, _, multi = calcular(10, 3)
 print(soma)
 print(multi)
 
-# Return antecipado (early return)
+
+# ----------------------------------------------------------------------
+# 4. Return antecipado (early return)
+# ----------------------------------------------------------------------
+
 # Padrão muito usado: validar primeiro, processar depois
 
 def processar_pedido(pedido):
@@ -92,7 +98,11 @@ print(processar_pedido(None))
 print(processar_pedido({"valor": 0}))
 print(processar_pedido({"valor": 150, "status": "aprovado"}))
 
-# Funções como documentação
+
+# ----------------------------------------------------------------------
+# 5. Funções como documentação
+# ----------------------------------------------------------------------
+
 # Docstring → documenta o que a função faz
 def calcular_imc(peso, altura):
     """
@@ -109,8 +119,13 @@ def calcular_imc(peso, altura):
 
 print(calcular_imc(80, 1.75))   # 26.12...
 print(calcular_imc.__doc__)     # mostra a docstring
+# help(calcular_imc)            # também mostra, em formato de ajuda
 
-# Funções dentro de funções
+
+# ----------------------------------------------------------------------
+# 6. Funções dentro de funções
+# ----------------------------------------------------------------------
+
 def processar_dados(dados):
     def validar(item):
         return item is not None and item > 0
@@ -128,7 +143,11 @@ def processar_dados(dados):
 dados = [1.234, None, -5, 2.567, 0, 3.891]
 print(processar_dados(dados))  # [1.23, 2.57, 3.89]
 
-# Boas práticas
+
+# ----------------------------------------------------------------------
+# 7. Boas práticas
+# ----------------------------------------------------------------------
+
 # Função faz UMA coisa só
 def calcular_desconto(preco, percentual):
     return preco * (1 - percentual / 100)
@@ -147,3 +166,13 @@ def fazer_tudo(dados):
     # busca, valida, calcula, salva, envia email...
     # difícil de testar e manter
     pass
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que devolve uma função sem return?
+# R: None.
+#
+# P: Qual a diferença entre print e return?
+# R: print só mostra na tela; return entrega o valor para quem chamou.

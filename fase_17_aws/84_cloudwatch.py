@@ -1,8 +1,24 @@
-# AWS CloudWatch - Monitoramento e Observabilidade
-
 """
-CloudWatch é um serviço de monitoramento e observabilidade que fornece
-dados e insights operacionais para aplicações e infraestrutura AWS.
+FASE 17 | 84 - AWS CLOUDWATCH
+========================================================================
+
+EM UMA FRASE: Métricas, logs e alarmes da AWS.
+
+CONCEITO
+  CloudWatch é um serviço de monitoramento e observabilidade que fornece
+  dados e insights operacionais para aplicações e infraestrutura AWS.
+
+  Atenção: precisa de credenciais (aws configure) e de uma região definida.
+  As funções que criam ou apagam mexem na sua conta de verdade e podem gerar custo.
+
+NESTE ARQUIVO
+  1. Métricas
+  2. Alarmes
+  3. Logs
+  4. Dashboards
+  5. Eventos
+  6. Exemplos de métricas
+  7. Melhores práticas
 """
 
 import json
@@ -16,7 +32,10 @@ from botocore.exceptions import ClientError
 cloudwatch_client = boto3.client('cloudwatch')
 logs_client = boto3.client('logs')
 
-# ==================== MÉTRICAS ====================
+
+# ----------------------------------------------------------------------
+# 1. Métricas
+# ----------------------------------------------------------------------
 
 def put_metric(namespace, metric_name, value, dimensions=None, unit='Count'):
     """Envia uma métrica customizada para o CloudWatch"""
@@ -70,7 +89,10 @@ def get_metric_statistics(namespace, metric_name, dimensions=None, period=300, s
     except ClientError as e:
         print(f"Erro ao obter estatísticas: {e}")
 
-# ==================== ALARMES ====================
+
+# ----------------------------------------------------------------------
+# 2. Alarmes
+# ----------------------------------------------------------------------
 
 def create_alarm(alarm_name, metric_name, namespace, threshold, comparison_operator, 
                  dimensions=None, evaluation_periods=1, period=300):
@@ -120,7 +142,10 @@ def delete_alarm(alarm_name):
     except ClientError as e:
         print(f"Erro ao deletar alarme: {e}")
 
-# ==================== LOGS ====================
+
+# ----------------------------------------------------------------------
+# 3. Logs
+# ----------------------------------------------------------------------
 
 def create_log_group(log_group_name):
     """Cria um grupo de logs"""
@@ -187,7 +212,10 @@ def set_retention_policy(log_group_name, days):
     except ClientError as e:
         print(f"Erro ao definir política de retenção: {e}")
 
-# ==================== DASHBOARDS ====================
+
+# ----------------------------------------------------------------------
+# 4. Dashboards
+# ----------------------------------------------------------------------
 
 def create_dashboard(dashboard_name, widgets):
     """Cria um dashboard do CloudWatch"""
@@ -203,7 +231,10 @@ def create_dashboard(dashboard_name, widgets):
     except ClientError as e:
         print(f"Erro ao criar dashboard: {e}")
 
-# ==================== EVENTOS ====================
+
+# ----------------------------------------------------------------------
+# 5. Eventos
+# ----------------------------------------------------------------------
 
 def put_rule(rule_name, schedule_expression, event_pattern=None):
     """Cria uma regra do CloudWatch Events"""
@@ -223,7 +254,10 @@ def put_rule(rule_name, schedule_expression, event_pattern=None):
     except ClientError as e:
         print(f"Erro ao criar regra: {e}")
 
-# ==================== EXEMPLOS DE MÉTRICAS ====================
+
+# ----------------------------------------------------------------------
+# 6. Exemplos de métricas
+# ----------------------------------------------------------------------
 
 # Exemplo de dimensões para métricas EC2
 EC2_DIMENSIONS = [
@@ -235,7 +269,10 @@ LAMBDA_DIMENSIONS = [
     {'Name': 'FunctionName', 'Value': 'minha-funcao-lambda'}
 ]
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 7. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS CLOUDWATCH:
@@ -264,3 +301,13 @@ if __name__ == "__main__":
     
     # Exemplo de criação de alarme
     # create_alarm("CPU-Alto", "CPUUtilization", "AWS/EC2", 80, "GreaterThanThreshold")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Qual a diferença entre métrica e log?
+# R: Métrica é um número ao longo do tempo; log é o texto do que aconteceu.
+#
+# P: Por que definir retenção de logs?
+# R: Sem isso eles ficam guardados para sempre e geram custo.

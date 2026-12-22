@@ -1,10 +1,23 @@
+"""
+FASE 06 | 31 - CLASSES E OBJETOS
+========================================================================
 
-# Classes e Objetos
+EM UMA FRASE: Classe é o molde; objeto é o que se cria a partir dele.
 
-# Classe = molde/blueprint
-# Objeto = instância criada a partir da classe
+CONCEITO
+  Classe = molde/blueprint
+  Objeto = instância criada a partir da classe
 
-# Classe básica
+NESTE ARQUIVO
+  1. Classe básica
+  2. __init__ e self
+  3. Cada objeto é independente
+  4. Métodos recebendo parâmetros
+"""
+
+# ----------------------------------------------------------------------
+# 1. Classe básica
+# ----------------------------------------------------------------------
 
 class Pessoa:
     def __init__(self, nome, idade):
@@ -25,7 +38,10 @@ print(pessoa2.idade)
 pessoa1.apresentar()
 pessoa2.apresentar()
 
-# __init__ e self
+
+# ----------------------------------------------------------------------
+# 2. __init__ e self
+# ----------------------------------------------------------------------
 
 # __init__ → construtor, executa ao criar o objeto
 # self → representa a própria instância, sempre primeiro parâmetro
@@ -45,7 +61,10 @@ print(produto2.nome, produto2.estoque)   # Mouse 50
 # self é automático — você não passa ele ao chamar
 # Produto("Notebook", 3500) por trás vira: Produto(self, "Notebook", 3500)
 
-# Cada objeto é independente
+
+# ----------------------------------------------------------------------
+# 3. Cada objeto é independente
+# ----------------------------------------------------------------------
 
 p1 = Pessoa("Miguel", 30)
 p2 = Pessoa("João", 25)
@@ -54,7 +73,10 @@ p1.nome = "Miguel Silva"
 print(p1.nome)  # Miguel Silva
 print(p2.nome)  # João → não foi afetado
 
-# Métodos recebendo parâmetros
+
+# ----------------------------------------------------------------------
+# 4. Métodos recebendo parâmetros
+# ----------------------------------------------------------------------
 
 class ContaBancaria:
 
@@ -79,3 +101,13 @@ conta.sacar(6000)   # saldo fica -700! Nada impede isso ainda (ver encapsulament
 print(type(conta))     # <class '__main__.ContaBancaria'>
 print(isinstance(conta, ContaBancaria))  # True
 print(isinstance(conta, Pessoa))     # False
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que é o self?
+# R: O próprio objeto que está chamando o método.
+#
+# P: Quando o __init__ executa?
+# R: Automaticamente, ao criar o objeto.

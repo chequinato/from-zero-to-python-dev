@@ -1,14 +1,36 @@
-# Pytest Fixtures - Setup e Teardown de Testes
-
 """
-Fixtures são funções que fornecem um estado fixo, baseline ou contexto
-para os testes. Elas são usadas para setup e teardown de recursos.
+FASE 18 | 87 - FIXTURES
+========================================================================
+
+EM UMA FRASE: Preparam o que o teste precisa e limpam depois.
+
+CONCEITO
+  Fixtures são funções que fornecem um estado fixo, baseline ou contexto
+  para os testes. Elas são usadas para setup e teardown de recursos.
+
+NESTE ARQUIVO
+  1. Fixture básica
+  2. Fixture com yield
+  3. Fixture com escopos
+  4. Fixture com autouse
+  5. Fixture com parâmetros
+  6. Fixture com nome
+  7. Fixtures encadeadas
+  8. Fixture com classes
+  9. Fixture com arquivos temporários
+  10. Fixture com capsys
+  11. Fixture com mock
+  12. Fixture com configuração
+  13. Melhores práticas
 """
 
 import pytest
 from datetime import datetime
 
-# ==================== FIXTURE BÁSICA ====================
+
+# ----------------------------------------------------------------------
+# 1. Fixture básica
+# ----------------------------------------------------------------------
 
 @pytest.fixture
 def dados_exemplo():
@@ -20,7 +42,10 @@ def test_usando_fixture_basica(dados_exemplo):
     assert dados_exemplo["nome"] == "João"
     assert dados_exemplo["idade"] == 30
 
-# ==================== FIXTURE COM YIELD ====================
+
+# ----------------------------------------------------------------------
+# 2. Fixture com yield
+# ----------------------------------------------------------------------
 
 @pytest.fixture
 def conexao_banco():
@@ -38,7 +63,10 @@ def test_usando_fixture_yield(conexao_banco):
     assert conexao_banco["status"] == "conectado"
     conexao_banco["dados"].append("teste")
 
-# ==================== FIXTURE COM ESCOPOS ====================
+
+# ----------------------------------------------------------------------
+# 3. Fixture com escopos
+# ----------------------------------------------------------------------
 
 @pytest.fixture(scope="function")
 def fixture_function():
@@ -66,7 +94,10 @@ def test_escopo_function(fixture_function):
 def test_escopo_module(fixture_module):
     assert fixture_module == "module"
 
-# ==================== FIXTURE COM AUTOUSE ====================
+
+# ----------------------------------------------------------------------
+# 4. Fixture com autouse
+# ----------------------------------------------------------------------
 
 @pytest.fixture(autouse=True)
 def setup_automatico():
@@ -79,7 +110,10 @@ def test_com_autouse():
     """Este teste usa automaticamente a fixture autouse"""
     assert True
 
-# ==================== FIXTURE COM PARÂMETROS ====================
+
+# ----------------------------------------------------------------------
+# 5. Fixture com parâmetros
+# ----------------------------------------------------------------------
 
 @pytest.fixture(params=[1, 2, 3])
 def numero_parametrizado(request):
@@ -90,7 +124,10 @@ def test_fixture_parametrizada(numero_parametrizado):
     """Teste que usa fixture parametrizada"""
     assert numero_parametrizado in [1, 2, 3]
 
-# ==================== FIXTURE COM NOME ====================
+
+# ----------------------------------------------------------------------
+# 6. Fixture com nome
+# ----------------------------------------------------------------------
 
 @pytest.fixture(name="lista_customizada")
 def fixture_com_nome():
@@ -101,7 +138,10 @@ def test_usando_nome_customizado(lista_customizada):
     """Teste usando fixture com nome customizado"""
     assert len(lista_customizada) == 3
 
-# ==================== FIXTURES ENCADEADAS ====================
+
+# ----------------------------------------------------------------------
+# 7. Fixtures encadeadas
+# ----------------------------------------------------------------------
 
 @pytest.fixture
 def usuario():
@@ -119,7 +159,10 @@ def test_fixture_encadeada(usuario_com_perfil):
     assert usuario_com_perfil["nome"] == "João"
     assert usuario_com_perfil["perfil"] == "admin"
 
-# ==================== FIXTURE COM CLASSES ====================
+
+# ----------------------------------------------------------------------
+# 8. Fixture com classes
+# ----------------------------------------------------------------------
 
 class TestComFixtures:
     """Classe de teste usando fixtures"""
@@ -140,7 +183,10 @@ class TestComFixtures:
         """Método de teste 2"""
         assert self.dados["valor"] == 42
 
-# ==================== FIXTURE COM ARQUIVOS TEMPORÁRIOS ====================
+
+# ----------------------------------------------------------------------
+# 9. Fixture com arquivos temporários
+# ----------------------------------------------------------------------
 
 @pytest.fixture
 def arquivo_temporario(tmp_path):
@@ -155,7 +201,10 @@ def test_arquivo_temporario(arquivo_temporario):
     conteudo = arquivo_temporario.read_text()
     assert conteudo == "conteúdo de teste"
 
-# ==================== FIXTURE COM CAPSYS ====================
+
+# ----------------------------------------------------------------------
+# 10. Fixture com capsys
+# ----------------------------------------------------------------------
 
 @pytest.fixture
 def capturar_output(capsys):
@@ -170,7 +219,10 @@ def test_captura_output(capturar_output):
     captured = capturar_output()
     assert "Mensagem de teste" in captured.out
 
-# ==================== FIXTURE COM MOCK ====================
+
+# ----------------------------------------------------------------------
+# 11. Fixture com mock
+# ----------------------------------------------------------------------
 
 @pytest.fixture
 def mock_service():
@@ -187,7 +239,10 @@ def test_usando_mock(mock_service):
     assert resultado["status"] == "ok"
     assert len(resultado["dados"]) == 3
 
-# ==================== FIXTURE COM CONFIGURAÇÃO ====================
+
+# ----------------------------------------------------------------------
+# 12. Fixture com configuração
+# ----------------------------------------------------------------------
 
 @pytest.fixture
 def config_teste():
@@ -203,7 +258,10 @@ def test_configuracao(config_teste):
     assert config_teste["debug"] is True
     assert config_teste["timeout"] == 30
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 13. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS PARA FIXTURES:
@@ -224,3 +282,13 @@ if __name__ == "__main__":
     # Para rodar os testes: pytest fase_18_testes_pytest/87_fixtures.py -v
     print("Execute: pytest fase_18_testes_pytest/87_fixtures.py -v")
     print("Para ver fixtures disponíveis: pytest --fixtures")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que faz o yield em uma fixture?
+# R: Antes dele é a preparação; depois, a limpeza.
+#
+# P: O que muda com scope="module"?
+# R: A fixture roda uma vez por arquivo, não a cada teste.

@@ -1,10 +1,25 @@
+"""
+FASE 06 | 36 - PROPERTIES
+========================================================================
 
+EM UMA FRASE: Um método que se usa como se fosse atributo.
 
-# Properties
-# @property transforma um método em "atributo calculado"
-# Permite validação ao definir valores, mantendo sintaxe simples
+CONCEITO
+  @property transforma um método em "atributo calculado"
+  Permite validação ao definir valores, mantendo sintaxe simples
 
-# Sem property (problema)
+NESTE ARQUIVO
+  1. Sem property (problema)
+  2. Com property
+  3. Property com validação real
+  4. Property somente leitura (read-only)
+  5. Property com cache (cálculo pesado)
+  6. Quando usar Property
+"""
+
+# ----------------------------------------------------------------------
+# 1. Sem property (problema)
+# ----------------------------------------------------------------------
 
 class TermometroSemProperty:
     def __init__(self, celsius=0):
@@ -13,7 +28,11 @@ class TermometroSemProperty:
 t = TermometroSemProperty(25)
 t.celsius = -500 # nenhuma validação, aceita qualquer coisa
 
-# Com property
+
+# ----------------------------------------------------------------------
+# 2. Com property
+# ----------------------------------------------------------------------
+
 class Termometro:
     def __init__(self, celsius=0):
         self._celsius = celsius   # atributo "privado" por convenção
@@ -46,7 +65,11 @@ except ValueError as e:
 
 # t.fahrenheit = 100   # AttributeError — não tem setter, é somente leitura
 
-# Property com validação real
+
+# ----------------------------------------------------------------------
+# 3. Property com validação real
+# ----------------------------------------------------------------------
+
 class Produto:
     def __init__(self, nome, preco):
         self._nome = nome
@@ -73,7 +96,10 @@ try:
 except ValueError as e:
     print(e)   # Preço não pode ser negativo
 
-# Property somente leitura (read-only)
+
+# ----------------------------------------------------------------------
+# 4. Property somente leitura (read-only)
+# ----------------------------------------------------------------------
 
 class Circulo:
     def __init__(self, raio):
@@ -93,7 +119,11 @@ print(circulo.perimetro)   # 31.4159
 
 # circulo.area = 100   # AttributeError — sem setter, não pode atribuir
 
-# Property com cache (cálculo pesado)
+
+# ----------------------------------------------------------------------
+# 5. Property com cache (cálculo pesado)
+# ----------------------------------------------------------------------
+
 class Relatorio:
     def __init__(self, dados):
         self._dados = dados
@@ -110,7 +140,10 @@ relatorio = Relatorio([100, 200, 300, 400])
 print(relatorio.total)   # Calculando... 1000
 print(relatorio.total)   # 1000 → não recalcula, usa cache
 
-# Quando usar Property
+
+# ----------------------------------------------------------------------
+# 6. Quando usar Property
+# ----------------------------------------------------------------------
 
 # Quando precisa validar um valor antes de atribuir
 # Quando um "atributo" é na verdade calculado a partir de outros
@@ -118,3 +151,11 @@ print(relatorio.total)   # 1000 → não recalcula, usa cache
 # Quando quer tornar um atributo somente leitura
 
 
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Para que serve o setter?
+# R: Para validar ou tratar o valor antes de guardar.
+#
+# P: Como fazer um atributo somente leitura?
+# R: Criar o @property sem o setter.

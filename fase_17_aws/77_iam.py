@@ -1,8 +1,24 @@
-# AWS IAM (Identity and Access Management) - Gerenciamento de Identidade e Acesso
-
 """
-IAM é o serviço da AWS que gerencia quem pode fazer o quê na sua conta AWS.
-É fundamental para a segurança de qualquer infraestrutura na nuvem.
+FASE 17 | 77 - AWS IAM
+========================================================================
+
+EM UMA FRASE: Controla quem pode fazer o quê na conta AWS.
+
+CONCEITO
+  IAM é o serviço da AWS que gerencia quem pode fazer o quê na sua conta AWS.
+  É fundamental para a segurança de qualquer infraestrutura na nuvem.
+
+  Atenção: precisa de credenciais (aws configure) e de uma região definida.
+  As funções que criam ou apagam mexem na sua conta de verdade e podem gerar custo.
+
+NESTE ARQUIVO
+  1. Usuários
+  2. Grupos
+  3. Políticas
+  4. Roles
+  5. Chaves de acesso
+  6. Exemplos de políticas
+  7. Melhores práticas
 """
 
 import json
@@ -13,7 +29,10 @@ from botocore.exceptions import ClientError
 # Inicializar cliente IAM
 iam_client = boto3.client('iam')
 
-# ==================== USUÁRIOS ====================
+
+# ----------------------------------------------------------------------
+# 1. Usuários
+# ----------------------------------------------------------------------
 
 def create_user(username):
     """Cria um novo usuário IAM"""
@@ -77,7 +96,10 @@ def delete_user(username):
     except ClientError as e:
         print(f"Erro ao deletar usuário: {e}")
 
-# ==================== GRUPOS ====================
+
+# ----------------------------------------------------------------------
+# 2. Grupos
+# ----------------------------------------------------------------------
 
 def create_group(group_name):
     """Cria um novo grupo IAM"""
@@ -110,7 +132,10 @@ def attach_policy_to_group(group_name, policy_arn):
     except ClientError as e:
         print(f"Erro ao anexar política: {e}")
 
-# ==================== POLÍTICAS ====================
+
+# ----------------------------------------------------------------------
+# 3. Políticas
+# ----------------------------------------------------------------------
 
 def create_policy(policy_name, policy_document):
     """Cria uma política IAM gerenciada (policy_document é um dict)"""
@@ -136,7 +161,10 @@ def list_policies():
     except ClientError as e:
         print(f"Erro ao listar políticas: {e}")
 
-# ==================== ROLES ====================
+
+# ----------------------------------------------------------------------
+# 4. Roles
+# ----------------------------------------------------------------------
 
 def create_role(role_name, trust_policy):
     """Cria uma nova role IAM"""
@@ -161,7 +189,10 @@ def attach_policy_to_role(role_name, policy_arn):
     except ClientError as e:
         print(f"Erro ao anexar política: {e}")
 
-# ==================== CHAVES DE ACESSO ====================
+
+# ----------------------------------------------------------------------
+# 5. Chaves de acesso
+# ----------------------------------------------------------------------
 
 def create_access_key(username):
     """Cria chaves de acesso para um usuário"""
@@ -176,7 +207,10 @@ def create_access_key(username):
     except ClientError as e:
         print(f"Erro ao criar chaves de acesso: {e}")
 
-# ==================== EXEMPLOS DE POLÍTICAS ====================
+
+# ----------------------------------------------------------------------
+# 6. Exemplos de políticas
+# ----------------------------------------------------------------------
 
 # Política de confiança para EC2 assumir uma role
 EC2_TRUST_POLICY = {
@@ -222,7 +256,10 @@ S3_READ_ONLY_POLICY = {
     ]
 }
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 7. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS IAM:
@@ -253,3 +290,13 @@ if __name__ == "__main__":
     # Anexar política de leitura S3 ao grupo
     # S3_READ_ONLY_ARN = "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"
     # attach_policy_to_group("Developers", S3_READ_ONLY_ARN)
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que é menor privilégio?
+# R: Dar só as permissões necessárias, nada além.
+#
+# P: Quando usar role em vez de usuário?
+# R: Para aplicações e serviços: a credencial é temporária.

@@ -1,12 +1,22 @@
+"""
+FASE 14 | 70 - HEADERS
+========================================================================
 
-'''
+EM UMA FRASE: Informações extras que acompanham a requisição e a resposta.
 
-Headers são metadados que viajam junto com a requisição/resposta HTTP — não são o "conteúdo" em si, mas informações sobre como tratar aquele conteúdo:
-formato, autenticação, cache, quem tá fazendo a chamada etc.
+CONCEITO
+  Headers são metadados que viajam junto com a requisição/resposta HTTP — não são o "conteúdo" em si, mas informações sobre como tratar aquele conteúdo:
+  formato, autenticação, cache, quem tá fazendo a chamada etc.
 
-'''
+NESTE ARQUIVO
+  1. Headers mais comuns
+  2. Enviando headers com requests
+  3. Authorization - os dois formatos mais comuns
+"""
 
-# Headers mais comuns
+# ----------------------------------------------------------------------
+# 1. Headers mais comuns
+# ----------------------------------------------------------------------
 
 # Content-Type: diz o formato do corpo da requisição/resposta (application/json)
 # Authorization: carrega o token/credencial de autenticação
@@ -14,7 +24,10 @@ formato, autenticação, cache, quem tá fazendo a chamada etc.
 # User-Agent: identifica quem/o que está fazendo a requisição
 # Cache-Control: Controla como a resposta pode ser cacheada
 
-# Enviando headers com requests
+
+# ----------------------------------------------------------------------
+# 2. Enviando headers com requests
+# ----------------------------------------------------------------------
 
 import requests
 
@@ -31,7 +44,10 @@ print(resposta.headers) # dict com todos os headers da resposta
 print(resposta.headers["Content-Type"]) # application/json; charset=utf-8
 print(resposta.headers.get("X-Nao-Existe"))  # None se não existir (mais seguro que [])
 
-# Authorization - os dois formatos mais comuns
+
+# ----------------------------------------------------------------------
+# 3. Authorization - os dois formatos mais comuns
+# ----------------------------------------------------------------------
 
 # Bearer token (o mais comum, usado em JWT, OAuth)
 headers = {"Authorization": "Bearer eyJhbGciOiJIUzI1NiIs..."}
@@ -44,3 +60,13 @@ headers = {"Authorization": f"Basic {credenciais}"}
 
 # Requests também tem um jeito nativo para Basic Auth, sem montar header na mão:
 resposta = requests.get("https://jsonplaceholder.typicode.com/users", auth=("usuario", "senha"))
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Qual header leva o token?
+# R: Authorization, geralmente "Bearer <token>".
+#
+# P: O que o Content-Type informa?
+# R: O formato do corpo, como application/json.

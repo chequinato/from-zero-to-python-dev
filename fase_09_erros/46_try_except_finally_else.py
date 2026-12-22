@@ -1,12 +1,29 @@
+"""
+FASE 09 | 46 - TRY, EXCEPT, ELSE E FINALLY
+========================================================================
 
-# TRY / EXCEPT / FINALLY / ELSE
+EM UMA FRASE: Tratar erros sem derrubar o programa.
 
-# try     → código que pode falhar
-# except  → o que fazer se falhar
-# else    → executa se NÃO houve erro
-# finally → executa SEMPRE, com ou sem erro
+CONCEITO
+  try     → código que pode falhar
+  except  → o que fazer se falhar
+  else    → executa se NÃO houve erro
+  finally → executa SEMPRE, com ou sem erro
 
-# TRY / EXCEPT BÁSICO
+NESTE ARQUIVO
+  1. Try / except básico
+  2. Múltiplos except
+  3. Except genérico (use com moderação)
+  4. Else
+  5. Finally
+  6. Bloco completo
+  7. With statement (gerenciador de contexto)
+  8. Encadeando tratamentos
+"""
+
+# ----------------------------------------------------------------------
+# 1. Try / except básico
+# ----------------------------------------------------------------------
 
 try:
     resultado = 10 / 0
@@ -19,7 +36,10 @@ try:
 except ZeroDivisionError as e:
     print(f"Erro capturado: {e}")   # division by zero
 
-# MÚLTIPLOS EXCEPT
+
+# ----------------------------------------------------------------------
+# 2. Múltiplos except
+# ----------------------------------------------------------------------
 
 def processar(valor):
     try:
@@ -41,7 +61,10 @@ try:
 except (ValueError, TypeError) as e:
     print(f"Erro de tipo ou valor: {e}")
 
-# EXCEPT GENÉRICO (use com moderação)
+
+# ----------------------------------------------------------------------
+# 3. Except genérico (use com moderação)
+# ----------------------------------------------------------------------
 
 try:
     resultado = 10 / 0
@@ -54,7 +77,10 @@ except Exception as e:
 # except:       # nunca faça isso
 #     pass
 
-# ELSE
+
+# ----------------------------------------------------------------------
+# 4. Else
+# ----------------------------------------------------------------------
 
 # else → executa APENAS se nenhum erro ocorreu no try
 def dividir(a, b):
@@ -69,7 +95,10 @@ def dividir(a, b):
 dividir(10, 2)   # Resultado: 5.0
 dividir(10, 0)   # Não pode dividir por zero
 
-# FINALLY
+
+# ----------------------------------------------------------------------
+# 5. Finally
+# ----------------------------------------------------------------------
 
 # finally → executa SEMPRE, com ou sem erro
 # Muito usado para liberar recursos (fechar arquivo, conexão, etc)
@@ -91,7 +120,10 @@ ler_arquivo("inexistente.txt")
 # Arquivo não encontrado: inexistente.txt
 # (o finally também executou, mas não havia arquivo aberto para fechar)
 
-# BLOCO COMPLETO
+
+# ----------------------------------------------------------------------
+# 6. Bloco completo
+# ----------------------------------------------------------------------
 
 def buscar_usuario(id):
     print(f"Iniciando busca do usuário {id}")
@@ -114,7 +146,10 @@ def buscar_usuario(id):
 buscar_usuario(1)
 buscar_usuario(99)
 
-# WITH STATEMENT (gerenciador de contexto)
+
+# ----------------------------------------------------------------------
+# 7. With statement (gerenciador de contexto)
+# ----------------------------------------------------------------------
 
 # Forma moderna e pythônica de garantir finally automático
 # Substitui o padrão try/finally para recursos
@@ -131,7 +166,11 @@ with open("dados.txt", "w") as arquivo:
     arquivo.write("conteúdo")
 # arquivo.close() chamado automaticamente ao sair do with
 
-# ENCADEANDO TRATAMENTOS
+
+# ----------------------------------------------------------------------
+# 8. Encadeando tratamentos
+# ----------------------------------------------------------------------
+
 import json
 
 def processar_payload(payload_str):
@@ -156,3 +195,13 @@ def processar_payload(payload_str):
 print(processar_payload('{"nome": "Miguel", "idade": "30"}'))
 print(processar_payload('{"nome": "João"}'))
 print(processar_payload("json inválido {"))
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Quando roda o else?
+# R: Só se não houve erro no try.
+#
+# P: E o finally?
+# R: Sempre, com ou sem erro.

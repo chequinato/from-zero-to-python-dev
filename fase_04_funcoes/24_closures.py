@@ -1,10 +1,27 @@
+"""
+FASE 04 | 24 - CLOSURES
+========================================================================
 
-# Closures em Python
+EM UMA FRASE: Função que lembra das variáveis do lugar onde foi criada.
 
-# Closure = função que "lembra" do escopo onde foi criada
-# mesmo depois que esse escopo já terminou
+CONCEITO
+  Closure = função que "lembra" do escopo onde foi criada
+  mesmo depois que esse escopo já terminou
 
-# Entendendo o conceito
+NESTE ARQUIVO
+  1. Entendendo o conceito
+  2. Closure como parâmetro
+  3. Closure como contador
+  4. Closure com nonlocal
+  5. Closure como cache (memoization)
+  6. Closures vs Classes
+  7. Quando usar Closure?
+"""
+
+# ----------------------------------------------------------------------
+# 1. Entendendo o conceito
+# ----------------------------------------------------------------------
+
 def exterior():
     mensagem = "Olá do exterior!"
 
@@ -21,7 +38,11 @@ minha_funcao()  # "Olá do exterior!"
 print(minha_funcao.__closure__)
 print(minha_funcao.__closure__[0].cell_contents)  # "Olá do exterior!"
 
-# Closure como parâmetro
+
+# ----------------------------------------------------------------------
+# 2. Closure como parâmetro
+# ----------------------------------------------------------------------
+
 def criar_saudacao(saudacao):
     def saudar(nome):
         return f"{saudacao}, {nome}!"
@@ -38,7 +59,10 @@ print(bom_dia("Ana"))   # Bom dia, Ana!
 # Cada closure tem sua própria cópia de saudacao
 # ola, oi e bom_dia são funções independentes
 
-# Closure como contador
+
+# ----------------------------------------------------------------------
+# 3. Closure como contador
+# ----------------------------------------------------------------------
 
 def criar_contador(inicio = 0, passo = 1):
     estado = [inicio] # guardar em lista permite modificar sem usar nonlocal
@@ -77,7 +101,10 @@ print(inc_a())  # 1
 print(inc_a())  # 2
 print(inc_b())  # 101 → independente!
 
-# Closure com nonlocal
+
+# ----------------------------------------------------------------------
+# 4. Closure com nonlocal
+# ----------------------------------------------------------------------
 
 def criar_acumulador():
     total = 0 # variável do escopo enclosing
@@ -94,7 +121,10 @@ print(acumular(10))  # 10
 print(acumular(20))  # 30
 print(acumular(5))   # 35
 
-# Closure como cache (memoization)
+
+# ----------------------------------------------------------------------
+# 5. Closure como cache (memoization)
+# ----------------------------------------------------------------------
 
 def criar_cache():
     cache = {}
@@ -125,7 +155,10 @@ print(buscar("2", buscar_usuario))  # Cache hit!  → João
 limpar_cache()
 print(buscar("1", buscar_usuario))  # Buscando de novo → Miguel
 
-# Closures vs Classes
+
+# ----------------------------------------------------------------------
+# 6. Closures vs Classes
+# ----------------------------------------------------------------------
 
 # Closure e classe resolvem problemas parecidos
 # Closure → mais simples, poucos comportamentos
@@ -161,10 +194,23 @@ print(sacar(200))      # 1300
 print(sacar(2000))     # Saldo insuficiente
 print(saldo())         # 1300
 
-# Quando usar Closure?
+
+# ----------------------------------------------------------------------
+# 7. Quando usar Closure?
+# ----------------------------------------------------------------------
 
 # Configuração de comportamento (formatadores, validadores)
 # Cache / memoization simples
 # Contador ou acumulador de estado
 # Decorator (próxima fase!)
 # Quando classe seria exagero para poucos comportamentos
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que precisa para existir um closure?
+# R: Uma função interna que usa variável da externa e é devolvida por ela.
+#
+# P: Quando preferir uma classe?
+# R: Quando há muito estado ou vários comportamentos.

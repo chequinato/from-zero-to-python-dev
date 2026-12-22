@@ -1,11 +1,28 @@
+"""
+FASE 04 | 22 - *args e **kwargs
+========================================================================
 
+EM UMA FRASE: Permitem que a função receba quantos argumentos quiser.
 
-# Args e Kwargs
+CONCEITO
+  *args   → número variável de argumentos POSICIONAIS → vira TUPLA
+  **kwargs → número variável de argumentos NOMEADOS   → vira DICIONÁRIO
 
-# *args   → número variável de argumentos POSICIONAIS → vira TUPLA
-# **kwargs → número variável de argumentos NOMEADOS   → vira DICIONÁRIO
+NESTE ARQUIVO
+  1. Args
+  2. Misturando fixo com *args
+  3. Desempacotando lista em *args com *
+  4. Kwargs
+  5. Desempacotando dicionário em **kwargs com **
+  6. Mesclando dicionários com **
+  7. Ordem correta dos parâmetros
+  8. Repassando argumentos
+  9. Exemplos reais
+"""
 
-# Args
+# ----------------------------------------------------------------------
+# 1. Args
+# ----------------------------------------------------------------------
 
 def somar_tudo(*args):
     print(args)         # tupla com todos os valores
@@ -24,7 +41,11 @@ def apresentar(*nomes):
 
 apresentar("Miguel", "João", "Ana")
 
-# Misturando fixo com *args
+
+# ----------------------------------------------------------------------
+# 2. Misturando fixo com *args
+# ----------------------------------------------------------------------
+
 # Parâmetros fixos ANTES do *args
 
 def registrar(evento, *detalhes):
@@ -36,14 +57,21 @@ def registrar(evento, *detalhes):
 registrar("login")
 registrar("Erro", "código: 500", "rota: api/dados", "hora: 10:30")
 
-# Desempacotando lista em *args com *
+
+# ----------------------------------------------------------------------
+# 3. Desempacotando lista em *args com *
+# ----------------------------------------------------------------------
+
 def somar(a, b , c):
     return a + b + c
 
 numeros = [1, 2, 3]
 print(somar(*numeros))# desempacota a lista nos parâmetros
 
-# Kwargs
+
+# ----------------------------------------------------------------------
+# 4. Kwargs
+# ----------------------------------------------------------------------
 
 def mostrar_info(**kwargs):
     print(kwargs)         # dicionário com todos os pares
@@ -64,14 +92,22 @@ def configurar(**kwargs):
 configurar(host="producao.aws.com", debug=True)
 configurar()   # usa todos os padrões
 
-# Desempacotando dicionário em **kwargs com **
+
+# ----------------------------------------------------------------------
+# 5. Desempacotando dicionário em **kwargs com **
+# ----------------------------------------------------------------------
+
 def criar_usuario(nome, perfil, ativo):
     return f"{nome} | {perfil} | {ativo}"
 
 dados = {"nome": "Miguel", "perfil": "admin", "ativo": True}
 print(criar_usuario(**dados))   # desempacota o dicionário
 
-# Mesclando dicionários com **
+
+# ----------------------------------------------------------------------
+# 6. Mesclando dicionários com **
+# ----------------------------------------------------------------------
+
 config_base = {"host": "localhost", "porta": 5432}
 config_extra = {"banco": "clientes", "debug": True}
 
@@ -84,7 +120,11 @@ config_producao = {**config_base, "host": "producao.aws.com"}
 print(config_producao)
 # {'host': 'producao.aws.com', 'porta': 5432}
 
-# Ordem correta dos parâmetros
+
+# ----------------------------------------------------------------------
+# 7. Ordem correta dos parâmetros
+# ----------------------------------------------------------------------
+
 # Regra: fixos → *args → somente nomeados → **kwargs
 
 def funcao_completa(fixo1, fixo2, *args, opcao="padrão", **kwargs):
@@ -102,7 +142,10 @@ funcao_completa(
     extra2="y"
 )
 
-# Repassando argumentos
+
+# ----------------------------------------------------------------------
+# 8. Repassando argumentos
+# ----------------------------------------------------------------------
 
 # Padrão muito usado para wrapping de funções
 def executar_com_log(funcao, *args, **kwargs):
@@ -120,7 +163,10 @@ def criar_usuario(nome, perfil="viewer"):
 executar_com_log(somar, 10, 5)
 executar_com_log(criar_usuario, "Miguel", perfil="admin")
 
-# Exemplos reais
+
+# ----------------------------------------------------------------------
+# 9. Exemplos reais
+# ----------------------------------------------------------------------
 
 # Função de log flexível
 def log(nivel, mensagem, *args, **kwargs):
@@ -150,3 +196,12 @@ def somar_ate(n):
 
 print(somar_ate(1_000_000))
 
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Que tipo eles viram dentro da função?
+# R: *args vira tupla; **kwargs vira dicionário.
+#
+# P: O que faz funcao(**dados)?
+# R: Desempacota o dicionário, passando cada chave como argumento nomeado.

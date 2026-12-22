@@ -1,8 +1,26 @@
-# AWS Secrets Manager - Gerenciamento de Segredos
-
 """
-Secrets Manager ajuda a proteger segredos como senhas, chaves de API
-e tokens de banco de dados, rotacionando-os automaticamente.
+FASE 17 | 80 - AWS SECRETS MANAGER
+========================================================================
+
+EM UMA FRASE: Guarda senhas e chaves de forma segura.
+
+CONCEITO
+  Secrets Manager ajuda a proteger segredos como senhas, chaves de API
+  e tokens de banco de dados, rotacionando-os automaticamente.
+
+  Atenção: precisa de credenciais (aws configure) e de uma região definida.
+  As funções que criam ou apagam mexem na sua conta de verdade e podem gerar custo.
+
+NESTE ARQUIVO
+  1. Criar segredo
+  2. Obter segredo
+  3. Atualizar segredo
+  4. Listar segredos
+  5. Deletar segredo
+  6. Rotação
+  7. Restaurar segredo
+  8. Exemplos de uso
+  9. Melhores práticas
 """
 
 import boto3
@@ -12,7 +30,10 @@ from botocore.exceptions import ClientError
 # Inicializar cliente Secrets Manager
 secrets_client = boto3.client('secretsmanager')
 
-# ==================== CRIAR SEGREDO ====================
+
+# ----------------------------------------------------------------------
+# 1. Criar segredo
+# ----------------------------------------------------------------------
 
 def create_secret(secret_name, secret_value, description=''):
     """Cria um novo segredo no Secrets Manager"""
@@ -34,7 +55,10 @@ def create_secret(secret_name, secret_value, description=''):
     except ClientError as e:
         print(f"Erro ao criar segredo: {e}")
 
-# ==================== OBTER SEGREDO ====================
+
+# ----------------------------------------------------------------------
+# 2. Obter segredo
+# ----------------------------------------------------------------------
 
 def get_secret(secret_name):
     """Obtém um segredo do Secrets Manager"""
@@ -53,7 +77,10 @@ def get_secret(secret_name):
     except ClientError as e:
         print(f"Erro ao obter segredo: {e}")
 
-# ==================== ATUALIZAR SEGREDO ====================
+
+# ----------------------------------------------------------------------
+# 3. Atualizar segredo
+# ----------------------------------------------------------------------
 
 def update_secret(secret_name, new_value):
     """Atualiza um segredo existente"""
@@ -74,7 +101,10 @@ def update_secret(secret_name, new_value):
     except ClientError as e:
         print(f"Erro ao atualizar segredo: {e}")
 
-# ==================== LISTAR SEGREDOS ====================
+
+# ----------------------------------------------------------------------
+# 4. Listar segredos
+# ----------------------------------------------------------------------
 
 def list_secrets():
     """Lista todos os segredos"""
@@ -89,7 +119,10 @@ def list_secrets():
     except ClientError as e:
         print(f"Erro ao listar segredos: {e}")
 
-# ==================== DELETAR SEGREDO ====================
+
+# ----------------------------------------------------------------------
+# 5. Deletar segredo
+# ----------------------------------------------------------------------
 
 def delete_secret(secret_name, force_delete_without_recovery=False):
     """Deleta um segredo"""
@@ -110,7 +143,10 @@ def delete_secret(secret_name, force_delete_without_recovery=False):
     except ClientError as e:
         print(f"Erro ao deletar segredo: {e}")
 
-# ==================== ROTAÇÃO ====================
+
+# ----------------------------------------------------------------------
+# 6. Rotação
+# ----------------------------------------------------------------------
 
 def rotate_secret(secret_name, rotation_lambda_arn):
     """Configura rotação automática de segredos"""
@@ -128,7 +164,10 @@ def rotate_secret(secret_name, rotation_lambda_arn):
     except ClientError as e:
         print(f"Erro ao configurar rotação: {e}")
 
-# ==================== RESTAURAR SEGREDO ====================
+
+# ----------------------------------------------------------------------
+# 7. Restaurar segredo
+# ----------------------------------------------------------------------
 
 def restore_secret(secret_name):
     """Restaura um segredo deletado (dentro do período de recuperação)"""
@@ -139,7 +178,10 @@ def restore_secret(secret_name):
     except ClientError as e:
         print(f"Erro ao restaurar segredo: {e}")
 
-# ==================== EXEMPLOS DE USO ====================
+
+# ----------------------------------------------------------------------
+# 8. Exemplos de uso
+# ----------------------------------------------------------------------
 
 def example_database_credentials():
     """Exemplo de credenciais de banco de dados"""
@@ -161,7 +203,10 @@ def example_api_keys():
     }
     return api_keys
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 9. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS SECRETS MANAGER:
@@ -191,3 +236,13 @@ if __name__ == "__main__":
     # Exemplo de obtenção de segredo
     # secret = get_secret("prod/db/credentials")
     # print("Segredo obtido:", secret)
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que é rotação?
+# R: Trocar o segredo automaticamente de tempos em tempos.
+#
+# P: Por que não deixar a senha no código?
+# R: Qualquer um com acesso ao repositório a veria.

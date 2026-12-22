@@ -1,7 +1,24 @@
+"""
+FASE 01 | 05 - OPERADORES LÓGICOS
+========================================================================
 
-# Operadores lógicos em Python
+EM UMA FRASE: and, or, not e in combinam condições.
 
-# and → ambos precisam ser True
+NESTE ARQUIVO
+  1. and → ambos precisam ser True
+  2. or → pelo menos um precisa ser True
+  3. not → inverte o valor
+  4. in → verifica se está dentro de uma coleção
+  5. not in → verifica se NÃO está na coleção
+  6. Combinando operadores lógicos
+  7. Short-circuit (avaliação curto-circuito)
+  8. Truthy e Falsy básico (será aprofundado na Fase 5)
+"""
+
+# ----------------------------------------------------------------------
+# 1. and → ambos precisam ser True
+# ----------------------------------------------------------------------
+
 print(True and True)    # True
 print(True and False)   # False
 print(False and False)  # False
@@ -11,7 +28,11 @@ tem_cnh = True
 print(idade >= 18 and tem_cnh)   # True  → maior de idade E tem CNH
 print(idade >= 18 and not tem_cnh)  # False
 
-# or → pelo menos um precisa ser True
+
+# ----------------------------------------------------------------------
+# 2. or → pelo menos um precisa ser True
+# ----------------------------------------------------------------------
+
 print(True or False)    # True
 print(False or False)   # False
 print(False or True)    # True
@@ -20,14 +41,22 @@ tem_dinheiro = False
 tem_cartao = True
 print(tem_dinheiro or tem_cartao)  # True → tem pelo menos um meio de pagamento
 
-# not → inverte o valor
+
+# ----------------------------------------------------------------------
+# 3. not → inverte o valor
+# ----------------------------------------------------------------------
+
 print(not True)    # False
 print(not False)   # True
 
 bloqueado = False
 print(not bloqueado)  # True → não está bloqueado = pode passar
 
-# in → verifica se está dentro de uma coleção
+
+# ----------------------------------------------------------------------
+# 4. in → verifica se está dentro de uma coleção
+# ----------------------------------------------------------------------
+
 frutas = ["banana", "maçã", "laranja"]
 print(frutas[0])
 print(frutas[1])
@@ -39,11 +68,19 @@ nome = "Miguel"
 print("M" in nome)      # True
 print("z" in nome)      # False
 
-# not in → verifica se NÃO está na coleção
+
+# ----------------------------------------------------------------------
+# 5. not in → verifica se NÃO está na coleção
+# ----------------------------------------------------------------------
+
 print("manga" not in frutas)   # True
 print("banana" not in frutas)  # False
 
-# Combinando operadores lógicos
+
+# ----------------------------------------------------------------------
+# 6. Combinando operadores lógicos
+# ----------------------------------------------------------------------
+
 idade = 20
 renda = 3000
 tem_divida = False
@@ -52,7 +89,11 @@ tem_divida = False
 aprovado = idade >= 18 and renda > 2000 and not tem_divida
 print(aprovado)  # True
 
-# Short-circuit (avaliação curto-circuito)
+
+# ----------------------------------------------------------------------
+# 7. Short-circuit (avaliação curto-circuito)
+# ----------------------------------------------------------------------
+
 # Python para de avaliar assim que já sabe o resultado
 
 # Com "and": se o primeiro for False, nem avalia o segundo
@@ -61,7 +102,11 @@ print(aprovado)  # True
 x = 0
 print(x != 0 and 10 / x > 1)  # False → não divide por zero, pois parou no "x != 0"
 
-# Truthy e Falsy básico (será aprofundado na Fase 5)
+
+# ----------------------------------------------------------------------
+# 8. Truthy e Falsy básico (será aprofundado na Fase 5)
+# ----------------------------------------------------------------------
+
 # Valores que se comportam como False:
 print(bool(0))        # False
 print(bool(0.0))      # False
@@ -74,3 +119,13 @@ print(bool(1))        # True
 print(bool(-1))       # True
 print(bool("texto"))  # True
 print(bool([0]))      # True → lista com qualquer elemento é True
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que é curto-circuito?
+# R: O Python para de avaliar assim que já sabe o resultado (ex.: False and ... nem olha o resto).
+#
+# P: Quando "a or b" é False?
+# R: Só quando os dois são falsos.
