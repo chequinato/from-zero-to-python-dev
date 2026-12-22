@@ -352,4 +352,4 @@ Assuntos que ainda não têm exemplo nas fases:
 
 ## Licença
 
-Este projeto está sob a licença MIT.
+Este projeto está sob a [licença MIT](LICENSE).
