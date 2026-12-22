@@ -1,10 +1,26 @@
+"""
+FASE 10 | 50 - MÓDULOS E PACKAGES
+========================================================================
 
-# MÓDULOS PRÓPRIOS E PACKAGES
+EM UMA FRASE: Módulo é um arquivo .py; package é uma pasta de módulos.
 
-# Módulo  = qualquer arquivo .py
-# Package = pasta com __init__.py
+CONCEITO
+  Módulo  = qualquer arquivo .py
+  Package = pasta com __init__.py
 
-# MÓDULO PRÓPRIO
+NESTE ARQUIVO
+  1. Módulo próprio
+  2. Package (pacote)
+  3. __init__.py
+  4. Importando de packages
+  5. Exemplo prático completo
+  6. Atributos de módulo
+  7. Recarregando módulo
+"""
+
+# ----------------------------------------------------------------------
+# 1. Módulo próprio
+# ----------------------------------------------------------------------
 
 # Imagine que você tem essa estrutura:
 #
@@ -31,7 +47,10 @@
 # from utils import somar, formatar_preco
 # print(somar(10, 5))
 
-# PACKAGE (PACOTE)
+
+# ----------------------------------------------------------------------
+# 2. Package (pacote)
+# ----------------------------------------------------------------------
 
 # Package = pasta com __init__.py dentro
 # Permite organizar módulos em grupos
@@ -53,7 +72,10 @@
 #         ├── __init__.py
 #         └── formatadores.py
 
-# __init__.py
+
+# ----------------------------------------------------------------------
+# 3. __init__.py
+# ----------------------------------------------------------------------
 
 # __init__.py pode estar vazio (só marca como package)
 # ou pode expor o que o package oferece
@@ -70,7 +92,9 @@
 # from .email_service import EmailService
 
 
-# IMPORTANDO DE PACKAGES
+# ----------------------------------------------------------------------
+# 4. Importando de packages
+# ----------------------------------------------------------------------
 
 
 # Importação absoluta (recomendada)
@@ -81,7 +105,10 @@
 # Em usuario_service.py:
 # from ..models.usuario import Usuario   # sobe um nível, entra em models
 
-# EXEMPLO PRÁTICO COMPLETO
+
+# ----------------------------------------------------------------------
+# 5. Exemplo prático completo
+# ----------------------------------------------------------------------
 
 
 # Estrutura:
@@ -119,24 +146,39 @@
 # print(formatar_moeda(calcular_juros(1000, 0.05, 12)))
 
 
-# ATRIBUTOS DE MÓDULO
+# ----------------------------------------------------------------------
+# 6. Atributos de módulo
+# ----------------------------------------------------------------------
 
 import math
 
 print(math.__name__)   # math → nome do módulo
-print(math.__file__)   # caminho do arquivo .py
 print(dir(math))       # lista tudo que o módulo oferece
 
 # Descobrindo o que um módulo tem
 import json
+print(json.__file__)   # caminho do arquivo .py (módulos built-in em C, como math, podem não ter)
+
 atributos = [a for a in dir(json) if not a.startswith("_")]
 print(atributos)   # ['JSONDecodeError', 'JSONDecoder', 'dumps', 'loads'...]
 
-# RECARREGANDO MÓDULO
+
+# ----------------------------------------------------------------------
+# 7. Recarregando módulo
+# ----------------------------------------------------------------------
 
 # Python cacheia módulos no sys.modules
 # Se modificar o arquivo, precisa recarregar
 import importlib
-import math
 
-importlib.reload(math)   # força recarregar (raro na prática)
+importlib.reload(json)   # força recarregar (raro na prática)
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Para que serve o __init__.py?
+# R: Marca a pasta como package e pode expor o que ela oferece.
+#
+# P: O que o ponto significa em "from .usuario import X"?
+# R: Import relativo: procura dentro do mesmo package.

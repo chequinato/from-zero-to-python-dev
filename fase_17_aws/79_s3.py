@@ -1,8 +1,24 @@
-# AWS S3 (Simple Storage Service) - Armazenamento de Objetos
-
 """
-S3 é um serviço de armazenamento de objetos que oferece escalabilidade,
-disponibilidade de dados, segurança e performance.
+FASE 17 | 79 - AWS S3
+========================================================================
+
+EM UMA FRASE: Armazena arquivos (objetos) em buckets.
+
+CONCEITO
+  S3 é um serviço de armazenamento de objetos que oferece escalabilidade,
+  disponibilidade de dados, segurança e performance.
+
+  Atenção: precisa de credenciais (aws configure) e de uma região definida.
+  As funções que criam ou apagam mexem na sua conta de verdade e podem gerar custo.
+
+NESTE ARQUIVO
+  1. Buckets
+  2. Objetos
+  3. Metadados e info
+  4. Versionamento
+  5. Criptografia
+  6. Lifecycle
+  7. Melhores práticas
 """
 
 import boto3
@@ -12,12 +28,16 @@ from botocore.exceptions import ClientError
 s3_client = boto3.client('s3')
 s3_resource = boto3.resource('s3')
 
-# ==================== BUCKETS ====================
+
+# ----------------------------------------------------------------------
+# 1. Buckets
+# ----------------------------------------------------------------------
 
 def create_bucket(bucket_name, region=None):
     """Cria um novo bucket S3"""
     try:
-        if region:
+        # us-east-1 é o padrão e NÃO aceita LocationConstraint
+        if region and region != 'us-east-1':
             location = {'LocationConstraint': region}
             s3_client.create_bucket(
                 Bucket=bucket_name,
@@ -59,7 +79,10 @@ def empty_bucket(bucket_name):
     except ClientError as e:
         print(f"Erro ao esvaziar bucket: {e}")
 
-# ==================== OBJETOS ====================
+
+# ----------------------------------------------------------------------
+# 2. Objetos
+# ----------------------------------------------------------------------
 
 def upload_file(bucket_name, file_path, object_name=None):
     """Faz upload de um arquivo para o S3"""
@@ -121,7 +144,10 @@ def copy_object(source_bucket, source_key, dest_bucket, dest_key):
     except ClientError as e:
         print(f"Erro ao copiar objeto: {e}")
 
-# ==================== METADADOS E INFO ====================
+
+# ----------------------------------------------------------------------
+# 3. Metadados e info
+# ----------------------------------------------------------------------
 
 def get_object_metadata(bucket_name, object_name):
     """Obtém metadados de um objeto"""
@@ -155,7 +181,10 @@ def generate_presigned_url(bucket_name, object_name, expiration=3600):
     except ClientError as e:
         print(f"Erro ao gerar URL presigned: {e}")
 
-# ==================== VERSIONAMENTO ====================
+
+# ----------------------------------------------------------------------
+# 4. Versionamento
+# ----------------------------------------------------------------------
 
 def enable_versioning(bucket_name):
     """Habilita versionamento em um bucket"""
@@ -181,7 +210,10 @@ def get_object_versions(bucket_name, object_name):
     except ClientError as e:
         print(f"Erro ao listar versões: {e}")
 
-# ==================== ENCRYPTATION ====================
+
+# ----------------------------------------------------------------------
+# 5. Criptografia
+# ----------------------------------------------------------------------
 
 def enable_encryption(bucket_name):
     """Habilita criptografia padrão em um bucket"""
@@ -202,7 +234,10 @@ def enable_encryption(bucket_name):
     except ClientError as e:
         print(f"Erro ao habilitar criptografia: {e}")
 
-# ==================== LIFECYCLE ====================
+
+# ----------------------------------------------------------------------
+# 6. Lifecycle
+# ----------------------------------------------------------------------
 
 def set_lifecycle_rule(bucket_name, rule_id, prefix, days):
     """Configura regra de lifecycle para objetos"""
@@ -213,7 +248,7 @@ def set_lifecycle_rule(bucket_name, rule_id, prefix, days):
                 'Rules': [
                     {
                         'ID': rule_id,
-                        'Prefix': prefix,
+                        'Filter': {'Prefix': prefix},
                         'Status': 'Enabled',
                         'Expiration': {'Days': days}
                     }
@@ -224,7 +259,10 @@ def set_lifecycle_rule(bucket_name, rule_id, prefix, days):
     except ClientError as e:
         print(f"Erro ao configurar lifecycle: {e}")
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 7. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS S3:
@@ -253,3 +291,13 @@ if __name__ == "__main__":
     
     # Exemplo de download
     # download_file("meu-bucket", "arquivo.txt", "download.txt")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que é uma presigned URL?
+# R: Um link temporário para um objeto privado.
+#
+# P: Para que serve o lifecycle?
+# R: Apagar ou mover objetos antigos sozinho, reduzindo custo.

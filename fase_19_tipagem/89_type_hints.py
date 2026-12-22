@@ -1,11 +1,31 @@
-# Type Hints - Dicas de Tipo em Python
-
 """
-Type hints permitem adicionar anotações de tipo ao código Python,
-melhorando a legibilidade e permitindo verificação estática de tipos.
+FASE 19 | 89 - TYPE HINTS
+========================================================================
+
+EM UMA FRASE: Anotações que dizem os tipos de entrada e saída.
+
+CONCEITO
+  Type hints permitem adicionar anotações de tipo ao código Python,
+  melhorando a legibilidade e permitindo verificação estática de tipos.
+
+NESTE ARQUIVO
+  1. Tipos básicos
+  2. Tipos compostos
+  3. Tipos opcionais
+  4. Tipos union
+  5. Tipos any
+  6. Tipos callable
+  7. Tipos genéricos
+  8. Tipos literais
+  9. Tipos protocol
+  10. Tipos final
+  11. Type aliases
+  12. Melhores práticas
 """
 
-# ==================== TIPOS BÁSICOS ====================
+# ----------------------------------------------------------------------
+# 1. Tipos básicos
+# ----------------------------------------------------------------------
 
 def soma(a: int, b: int) -> int:
     """Função com type hints básicos"""
@@ -24,7 +44,10 @@ def calcular_area(raio: float) -> float:
     import math
     return math.pi * raio ** 2
 
-# ==================== TIPOS COMPOSTOS ====================
+
+# ----------------------------------------------------------------------
+# 2. Tipos compostos
+# ----------------------------------------------------------------------
 
 from typing import List, Dict, Set, Tuple
 
@@ -45,7 +68,10 @@ def processar_tupla(coordenadas: Tuple[float, float]) -> float:
     x, y = coordenadas
     return (x ** 2 + y ** 2) ** 0.5
 
-# ==================== TIPOS OPCIONAIS ====================
+
+# ----------------------------------------------------------------------
+# 3. Tipos opcionais
+# ----------------------------------------------------------------------
 
 from typing import Optional
 
@@ -59,7 +85,10 @@ def obter_configuracao(chave: str) -> Optional[str]:
     configuracoes = {"host": "localhost", "port": "5432"}
     return configuracoes.get(chave)
 
-# ==================== TIPOS UNION ====================
+
+# ----------------------------------------------------------------------
+# 4. Tipos union
+# ----------------------------------------------------------------------
 
 from typing import Union
 
@@ -73,7 +102,10 @@ def calcular_idade(valor: Union[int, str]) -> int:
         return int(valor)
     return valor
 
-# ==================== TIPOS ANY ====================
+
+# ----------------------------------------------------------------------
+# 5. Tipos any
+# ----------------------------------------------------------------------
 
 from typing import Any
 
@@ -81,7 +113,10 @@ def processar_qualquer_coisa(valor: Any) -> str:
     """Aceita qualquer tipo"""
     return f"Tipo: {type(valor).__name__}, Valor: {valor}"
 
-# ==================== TIPOS CALLABLE ====================
+
+# ----------------------------------------------------------------------
+# 6. Tipos callable
+# ----------------------------------------------------------------------
 
 from typing import Callable
 
@@ -96,7 +131,10 @@ def aplicar_transformacao(
     """Aplica uma transformação a cada elemento"""
     return [transformacao(x) for x in dados]
 
-# ==================== TIPOS GENÉRICOS ====================
+
+# ----------------------------------------------------------------------
+# 7. Tipos genéricos
+# ----------------------------------------------------------------------
 
 from typing import TypeVar, Generic
 
@@ -114,7 +152,10 @@ def processar_generico(container: Container[int]) -> int:
     """Processa container genérico"""
     return container.obter_valor() * 2
 
-# ==================== TIPOS LITERAIS ====================
+
+# ----------------------------------------------------------------------
+# 8. Tipos literais
+# ----------------------------------------------------------------------
 
 from typing import Literal
 
@@ -131,7 +172,10 @@ def processar_cor(cor: Literal["vermelho", "verde", "azul"]) -> str:
     }
     return cores[cor]
 
-# ==================== TIPOS PROTOCOL ====================
+
+# ----------------------------------------------------------------------
+# 9. Tipos protocol
+# ----------------------------------------------------------------------
 
 from typing import Protocol
 
@@ -152,7 +196,10 @@ class Gato:
     def fazer_som(self) -> str:
         return "Miau!"
 
-# ==================== TIPOS FINAL ====================
+
+# ----------------------------------------------------------------------
+# 10. Tipos final
+# ----------------------------------------------------------------------
 
 from typing import Final
 
@@ -163,7 +210,10 @@ def configurar_sistema(nome: str = NOME_SISTEMA) -> None:
     """Usa constante final como valor padrão"""
     print(f"Configurando {nome}")
 
-# ==================== TYPE ALIASES ====================
+
+# ----------------------------------------------------------------------
+# 11. Type aliases
+# ----------------------------------------------------------------------
 
 from typing import List, Dict
 
@@ -191,7 +241,10 @@ def calcular_distancia(pontos: ListaCoordenadas) -> List[float]:
         distancias.append(distancia)
     return distancias
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 12. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS PARA TYPE HINTS:
@@ -231,3 +284,13 @@ if __name__ == "__main__":
     # Protocol
     cachorro = Cachorro()
     print(processar_animal(cachorro))
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que é um Protocol?
+# R: Uma interface por duck typing: vale para quem tem os métodos, sem herdar.
+#
+# P: Para que serve Literal?
+# R: Aceitar só alguns valores exatos.

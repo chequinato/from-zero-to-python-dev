@@ -1,10 +1,25 @@
-# if __name__ == "__main__"
+"""
+FASE 10 | 51 - if __name__ == "__main__"
+========================================================================
 
-# Todo arquivo .py tem a variável __name__
-# Quando executado DIRETAMENTE → __name__ == "__main__"
-# Quando importado por outro arquivo → __name__ == nome do módulo
+EM UMA FRASE: Separa o que roda na execução direta do que roda no import.
 
-# ENTENDENDO O CONCEITO
+CONCEITO
+  Todo arquivo .py tem a variável __name__
+  Quando executado DIRETAMENTE → __name__ == "__main__"
+  Quando importado por outro arquivo → __name__ == nome do módulo
+
+NESTE ARQUIVO
+  1. Entendendo o conceito
+  2. Demonstração direta
+  3. Padrões de uso
+  4. Estrutura profissional
+  5. Resumo
+"""
+
+# ----------------------------------------------------------------------
+# 1. Entendendo o conceito
+# ----------------------------------------------------------------------
 
 # Imagine dois arquivos:
 
@@ -35,13 +50,19 @@
 #     print(somar(10, 5))    # só executa se rodar calculadora.py diretamente
 #     print(subtrair(10, 5)) # nunca executa quando importado
 
-# DEMONSTRAÇÃO DIRETA
+
+# ----------------------------------------------------------------------
+# 2. Demonstração direta
+# ----------------------------------------------------------------------
 
 print(f"__name__ deste arquivo: {__name__}")
 # Se rodar diretamente → __main__
-# Se importar           → 63_name_main
+# Se importar           → 51_name_main
 
-# PADRÕES DE USO
+
+# ----------------------------------------------------------------------
+# 3. Padrões de uso
+# ----------------------------------------------------------------------
 
 # --- 1. Proteger código de teste ---
 def calcular_imc(peso, altura):
@@ -98,9 +119,12 @@ if __name__ == "__main__":
     print(relatorio)
 
 # Quando importado, só as funções ficam disponíveis:
-# from 63_name_main import processar_dados, gerar_relatorio
+# from 51_name_main import processar_dados, gerar_relatorio
 
-# ESTRUTURA PROFISSIONAL
+
+# ----------------------------------------------------------------------
+# 4. Estrutura profissional
+# ----------------------------------------------------------------------
 
 # Projeto real bem organizado:
 #
@@ -131,7 +155,10 @@ if __name__ == "__main__":
 #     processador = Processador()
 #     processador.executar()
 
-# RESUMO
+
+# ----------------------------------------------------------------------
+# 5. Resumo
+# ----------------------------------------------------------------------
 
 # __name__ == "__main__"  → arquivo foi executado diretamente
 # __name__ == "modulo"    → arquivo foi importado
@@ -140,3 +167,13 @@ if __name__ == "__main__":
 # Proteger código de teste/demo de ser executado ao importar
 # Definir o ponto de entrada da aplicação
 # Criar scripts que também funcionam como módulos importáveis
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Quanto vale __name__ quando o arquivo é importado?
+# R: O nome do módulo, não "__main__".
+#
+# P: Por que usar?
+# R: Para que testes e demonstrações não rodem quando alguém importar o arquivo.

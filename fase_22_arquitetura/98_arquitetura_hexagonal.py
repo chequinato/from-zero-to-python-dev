@@ -1,15 +1,31 @@
-# Arquitetura Hexagonal - Ports and Adapters
-
 """
-Arquitetura Hexagonal (também conhecida como Ports and Adapters)
-é um padrão de arquitetura que separa a lógica de negócio das
-interfaces externas, tornando o sistema mais testável e manutenível.
+FASE 22 | 98 - ARQUITETURA HEXAGONAL
+========================================================================
+
+EM UMA FRASE: Separa a regra de negócio do mundo externo.
+
+CONCEITO
+  Arquitetura Hexagonal (também conhecida como Ports and Adapters)
+  é um padrão de arquitetura que separa a lógica de negócio das
+  interfaces externas, tornando o sistema mais testável e manutenível.
+
+NESTE ARQUIVO
+  1. Domínio (core)
+  2. Portos (interfaces)
+  3. Adapters (implementações)
+  4. Aplicação (use cases)
+  5. Controladores (interface)
+  6. Injeção de dependência
+  7. Melhores práticas
 """
 
 from abc import ABC, abstractmethod
 from typing import List
 
-# ==================== DOMÍNIO (CORE) ====================
+
+# ----------------------------------------------------------------------
+# 1. Domínio (core)
+# ----------------------------------------------------------------------
 
 class Usuario:
     """Entidade do domínio"""
@@ -21,9 +37,12 @@ class Usuario:
     def __repr__(self):
         return f"Usuario(id={self.id}, nome={self.nome}, email={self.email})"
 
-# ==================== PORTOS (INTERFACES) ====================
 
-# Porto Primário (Driven) - Interface para infraestrutura
+# ----------------------------------------------------------------------
+# 2. Portos (interfaces)
+# ----------------------------------------------------------------------
+
+# Porto Secundário (Driven) - a aplicação CHAMA a infraestrutura (banco, email...)
 class UsuarioRepositoryPort(ABC):
     """Porto para persistência de usuários"""
     @abstractmethod
@@ -48,7 +67,8 @@ class EmailServicePort(ABC):
     def enviar_email(self, para: str, assunto: str, corpo: str) -> bool:
         pass
 
-# Porto Secundário (Driver) - Interface para aplicação
+# Porto Primário (Driver) - o mundo externo CHAMA a aplicação (API, CLI...)
+# (aqui só como referência: neste exemplo os use cases fazem esse papel)
 class UsuarioServicePort(ABC):
     """Porto para serviços de usuário"""
     @abstractmethod
@@ -63,7 +83,10 @@ class UsuarioServicePort(ABC):
     def listar_usuarios(self) -> List[Usuario]:
         pass
 
-# ==================== ADAPTERS (IMPLEMENTAÇÕES) ====================
+
+# ----------------------------------------------------------------------
+# 3. Adapters (implementações)
+# ----------------------------------------------------------------------
 
 # Adapter para persistência (Infrastructure)
 class InMemoryUsuarioRepository(UsuarioRepositoryPort):
@@ -99,7 +122,10 @@ class SMTPEmailService(EmailServicePort):
         print(f"[SMTP] Corpo: {corpo}")
         return True
 
-# ==================== APLICAÇÃO (USE CASES) ====================
+
+# ----------------------------------------------------------------------
+# 4. Aplicação (use cases)
+# ----------------------------------------------------------------------
 
 class CriarUsuarioUseCase:
     """Use case para criar usuário"""
@@ -144,7 +170,10 @@ class ListarUsuariosUseCase:
         """Executa o use case de listar usuários"""
         return self.repository.listar_todos()
 
-# ==================== CONTROLADORES (INTERFACE) ====================
+
+# ----------------------------------------------------------------------
+# 5. Controladores (interface)
+# ----------------------------------------------------------------------
 
 class UsuarioController:
     """Controller que orquestra os use cases"""
@@ -164,7 +193,10 @@ class UsuarioController:
         """Lista todos os usuários"""
         return self.listar_use_case.executar()
 
-# ==================== INJEÇÃO DE DEPENDÊNCIA ====================
+
+# ----------------------------------------------------------------------
+# 6. Injeção de dependência
+# ----------------------------------------------------------------------
 
 def configurar_sistema():
     """Configura o sistema com todos os componentes"""
@@ -181,7 +213,10 @@ def configurar_sistema():
     
     return controller
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 7. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS PARA ARQUITETURA HEXAGONAL:
@@ -217,3 +252,13 @@ if __name__ == "__main__":
     usuarios = controller.listar_usuarios()
     for usuario in usuarios:
         print(usuario)
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que são ports e adapters?
+# R: Port é a interface (contrato); adapter é a implementação (banco, email...).
+#
+# P: Qual a vantagem?
+# R: Trocar o banco ou testar em memória sem mexer na regra de negócio.

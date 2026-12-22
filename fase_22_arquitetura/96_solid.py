@@ -1,11 +1,25 @@
-# SOLID Principles - Princípios de Design Orientado a Objetos
-
 """
-SOLID é um acrônimo para cinco princípios de design orientado a objetos
-que ajudam a criar software mais manutenível, escalável e robusto.
+FASE 22 | 96 - SOLID
+========================================================================
+
+EM UMA FRASE: Cinco princípios para classes mais fáceis de manter.
+
+CONCEITO
+  SOLID é um acrônimo para cinco princípios de design orientado a objetos
+  que ajudam a criar software mais manutenível, escalável e robusto.
+
+NESTE ARQUIVO
+  1. S - Single Responsibility Principle
+  2. O - Open/Closed Principle
+  3. L - Liskov Substitution Principle
+  4. I - Interface Segregation Principle
+  5. D - Dependency Inversion Principle
+  6. Melhores práticas
 """
 
-# ==================== S - SINGLE RESPONSIBILITY PRINCIPLE ====================
+# ----------------------------------------------------------------------
+# 1. S - Single Responsibility Principle
+# ----------------------------------------------------------------------
 
 """
 Single Responsibility Principle (SRP):
@@ -15,7 +29,8 @@ Uma classe deve ter apenas uma razão para mudar.
 class Usuario:
     """Classe responsável apenas por dados do usuário"""
     def __init__(self, nome: str, email: str):
-        self.nome = nameself.email = email
+        self.nome = nome
+        self.email = email
     
     def __repr__(self):
         return f"Usuario(nome={self.nome}, email={self.email})"
@@ -39,7 +54,10 @@ class EmailService:
     def enviar_email_boas_vindas(self, usuario: Usuario):
         print(f"Enviando email de boas vindas para {usuario.email}")
 
-# ==================== O - OPEN/CLOSED PRINCIPLE ====================
+
+# ----------------------------------------------------------------------
+# 2. O - Open/Closed Principle
+# ----------------------------------------------------------------------
 
 """
 Open/Closed Principle (OCP):
@@ -79,7 +97,10 @@ class CalculadoraPreco:
         desconto = self.estrategia.calcular_desconto(valor)
         return valor - desconto
 
-# ==================== L - LISKOV SUBSTITUTION PRINCIPLE ====================
+
+# ----------------------------------------------------------------------
+# 3. L - Liskov Substitution Principle
+# ----------------------------------------------------------------------
 
 """
 Liskov Substitution Principle (LSP):
@@ -96,7 +117,13 @@ class Retangulo:
         return self.largura * self.altura
 
 class Quadrado(Retangulo):
-    """Quadrado é um retângulo especial"""
+    """
+    CUIDADO: este é o exemplo clássico de VIOLAÇÃO do LSP.
+
+    Na matemática quadrado é um retângulo, mas no código não substitui bem:
+    quem usa Retangulo espera mudar a largura SEM mexer na altura.
+    Solução comum: Quadrado e Retangulo herdarem de uma classe Forma.
+    """
     def __init__(self, lado: float):
         super().__init__(lado, lado)
     
@@ -118,7 +145,10 @@ class Quadrado(Retangulo):
         self._altura = valor
         self._largura = valor  # Mantém quadrado
 
-# ==================== I - INTERFACE SEGREGATION PRINCIPLE ====================
+
+# ----------------------------------------------------------------------
+# 4. I - Interface Segregation Principle
+# ----------------------------------------------------------------------
 
 """
 Interface Segregation Principle (ISP):
@@ -162,7 +192,10 @@ class Robo(Trabalhador):
     def trabalhar(self):
         print("Robô trabalhando...")
 
-# ==================== D - DEPENDENCY INVERSION PRINCIPLE ====================
+
+# ----------------------------------------------------------------------
+# 5. D - Dependency Inversion Principle
+# ----------------------------------------------------------------------
 
 """
 Dependency Inversion Principle (DIP):
@@ -209,7 +242,10 @@ class UsuarioService:
     def obter_usuario(self, id: int):
         return self.database.buscar(id)
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 6. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS PARA SOLID:
@@ -245,6 +281,18 @@ if __name__ == "__main__":
     calc_estudante = CalculadoraPreco(DescontoEstudante())
     print(f"Preço Estudante: {calc_estudante.calcular_preco_final(100.0)}")
     
+    # LSP Example (violação)
+    print("\n--- Liskov Substitution (violação) ---")
+    for forma in (Retangulo(2, 3), Quadrado(3)):
+        forma.largura = 10
+        print(f"{type(forma).__name__}: altura depois de mudar só a largura = {forma.altura}")
+    # Retangulo: 3 (esperado) | Quadrado: 10 (surpresa!)
+
+    # ISP Example
+    print("\n--- Interface Segregation ---")
+    Humano().comer()
+    Robo().trabalhar()  # Robo não é obrigado a ter comer() nem dormir()
+
     # DIP Example
     print("\n--- Dependency Inversion ---")
     service_pg = UsuarioService(PostgreSQLDatabase())
@@ -252,3 +300,13 @@ if __name__ == "__main__":
     
     service_mysql = UsuarioService(MySQLDatabase())
     service_mysql.criar_usuario("Maria")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que diz o S?
+# R: Uma classe deve ter um único motivo para mudar.
+#
+# P: O que é inversão de dependência?
+# R: Depender de uma abstração (interface), não de uma classe concreta.

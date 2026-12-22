@@ -1,0 +1,19 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Cache do Python e das ferramentas
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+
+# Segredos: NUNCA subir para o Git
+.env
+
+# Arquivos gerados ao rodar os exemplos
+arquivos_exemplo/
+*.db
+app.log*
+/dados.txt
+/dados.json

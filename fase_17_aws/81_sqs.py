@@ -1,8 +1,29 @@
-# AWS SQS (Simple Queue Service) - Filas de Mensagens
-
 """
-SQS é um serviço de filas totalmente gerenciado que permite desacoplar
-e escalar microserviços, sistemas distribuídos e aplicações serverless.
+FASE 17 | 81 - AWS SQS
+========================================================================
+
+EM UMA FRASE: Fila de mensagens entre sistemas.
+
+CONCEITO
+  SQS é um serviço de filas totalmente gerenciado que permite desacoplar
+  e escalar microserviços, sistemas distribuídos e aplicações serverless.
+
+  Atenção: precisa de credenciais (aws configure) e de uma região definida.
+  As funções que criam ou apagam mexem na sua conta de verdade e podem gerar custo.
+
+NESTE ARQUIVO
+  1. Criar fila
+  2. Listar filas
+  3. Enviar mensagem
+  4. Receber mensagem
+  5. Deletar mensagem
+  6. Processar mensagens
+  7. Atributos da fila
+  8. Dead letter queue
+  9. Deletar fila
+  10. Purgar fila
+  11. Exemplos de atributos
+  12. Melhores práticas
 """
 
 import boto3
@@ -14,7 +35,10 @@ from botocore.exceptions import ClientError
 sqs_client = boto3.client('sqs')
 sqs_resource = boto3.resource('sqs')
 
-# ==================== CRIAR FILA ====================
+
+# ----------------------------------------------------------------------
+# 1. Criar fila
+# ----------------------------------------------------------------------
 
 def create_queue(queue_name, attributes=None):
     """Cria uma nova fila SQS"""
@@ -26,7 +50,13 @@ def create_queue(queue_name, attributes=None):
         
         response = sqs_client.create_queue(**params)
         queue_url = response['QueueUrl']
-        queue_arn = response['QueueArn']
+        
+        # create_queue só devolve a URL; o ARN vem dos atributos da fila
+        atributos = sqs_client.get_queue_attributes(
+            QueueUrl=queue_url,
+            AttributeNames=['QueueArn']
+        )
+        queue_arn = atributos['Attributes']['QueueArn']
         
         print(f"Fila {queue_name} criada com sucesso!")
         print(f"URL: {queue_url}")
@@ -36,7 +66,10 @@ def create_queue(queue_name, attributes=None):
     except ClientError as e:
         print(f"Erro ao criar fila: {e}")
 
-# ==================== LISTAR FILAS ====================
+
+# ----------------------------------------------------------------------
+# 2. Listar filas
+# ----------------------------------------------------------------------
 
 def list_queues():
     """Lista todas as filas SQS"""
@@ -50,7 +83,10 @@ def list_queues():
     except ClientError as e:
         print(f"Erro ao listar filas: {e}")
 
-# ==================== ENVIAR MENSAGEM ====================
+
+# ----------------------------------------------------------------------
+# 3. Enviar mensagem
+# ----------------------------------------------------------------------
 
 def send_message(queue_url, message_body, message_attributes=None):
     """Envia uma mensagem para a fila"""
@@ -74,15 +110,19 @@ def send_message(queue_url, message_body, message_attributes=None):
     except ClientError as e:
         print(f"Erro ao enviar mensagem: {e}")
 
-# ==================== RECEBER MENSAGEM ====================
 
-def receive_message(queue_url, max_messages=1, wait_time=0):
+# ----------------------------------------------------------------------
+# 4. Receber mensagem
+# ----------------------------------------------------------------------
+
+def receive_message(queue_url, max_messages=1, wait_time=0, visibility_timeout=30):
     """Recebe mensagens da fila"""
     try:
         response = sqs_client.receive_message(
             QueueUrl=queue_url,
             MaxNumberOfMessages=max_messages,
             WaitTimeSeconds=wait_time,  # Long polling
+            VisibilityTimeout=visibility_timeout,  # Tempo que ela fica invisível para outros
             AttributeNames=['All'],
             MessageAttributeNames=['All']
         )
@@ -99,7 +139,10 @@ def receive_message(queue_url, max_messages=1, wait_time=0):
     except ClientError as e:
         print(f"Erro ao receber mensagens: {e}")
 
-# ==================== DELETAR MENSAGEM ====================
+
+# ----------------------------------------------------------------------
+# 5. Deletar mensagem
+# ----------------------------------------------------------------------
 
 def delete_message(queue_url, receipt_handle):
     """Deleta uma mensagem da fila após processamento"""
@@ -112,14 +155,22 @@ def delete_message(queue_url, receipt_handle):
     except ClientError as e:
         print(f"Erro ao deletar mensagem: {e}")
 
-# ==================== PROCESSAR MENSAGENS ====================
+
+# ----------------------------------------------------------------------
+# 6. Processar mensagens
+# ----------------------------------------------------------------------
 
 def process_messages(queue_url, callback, max_messages=10, visibility_timeout=30):
     """Processa mensagens da fila com uma função de callback"""
     processed = 0
     
     while processed < max_messages:
-        messages = receive_message(queue_url, max_messages=1, wait_time=20)
+        messages = receive_message(
+            queue_url,
+            max_messages=1,
+            wait_time=20,
+            visibility_timeout=visibility_timeout
+        )
         
         if not messages:
             print("Nenhuma mensagem disponível")
@@ -138,14 +189,17 @@ def process_messages(queue_url, callback, max_messages=10, visibility_timeout=30
                 print(f"Erro ao processar mensagem: {e}")
                 # A mensagem ficará visível novamente após o visibility timeout
 
-# ==================== ATRIBUTOS DA FILA ====================
 
-def get_queue_attributes(queue_url, attribute_names=['All']):
+# ----------------------------------------------------------------------
+# 7. Atributos da fila
+# ----------------------------------------------------------------------
+
+def get_queue_attributes(queue_url, attribute_names=None):
     """Obtém atributos da fila"""
     try:
         response = sqs_client.get_queue_attributes(
             QueueUrl=queue_url,
-            AttributeNames=attribute_names
+            AttributeNames=attribute_names or ['All']
         )
         
         attributes = response['Attributes']
@@ -168,7 +222,10 @@ def set_queue_attributes(queue_url, attributes):
     except ClientError as e:
         print(f"Erro ao definir atributos: {e}")
 
-# ==================== DEAD LETTER QUEUE ====================
+
+# ----------------------------------------------------------------------
+# 8. Dead letter queue
+# ----------------------------------------------------------------------
 
 def create_dead_letter_queue(main_queue_name, dlq_name):
     """Cria uma fila principal e sua Dead Letter Queue"""
@@ -192,7 +249,10 @@ def create_dead_letter_queue(main_queue_name, dlq_name):
     except ClientError as e:
         print(f"Erro ao criar filas: {e}")
 
-# ==================== DELETAR FILA ====================
+
+# ----------------------------------------------------------------------
+# 9. Deletar fila
+# ----------------------------------------------------------------------
 
 def delete_queue(queue_url):
     """Deleta uma fila SQS"""
@@ -202,7 +262,10 @@ def delete_queue(queue_url):
     except ClientError as e:
         print(f"Erro ao deletar fila: {e}")
 
-# ==================== PURGAR FILA ====================
+
+# ----------------------------------------------------------------------
+# 10. Purgar fila
+# ----------------------------------------------------------------------
 
 def purge_queue(queue_url):
     """Remove todas as mensagens de uma fila"""
@@ -212,7 +275,10 @@ def purge_queue(queue_url):
     except ClientError as e:
         print(f"Erro ao purgar fila: {e}")
 
-# ==================== EXEMPLOS DE ATRIBUTOS ====================
+
+# ----------------------------------------------------------------------
+# 11. Exemplos de atributos
+# ----------------------------------------------------------------------
 
 # Fila com retenção de mensagens longa
 LONG_RETENTION_ATTRIBUTES = {
@@ -230,7 +296,10 @@ FIFO_ATTRIBUTES = {
     'ContentBasedDeduplication': 'true'
 }
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 12. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS SQS:
@@ -242,7 +311,7 @@ MELHORES PRÁTICAS SQS:
 5. Implemente idempotência no processamento de mensagens
 6. Monitore com CloudWatch métricas (NumberOfEmptyReceives, etc)
 7. Use filas FIFO para ordenamento estrito
-8. Limite o tamanho das mensagens (máximo 256KB)
+8. Mantenha as mensagens pequenas (há limite de tamanho; dados grandes vão para o S3)
 9. Use batching para enviar/receber múltiplas mensagens
 10. Considere SNS para pub/sub e SQS para filas
 """
@@ -264,3 +333,13 @@ if __name__ == "__main__":
     # def process_callback(message):
     #     print("Processando:", message['Body'])
     # process_messages(queue_url, process_callback)
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Por que deletar a mensagem depois de processar?
+# R: Senão ela volta a ficar visível e é processada de novo.
+#
+# P: O que é uma Dead Letter Queue?
+# R: A fila para onde vão as mensagens que falharam várias vezes.

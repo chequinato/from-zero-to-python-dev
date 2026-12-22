@@ -1,12 +1,34 @@
-# List, Dict e Union - Tipos de Coleção e União
-
 """
-Tipos avançados para coleções e união de tipos em Python.
+FASE 19 | 91 - LIST, DICT E UNION
+========================================================================
+
+EM UMA FRASE: Tipar coleções e valores de mais de um tipo.
+
+CONCEITO
+  Tipos avançados para coleções e união de tipos em Python.
+
+NESTE ARQUIVO
+  1. List tipada
+  2. List aninhada
+  3. Dict tipado
+  4. Dict com valores mistos
+  5. Union básico
+  6. Union com múltiplos tipos
+  7. Union com optional
+  8. Union com callable
+  9. Set tipado
+  10. Tuple tipada
+  11. Tuple com tamanho variável
+  12. Type aliases complexos
+  13. Melhores práticas
 """
 
 from typing import List, Dict, Set, Tuple, Union, Optional, Any
 
-# ==================== LIST TIPADA ====================
+
+# ----------------------------------------------------------------------
+# 1. List tipada
+# ----------------------------------------------------------------------
 
 def processar_numeros(numeros: List[int]) -> List[int]:
     """Processa lista de inteiros"""
@@ -20,7 +42,10 @@ def somar_lista(numeros: List[float]) -> float:
     """Soma elementos de uma lista de floats"""
     return sum(numeros)
 
-# ==================== LIST ANINHADA ====================
+
+# ----------------------------------------------------------------------
+# 2. List aninhada
+# ----------------------------------------------------------------------
 
 from typing import List
 
@@ -34,7 +59,10 @@ def somar_matriz(matriz: Matriz) -> int:
     """Soma todos os elementos de uma matriz"""
     return sum(sum(linha) for linha in matriz)
 
-# ==================== DICT TIPADO ====================
+
+# ----------------------------------------------------------------------
+# 3. Dict tipado
+# ----------------------------------------------------------------------
 
 def contar_frequencia(texto: str) -> Dict[str, int]:
     """Conta frequência de cada caractere"""
@@ -44,13 +72,16 @@ def contar_frequencia(texto: str) -> Dict[str, int]:
     return frequencia
 
 def agrupar_por_paridade(numeros: List[int]) -> Dict[str, List[int]]:
-    """Agrupa_numbers por paridade"""
+    """Agrupa números por paridade"""
     return {
         "pares": [n for n in numeros if n % 2 == 0],
         "impares": [n for n in numeros if n % 2 != 0]
     }
 
-# ==================== DICT COM VALORES MISTOS ====================
+
+# ----------------------------------------------------------------------
+# 4. Dict com valores mistos
+# ----------------------------------------------------------------------
 
 from typing import Dict, Union
 
@@ -68,7 +99,10 @@ def criar_configuracao() -> Configuracao:
         "max_retries": 3
     }
 
-# ==================== UNION BÁSICO ====================
+
+# ----------------------------------------------------------------------
+# 5. Union básico
+# ----------------------------------------------------------------------
 
 def processar_valor(valor: Union[int, str]) -> str:
     """Processa int ou str"""
@@ -80,7 +114,10 @@ def calcular(valor: Union[int, float]) -> float:
     """Calcula com int ou float"""
     return float(valor) * 2
 
-# ==================== UNION COM MÚLTIPLOS TIPOS ====================
+
+# ----------------------------------------------------------------------
+# 6. Union com múltiplos tipos
+# ----------------------------------------------------------------------
 
 from typing import Union
 
@@ -92,7 +129,10 @@ def processar_numerico(valor: TipoNumerico) -> str:
         return f"Complex: {valor.real} + {valor.imag}i"
     return f"Real: {valor}"
 
-# ==================== UNION COM OPTIONAL ====================
+
+# ----------------------------------------------------------------------
+# 7. Union com optional
+# ----------------------------------------------------------------------
 
 from typing import Union, Optional
 
@@ -106,7 +146,10 @@ def processar_resultado(resultado: Resultado) -> str:
         return f"Resultado numérico: {resultado}"
     return f"Resultado textual: {resultado}"
 
-# ==================== UNION COM CALLABLE ====================
+
+# ----------------------------------------------------------------------
+# 8. Union com callable
+# ----------------------------------------------------------------------
 
 from typing import Union, Callable
 
@@ -122,7 +165,10 @@ def executar_processamento(
     """Executa função de processamento"""
     return funcao(valor)
 
-# ==================== SET TIPADO ====================
+
+# ----------------------------------------------------------------------
+# 9. Set tipado
+# ----------------------------------------------------------------------
 
 def encontrar_unicos(lista: List[int]) -> Set[int]:
     """Encontra elementos únicos"""
@@ -132,7 +178,10 @@ def intersecao_sets(set1: Set[str], set2: Set[str]) -> Set[str]:
     """Encontra interseção entre dois sets"""
     return set1 & set2
 
-# ==================== TUPLE TIPADA ====================
+
+# ----------------------------------------------------------------------
+# 10. Tuple tipada
+# ----------------------------------------------------------------------
 
 Coordenada = Tuple[float, float]
 
@@ -148,15 +197,25 @@ def processar_tupla(dados: Tuple[str, int, float]) -> str:
     nome, idade, salario = dados
     return f"{nome}, {idade} anos, R$ {salario:.2f}"
 
-# ==================== TUPLE COM TAMANHO VARIÁVEL ====================
+
+# ----------------------------------------------------------------------
+# 11. Tuple com tamanho variável
+# ----------------------------------------------------------------------
 
 from typing import Tuple
 
-def processar_varios(*args: Tuple[int, ...]) -> int:
-    """Processa múltiplos inteiros"""
+def somar_tupla(numeros: Tuple[int, ...]) -> int:
+    """Tuple[int, ...] = tupla de inteiros de qualquer tamanho"""
+    return sum(numeros)
+
+def processar_varios(*args: int) -> int:
+    """Em *args você anota o tipo de CADA item, não da tupla"""
     return sum(args)
 
-# ==================== TYPE ALIASES COMPLEXOS ====================
+
+# ----------------------------------------------------------------------
+# 12. Type aliases complexos
+# ----------------------------------------------------------------------
 
 from typing import List, Dict, Optional
 
@@ -173,7 +232,10 @@ def filtrar_usuarios_ativos(
         if usuario.get("idade", 0) >= idade_minima
     ]
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 13. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS PARA LIST, DICT E UNION:
@@ -181,9 +243,9 @@ MELHORES PRÁTICAS PARA LIST, DICT E UNION:
 1. Use type aliases para tipos complexos e reutilizáveis
 2. Seja específico com tipos de coleções
 3. Use Union apenas quando realmente necessário
-4. Prefira Optional em vez de Union[T, None]
+4. Prefira Optional[T] (ou T | None no 3.10+) a Union[T, None]
 5. Documente tipos complexos com comentários
-6. Use List/Tuple em vez de list quando precisar de tipagem
+6. No Python 3.9+ prefira list[int]/dict[str, int] (nativos) a List/Dict do typing
 7. Evite Union muito amplos como Union[Any, ...]
 8. Considere usar Protocol para interfaces complexas
 9. Use mypy para verificar tipos de coleções
@@ -217,3 +279,13 @@ if __name__ == "__main__":
         {"nome": "Pedro", "idade": 30}
     ]
     print(filtrar_usuarios_ativos(usuarios))
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Como tipar uma lista de inteiros no Python 3.9+?
+# R: list[int]
+#
+# P: O que é um type alias?
+# R: Um apelido para um tipo longo, como Matriz = List[List[int]].

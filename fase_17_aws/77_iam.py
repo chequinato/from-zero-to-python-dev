@@ -1,9 +1,27 @@
-# AWS IAM (Identity and Access Management) - Gerenciamento de Identidade e Acesso
+"""
+FASE 17 | 77 - AWS IAM
+========================================================================
 
+EM UMA FRASE: Controla quem pode fazer o quê na conta AWS.
+
+CONCEITO
+  IAM é o serviço da AWS que gerencia quem pode fazer o quê na sua conta AWS.
+  É fundamental para a segurança de qualquer infraestrutura na nuvem.
+
+  Atenção: precisa de credenciais (aws configure) e de uma região definida.
+  As funções que criam ou apagam mexem na sua conta de verdade e podem gerar custo.
+
+NESTE ARQUIVO
+  1. Usuários
+  2. Grupos
+  3. Políticas
+  4. Roles
+  5. Chaves de acesso
+  6. Exemplos de políticas
+  7. Melhores práticas
 """
-IAM é o serviço da AWS que gerencia quem pode fazer o quê na sua conta AWS.
-É fundamental para a segurança de qualquer infraestrutura na nuvem.
-"""
+
+import json
 
 import boto3
 from botocore.exceptions import ClientError
@@ -11,7 +29,10 @@ from botocore.exceptions import ClientError
 # Inicializar cliente IAM
 iam_client = boto3.client('iam')
 
-# ==================== USUÁRIOS ====================
+
+# ----------------------------------------------------------------------
+# 1. Usuários
+# ----------------------------------------------------------------------
 
 def create_user(username):
     """Cria um novo usuário IAM"""
@@ -75,7 +96,10 @@ def delete_user(username):
     except ClientError as e:
         print(f"Erro ao deletar usuário: {e}")
 
-# ==================== GRUPOS ====================
+
+# ----------------------------------------------------------------------
+# 2. Grupos
+# ----------------------------------------------------------------------
 
 def create_group(group_name):
     """Cria um novo grupo IAM"""
@@ -108,14 +132,17 @@ def attach_policy_to_group(group_name, policy_arn):
     except ClientError as e:
         print(f"Erro ao anexar política: {e}")
 
-# ==================== POLÍTICAS ====================
+
+# ----------------------------------------------------------------------
+# 3. Políticas
+# ----------------------------------------------------------------------
 
 def create_policy(policy_name, policy_document):
-    """Cria uma política IAM gerenciada"""
+    """Cria uma política IAM gerenciada (policy_document é um dict)"""
     try:
         response = iam_client.create_policy(
             PolicyName=policy_name,
-            PolicyDocument=policy_document
+            PolicyDocument=json.dumps(policy_document)  # a AWS espera JSON em texto
         )
         print(f"Política {policy_name} criada com sucesso!")
         return response['Policy']
@@ -134,14 +161,17 @@ def list_policies():
     except ClientError as e:
         print(f"Erro ao listar políticas: {e}")
 
-# ==================== ROLES ====================
+
+# ----------------------------------------------------------------------
+# 4. Roles
+# ----------------------------------------------------------------------
 
 def create_role(role_name, trust_policy):
     """Cria uma nova role IAM"""
     try:
         response = iam_client.create_role(
             RoleName=role_name,
-            AssumeRolePolicyDocument=trust_policy
+            AssumeRolePolicyDocument=json.dumps(trust_policy)  # JSON em texto
         )
         print(f"Role {role_name} criada com sucesso!")
         return response['Role']
@@ -159,7 +189,10 @@ def attach_policy_to_role(role_name, policy_arn):
     except ClientError as e:
         print(f"Erro ao anexar política: {e}")
 
-# ==================== CHAVES DE ACESSO ====================
+
+# ----------------------------------------------------------------------
+# 5. Chaves de acesso
+# ----------------------------------------------------------------------
 
 def create_access_key(username):
     """Cria chaves de acesso para um usuário"""
@@ -174,7 +207,10 @@ def create_access_key(username):
     except ClientError as e:
         print(f"Erro ao criar chaves de acesso: {e}")
 
-# ==================== EXEMPLOS DE POLÍTICAS ====================
+
+# ----------------------------------------------------------------------
+# 6. Exemplos de políticas
+# ----------------------------------------------------------------------
 
 # Política de confiança para EC2 assumir uma role
 EC2_TRUST_POLICY = {
@@ -220,7 +256,10 @@ S3_READ_ONLY_POLICY = {
     ]
 }
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 7. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS IAM:
@@ -228,9 +267,9 @@ MELHORES PRÁTICAS IAM:
 1. Princípio do menor privilégio: Dê apenas as permissões necessárias
 2. Use grupos em vez de atribuir políticas diretamente a usuários
 3. Use MFA (Multi-Factor Authentication) sempre que possível
-4. Roteie chaves de acesso para usuários, não para roles
+4. Prefira roles (credenciais temporárias) a chaves de acesso fixas
 5. Use roles para aplicações em vez de credenciais hardcoded
-6. Gire regularmente as credenciais
+6. Rotacione regularmente as credenciais
 7. Revogue acesso quando não for mais necessário
 8. Use AWS Organizations para gerenciar múltiplas contas
 9. Monitore com AWS CloudTrail e AWS Config
@@ -251,3 +290,13 @@ if __name__ == "__main__":
     # Anexar política de leitura S3 ao grupo
     # S3_READ_ONLY_ARN = "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"
     # attach_policy_to_group("Developers", S3_READ_ONLY_ARN)
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: O que é menor privilégio?
+# R: Dar só as permissões necessárias, nada além.
+#
+# P: Quando usar role em vez de usuário?
+# R: Para aplicações e serviços: a credencial é temporária.

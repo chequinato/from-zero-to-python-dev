@@ -1,7 +1,21 @@
+"""
+FASE 01 | 06 - CONDICIONAIS
+========================================================================
 
-# Condicionais em Python
+EM UMA FRASE: if, elif e else escolhem qual bloco de código vai executar.
 
-# if básico
+NESTE ARQUIVO
+  1. if básico
+  2. if / elif / else
+  3. Condicionais aninhados
+  4. Ternário (if em uma linha)
+  5. Condicionais com Truthy/Falsy
+  6. Exemplos reais
+"""
+
+# ----------------------------------------------------------------------
+# 1. if básico
+# ----------------------------------------------------------------------
 
 idade = 20
 
@@ -16,7 +30,10 @@ else:
     print("reprovado")
 
 
-# if / elif / else
+# ----------------------------------------------------------------------
+# 2. if / elif / else
+# ----------------------------------------------------------------------
+
 nota = 7.5
 
 if nota >= 9:
@@ -28,7 +45,11 @@ elif nota >= 5:
 else:
     print("Reprovado")
 
-# Condicionais aninhados
+
+# ----------------------------------------------------------------------
+# 3. Condicionais aninhados
+# ----------------------------------------------------------------------
+
 tem_conta = True
 saldo = 200
 valor_saque = 150
@@ -54,7 +75,11 @@ if tem_conta_2:
 else:
     print("Sem conta cadastrada")
 
-# Ternário (if em uma linha)
+
+# ----------------------------------------------------------------------
+# 4. Ternário (if em uma linha)
+# ----------------------------------------------------------------------
+
 # valor_se_true if condicao else valor_se_false
 
 idade = 20
@@ -65,7 +90,11 @@ preco = 100
 desconto = 0.1 if preco > 50 else 0
 print(f"Desconto: {desconto * 100}%")  # Desconto: 10.0%
 
-# Condicionais com Truthy/Falsy
+
+# ----------------------------------------------------------------------
+# 5. Condicionais com Truthy/Falsy
+# ----------------------------------------------------------------------
+
 nome = ""
 
 if nome:
@@ -81,7 +110,10 @@ usuario = None
 if usuario is None:
     print("Nenhum usuário logado")
 
-# Exemplos reais
+
+# ----------------------------------------------------------------------
+# 6. Exemplos reais
+# ----------------------------------------------------------------------
 
 # Verificando permissão de acesso
 perfil = "admin"
@@ -110,3 +142,13 @@ else:
     faixa = "idoso"
 
 print(f"Faixa etária: {faixa}")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Quantos blocos executam em um if/elif/else?
+# R: Só um: o primeiro cuja condição for verdadeira.
+#
+# P: Como escrever um if em uma linha?
+# R: valor_se_true if condicao else valor_se_false

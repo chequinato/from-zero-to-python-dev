@@ -1,14 +1,39 @@
-# Pytest Mock - Mocking e Patching
+"""
+FASE 18 | 88 - MOCK
+========================================================================
 
+EM UMA FRASE: Substitui dependências reais por versões falsas no teste.
+
+CONCEITO
+  Mocking é usado para substituir partes do sistema por objetos simulados,
+  permitindo testar código em isolamento sem dependências externas.
+
+NESTE ARQUIVO
+  1. Mock básico
+  2. Mock com atributos
+  3. Mock com métodos
+  4. Mock com valores diferentes
+  5. Mock lançando exceção
+  6. Patch
+  7. Patch com decorator
+  8. MagicMock
+  9. Mock com call args
+  10. Mock com call count
+  11. Mock para banco de dados
+  12. Mock para API externa
+  13. Patch com fixture
+  14. Melhores práticas
 """
-Mocking é usado para substituir partes do sistema por objetos simulados,
-permitindo testar código em isolamento sem dependências externas.
-"""
+
+import sys
 
 import pytest
 from unittest.mock import Mock, patch, MagicMock
 
-# ==================== MOCK BÁSICO ====================
+
+# ----------------------------------------------------------------------
+# 1. Mock básico
+# ----------------------------------------------------------------------
 
 def test_mock_basico():
     """Teste usando Mock básico"""
@@ -23,7 +48,10 @@ def test_mock_basico():
     assert resultado == 42
     assert mock.called
 
-# ==================== MOCK COM ATRIBUTOS ====================
+
+# ----------------------------------------------------------------------
+# 2. Mock com atributos
+# ----------------------------------------------------------------------
 
 def test_mock_atributos():
     """Teste configurando atributos do mock"""
@@ -36,7 +64,10 @@ def test_mock_atributos():
     assert mock.nome == "João"
     assert mock.idade == 30
 
-# ==================== MOCK COM MÉTODOS ====================
+
+# ----------------------------------------------------------------------
+# 3. Mock com métodos
+# ----------------------------------------------------------------------
 
 def test_mock_metodos():
     """Teste configurando métodos do mock"""
@@ -50,7 +81,10 @@ def test_mock_metodos():
     assert resultado["status"] == "ok"
     assert mock.obter_dados.called
 
-# ==================== MOCK COM VALORES DIFERENTES ====================
+
+# ----------------------------------------------------------------------
+# 4. Mock com valores diferentes
+# ----------------------------------------------------------------------
 
 def test_mock_side_effect():
     """Teste usando side_effect para retornar valores diferentes"""
@@ -63,7 +97,10 @@ def test_mock_side_effect():
     assert mock() == 2
     assert mock() == 3
 
-# ==================== MOCK LANÇANDO EXCEÇÃO ====================
+
+# ----------------------------------------------------------------------
+# 5. Mock lançando exceção
+# ----------------------------------------------------------------------
 
 def test_mock_exception():
     """Teste configurando mock para lançar exceção"""
@@ -77,7 +114,16 @@ def test_mock_exception():
     
     assert "Erro simulado" in str(exc_info.value)
 
-# ==================== PATCH ====================
+
+# ----------------------------------------------------------------------
+# 6. Patch
+# ----------------------------------------------------------------------
+
+# Em projeto real o comum é passar o caminho em texto, de ONDE a classe é usada:
+#     patch('app.services.ServicoExterno')
+# Aqui o nome do arquivo começa com número (88_mock), e esse formato não aceita.
+# Por isso usamos patch.object(modulo, 'nome'), que faz a mesma coisa.
+ESTE_MODULO = sys.modules[__name__]
 
 class ServicoExterno:
     """Classe que simula um serviço externo"""
@@ -86,7 +132,7 @@ class ServicoExterno:
 
 def test_patch_classe():
     """Teste usando patch para substituir classe"""
-    with patch('__main__.ServicoExterno') as mock_classe:
+    with patch.object(ESTE_MODULO, 'ServicoExterno') as mock_classe:
         # Configurar o mock
         instancia_mock = mock_classe.return_value
         instancia_mock.obter_dados.return_value = {"dados": "mockados"}
@@ -97,9 +143,12 @@ def test_patch_classe():
         assert resultado["dados"] == "mockados"
         mock_classe.assert_called_once()
 
-# ==================== PATCH COM DECORATOR ====================
 
-@patch('__main__.ServicoExterno')
+# ----------------------------------------------------------------------
+# 7. Patch com decorator
+# ----------------------------------------------------------------------
+
+@patch.object(ESTE_MODULO, 'ServicoExterno')
 def test_patch_decorator(mock_classe):
     """Teste usando patch como decorator"""
     instancia_mock = mock_classe.return_value
@@ -110,7 +159,10 @@ def test_patch_decorator(mock_classe):
     
     assert resultado["dados"] == "mockados"
 
-# ==================== MAGIC MOCK ====================
+
+# ----------------------------------------------------------------------
+# 8. MagicMock
+# ----------------------------------------------------------------------
 
 def test_magic_mock():
     """Teste usando MagicMock"""
@@ -122,7 +174,10 @@ def test_magic_mock():
     assert mock.qualquer_coisa() == "resultado"
     assert mock.qualquer_metodo_nao_definido() is not None
 
-# ==================== MOCK COM CALL ARGS ====================
+
+# ----------------------------------------------------------------------
+# 9. Mock com call args
+# ----------------------------------------------------------------------
 
 def test_mock_call_args():
     """Teste verificando argumentos de chamada"""
@@ -136,7 +191,10 @@ def test_mock_call_args():
     # Verificar argumentos da chamada
     assert mock.call_args == ((1, 2), {"chave": "valor"})
 
-# ==================== MOCK COM CALL COUNT ====================
+
+# ----------------------------------------------------------------------
+# 10. Mock com call count
+# ----------------------------------------------------------------------
 
 def test_mock_call_count():
     """Teste verificando número de chamadas"""
@@ -148,9 +206,15 @@ def test_mock_call_count():
     
     assert mock.call_count == 3
     mock.assert_called()
-    mock.assert_called_once()  # Isso vai falhar
+    
+    # assert_called_once falha, porque foi chamado 3 vezes
+    with pytest.raises(AssertionError):
+        mock.assert_called_once()
 
-# ==================== MOCK PARA BANCO DE DADOS ====================
+
+# ----------------------------------------------------------------------
+# 11. Mock para banco de dados
+# ----------------------------------------------------------------------
 
 class Database:
     """Classe que simula acesso a banco de dados"""
@@ -167,7 +231,10 @@ def test_mock_database():
     assert resultado[0]["nome"] == "Maria"
     mock_db.query.assert_called_once_with("SELECT * FROM usuarios")
 
-# ==================== MOCK PARA API EXTERNA ====================
+
+# ----------------------------------------------------------------------
+# 12. Mock para API externa
+# ----------------------------------------------------------------------
 
 class APIClient:
     """Classe que simula cliente de API"""
@@ -184,7 +251,10 @@ def test_mock_api():
     assert resultado["data"] == "dados mockados"
     mock_api.get.assert_called_once_with("https://api.example.com/users")
 
-# ==================== PATCH COM FIXTURE ====================
+
+# ----------------------------------------------------------------------
+# 13. Patch com fixture
+# ----------------------------------------------------------------------
 
 @pytest.fixture
 def mock_servico_externo():
@@ -203,7 +273,10 @@ def test_usando_fixture_mock(mock_servico_externo):
     assert dados["status"] == "ok"
     mock_servico_externo.assert_called_once()
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 14. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS PARA MOCKING:
@@ -223,3 +296,13 @@ MELHORES PRÁTICAS PARA MOCKING:
 if __name__ == "__main__":
     # Para rodar os testes: pytest fase_18_testes_pytest/88_mock.py -v
     print("Execute: pytest fase_18_testes_pytest/88_mock.py -v")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Por que mockar uma API externa?
+# R: Para o teste ser rápido e não depender de internet.
+#
+# P: Qual a diferença entre return_value e side_effect?
+# R: return_value é sempre o mesmo retorno; side_effect varia por chamada ou lança erro.

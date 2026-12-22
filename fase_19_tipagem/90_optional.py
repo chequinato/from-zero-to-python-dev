@@ -1,13 +1,33 @@
-# Optional Type - Valores Opcionais em Python
-
 """
-Optional é usado para indicar que um valor pode ser de um tipo específico
-ou None. É equivalente a Union[T, None].
+FASE 19 | 90 - OPTIONAL
+========================================================================
+
+EM UMA FRASE: Indica que o valor pode ser None.
+
+CONCEITO
+  Optional é usado para indicar que um valor pode ser de um tipo específico
+  ou None. É equivalente a Union[T, None].
+
+NESTE ARQUIVO
+  1. Optional básico
+  2. Optional com valor padrão
+  3. Optional em classes
+  4. Optional com validação
+  5. Optional em listas
+  6. Optional com union
+  7. Optional em dicionários
+  8. Optional com type hints avançados
+  9. Optional em return types
+  10. Optional com pattern matching
+  11. Melhores práticas
 """
 
 from typing import Optional, Union
 
-# ==================== OPTIONAL BÁSICO ====================
+
+# ----------------------------------------------------------------------
+# 1. Optional básico
+# ----------------------------------------------------------------------
 
 def obter_usuario(usuario_id: int) -> Optional[dict]:
     """Retorna um dict de usuário ou None se não encontrado"""
@@ -26,7 +46,10 @@ def usar_usuario(usuario_id: int) -> str:
     
     return f"Usuário: {usuario['nome']}"
 
-# ==================== OPTIONAL COM VALOR PADRÃO ====================
+
+# ----------------------------------------------------------------------
+# 2. Optional com valor padrão
+# ----------------------------------------------------------------------
 
 def configurar_sistema(
     host: Optional[str] = None,
@@ -38,7 +61,10 @@ def configurar_sistema(
         "porta": porta or 8080
     }
 
-# ==================== OPTIONAL EM CLASSES ====================
+
+# ----------------------------------------------------------------------
+# 3. Optional em classes
+# ----------------------------------------------------------------------
 
 class Usuario:
     def __init__(
@@ -59,7 +85,10 @@ class Usuario:
             return self.telefone
         return "Sem contato"
 
-# ==================== OPTIONAL COM VALIDAÇÃO ====================
+
+# ----------------------------------------------------------------------
+# 4. Optional com validação
+# ----------------------------------------------------------------------
 
 def processar_idade(idade: Optional[int]) -> int:
     """Processa idade opcional com validação"""
@@ -74,7 +103,10 @@ def processar_idade(idade: Optional[int]) -> int:
     
     return idade
 
-# ==================== OPTIONAL EM LISTAS ====================
+
+# ----------------------------------------------------------------------
+# 5. Optional em listas
+# ----------------------------------------------------------------------
 
 from typing import List, Optional
 
@@ -89,7 +121,10 @@ def filtrar_opcionais(valores: List[Optional[int]]) -> List[int]:
     """Remove valores None de uma lista"""
     return [v for v in valores if v is not None]
 
-# ==================== OPTIONAL COM UNION ====================
+
+# ----------------------------------------------------------------------
+# 6. Optional com union
+# ----------------------------------------------------------------------
 
 def processar_entrada(
     valor: Optional[Union[str, int]]
@@ -103,7 +138,10 @@ def processar_entrada(
     
     return f"String: {valor}"
 
-# ==================== OPTIONAL EM DICIONÁRIOS ====================
+
+# ----------------------------------------------------------------------
+# 7. Optional em dicionários
+# ----------------------------------------------------------------------
 
 from typing import Dict, Optional
 
@@ -116,7 +154,10 @@ def obter_configuracao(
     valor = config.get(chave)
     return valor if valor is not None else padrao
 
-# ==================== OPTIONAL COM TYPE HINTS AVANÇADOS ====================
+
+# ----------------------------------------------------------------------
+# 8. Optional com type hints avançados
+# ----------------------------------------------------------------------
 
 from typing import Callable, Optional
 
@@ -133,7 +174,10 @@ def executar_se_valido(
     except Exception:
         return None
 
-# ==================== OPTIONAL EM RETURN TYPES ====================
+
+# ----------------------------------------------------------------------
+# 9. Optional em return types
+# ----------------------------------------------------------------------
 
 def dividir(a: int, b: int) -> Optional[float]:
     """Divide dois números, retorna None se divisão por zero"""
@@ -147,7 +191,10 @@ def raiz_quadrada(numero: float) -> Optional[float]:
         return None
     return numero ** 0.5
 
-# ==================== OPTIONAL COM PATTERN MATCHING ====================
+
+# ----------------------------------------------------------------------
+# 10. Optional com pattern matching
+# ----------------------------------------------------------------------
 
 def processar_resposta(
     resposta: Optional[dict]
@@ -163,7 +210,10 @@ def processar_resposta(
         case _:
             return "Resposta desconhecida"
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 11. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS PARA OPTIONAL:
@@ -202,3 +252,13 @@ if __name__ == "__main__":
     # Divisão com optional
     print(dividir(10, 2))
     print(dividir(10, 0))
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Optional[int] equivale a quê?
+# R: Union[int, None], ou int | None no Python 3.10+.
+#
+# P: O que fazer antes de usar o valor?
+# R: Checar se é None.

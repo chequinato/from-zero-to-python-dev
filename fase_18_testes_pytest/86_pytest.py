@@ -1,13 +1,34 @@
-# Pytest - Framework de Testes
-
 """
-Pytest é um framework de testes que torna testes simples e escaláveis.
-Suporta testes unitários, funcionais e de integração.
+FASE 18 | 86 - PYTEST
+========================================================================
+
+EM UMA FRASE: O framework de testes mais usado em Python.
+
+CONCEITO
+  Pytest é um framework de testes que torna testes simples e escaláveis.
+  Suporta testes unitários, funcionais e de integração.
+
+NESTE ARQUIVO
+  1. Estrutura de teste
+  2. Parametrização
+  3. Fixtures
+  4. Fixtures com escopo
+  5. Fixtures com setup/teardown
+  6. Markers
+  7. Skip e xfail
+  8. Captura de output
+  9. Testes de exceção
+  10. Testes de avisos
+  11. Hooks
+  12. Melhores práticas
 """
 
 import pytest
 
-# ==================== ESTRUTURA DE TESTE ====================
+
+# ----------------------------------------------------------------------
+# 1. Estrutura de teste
+# ----------------------------------------------------------------------
 
 def test_simples():
     """Teste simples básico"""
@@ -22,7 +43,10 @@ def soma(a, b):
     """Função auxiliar para testes"""
     return a + b
 
-# ==================== PARAMETRIZAÇÃO ====================
+
+# ----------------------------------------------------------------------
+# 2. Parametrização
+# ----------------------------------------------------------------------
 
 @pytest.mark.parametrize("a, b, esperado", [
     (1, 2, 3),
@@ -43,7 +67,10 @@ def test_maiusculas(entrada, esperado):
     """Teste parametrizado para strings"""
     assert entrada.upper() == esperado
 
-# ==================== FIXTURES ====================
+
+# ----------------------------------------------------------------------
+# 3. Fixtures
+# ----------------------------------------------------------------------
 
 @pytest.fixture
 def lista_exemplo():
@@ -65,7 +92,10 @@ def test_fixture_dicionario(dicionario_exemplo):
     assert dicionario_exemplo["nome"] == "João"
     assert dicionario_exemplo["idade"] == 30
 
-# ==================== FIXTURES COM ESCOPO ====================
+
+# ----------------------------------------------------------------------
+# 4. Fixtures com escopo
+# ----------------------------------------------------------------------
 
 @pytest.fixture(scope="module")
 def conexao_banco():
@@ -78,7 +108,10 @@ def test_usando_conexao(conexao_banco):
     """Teste usando fixture de conexão"""
     assert conexao_banco["conexao"] == "mock_conexao"
 
-# ==================== FIXTURES COM SETUP/TEARDOWN ====================
+
+# ----------------------------------------------------------------------
+# 5. Fixtures com setup/teardown
+# ----------------------------------------------------------------------
 
 @pytest.fixture
 def arquivo_temporario(tmp_path):
@@ -93,7 +126,10 @@ def test_arquivo_temporario(arquivo_temporario):
     assert conteudo == "conteúdo de teste"
     assert arquivo_temporario.exists()
 
-# ==================== MARKERS ====================
+
+# ----------------------------------------------------------------------
+# 6. Markers
+# ----------------------------------------------------------------------
 
 @pytest.mark.slow
 def test_lento():
@@ -112,7 +148,10 @@ def test_unitario():
     """Teste marcado como unitário"""
     assert 1 + 1 == 2
 
-# ==================== SKIP E XFAIL ====================
+
+# ----------------------------------------------------------------------
+# 7. Skip e xfail
+# ----------------------------------------------------------------------
 
 @pytest.mark.skip(reason="Funcionalidade não implementada ainda")
 def test_nao_implementado():
@@ -137,7 +176,10 @@ def test_bug_conhecido():
     """Teste marcado como falha esperada devido a bug"""
     assert 1 == 2
 
-# ==================== CAPTURA DE OUTPUT ====================
+
+# ----------------------------------------------------------------------
+# 8. Captura de output
+# ----------------------------------------------------------------------
 
 def test_captura_output(capsys):
     """Teste que captura stdout/stderr"""
@@ -151,7 +193,10 @@ def test_captura_log(caplog):
     logging.getLogger().warning("Mensagem de warning")
     assert "Mensagem de warning" in caplog.text
 
-# ==================== TESTES DE EXCEÇÃO ====================
+
+# ----------------------------------------------------------------------
+# 9. Testes de exceção
+# ----------------------------------------------------------------------
 
 def divisao_por_zero():
     """Função que lança exceção"""
@@ -169,7 +214,10 @@ def test_excecao_com_mensagem():
     
     assert "invalid literal" in str(exc_info.value)
 
-# ==================== TESTES DE AVISOS ====================
+
+# ----------------------------------------------------------------------
+# 10. Testes de avisos
+# ----------------------------------------------------------------------
 
 def test_aviso():
     """Teste que verifica warnings"""
@@ -180,17 +228,26 @@ def test_aviso():
         assert len(w) == 1
         assert "Aviso de teste" in str(w[0].message)
 
-# ==================== HOOKS ====================
+
+# ----------------------------------------------------------------------
+# 11. Hooks
+# ----------------------------------------------------------------------
+
+# ATENÇÃO: hooks só funcionam dentro de um arquivo chamado conftest.py.
+# Aqui eles estão só como exemplo e NÃO são executados.
 
 def pytest_configure(config):
     """Hook executado antes da coleta de testes"""
     print("\nConfigurando pytest...")
 
-def pytest_collection_finish(session):
+def pytest_collection_finish(session):  # precisa estar no conftest.py
     """Hook executado após coleta de testes"""
     print(f"\nColetados {len(session.items)} testes")
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 12. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS PYTEST:
@@ -212,3 +269,13 @@ if __name__ == "__main__":
     print("Execute: pytest fase_18_testes_pytest/86_pytest.py -v")
     print("Para rodar apenas testes marcados: pytest -m unitario")
     print("Para pular testes lentos: pytest -m 'not slow'")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Como o pytest acha os testes?
+# R: Pelo nome: funções que começam com test_.
+#
+# P: Para que serve o parametrize?
+# R: Rodar o mesmo teste com vários valores.

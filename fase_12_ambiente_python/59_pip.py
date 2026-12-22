@@ -1,9 +1,13 @@
-# ===================================
-# FASE 12 - AMBIENTE PYTHON: PIP
-# ===================================
+"""
+FASE 12 | 59 - PIP
+========================================================================
 
-# pip é o gerenciador de pacotes/bibliotecas do Python.
-# Ele instala, atualiza e remove pacotes de dentro do venv ativado.
+EM UMA FRASE: Instala e gerencia bibliotecas externas.
+
+CONCEITO
+  pip é o gerenciador de pacotes/bibliotecas do Python.
+  Ele instala, atualiza e remove pacotes de dentro do venv ativado.
+"""
 
 # 1. Instalar um pacote
 # pip install nome_do_pacote
@@ -31,3 +35,13 @@
 
 # Dica: sempre roda o pip com o venv ativado, senão instala no Python global
 # e perde a isolação que o venv oferece.
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Como instalar uma versão exata?
+# R: pip install requests==2.31.0
+#
+# P: O que fazer antes de instalar?
+# R: Ativar o venv do projeto.

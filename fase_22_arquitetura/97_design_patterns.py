@@ -1,14 +1,26 @@
-# Design Patterns - Padrões de Projeto em Python
-
 """
-Design Patterns são soluções reutilizáveis para problemas comuns
-no desenvolvimento de software. Eles são categorizados em:
-- Criacionais: Criação de objetos
-- Estruturais: Composição de classes e objetos
-- Comportamentais: Comunicação entre objetos
+FASE 22 | 97 - DESIGN PATTERNS
+========================================================================
+
+EM UMA FRASE: Soluções conhecidas para problemas comuns de código.
+
+CONCEITO
+  Design Patterns são soluções reutilizáveis para problemas comuns
+  no desenvolvimento de software. Eles são categorizados em:
+  - Criacionais: Criação de objetos
+  - Estruturais: Composição de classes e objetos
+  - Comportamentais: Comunicação entre objetos
+
+NESTE ARQUIVO
+  1. Padrões criacionais
+  2. Padrões estruturais
+  3. Padrões comportamentais
+  4. Melhores práticas
 """
 
-# ==================== PADRÕES CRIACIONAIS ====================
+# ----------------------------------------------------------------------
+# 1. Padrões criacionais
+# ----------------------------------------------------------------------
 
 # Singleton
 class Singleton:
@@ -70,7 +82,10 @@ class UsuarioBuilder:
     def build(self):
         return self.usuario
 
-# ==================== PADRÕES ESTRUTURAIS ====================
+
+# ----------------------------------------------------------------------
+# 2. Padrões estruturais
+# ----------------------------------------------------------------------
 
 # Adapter
 class SistemaLegado:
@@ -143,7 +158,10 @@ class Facade:
         self.c.operacao_c()
         print("Operação completa finalizada")
 
-# ==================== PADRÕES COMPORTAMENTAIS ====================
+
+# ----------------------------------------------------------------------
+# 3. Padrões comportamentais
+# ----------------------------------------------------------------------
 
 # Observer
 class Subject:
@@ -184,11 +202,11 @@ class EstrategiaOrdenacao:
     def ordenar(self, lista: list) -> list:
         pass
 
-class OrdenacaoBubbleSort(EstrategiaOrdenacao):
+class OrdenacaoCrescente(EstrategiaOrdenacao):
     def ordenar(self, lista: list) -> list:
         return sorted(lista)
 
-class OrdenacaoQuickSort(EstrategiaOrdenacao):
+class OrdenacaoDecrescente(EstrategiaOrdenacao):
     def ordenar(self, lista: list) -> list:
         return sorted(lista, reverse=True)
 
@@ -229,7 +247,10 @@ class Invoker:
         for command in self.comandos:
             command.executar()
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 4. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS PARA DESIGN PATTERNS:
@@ -281,5 +302,31 @@ if __name__ == "__main__":
     
     # Strategy
     print("\n--- Strategy ---")
-    contexto = Contexto(OrdenacaoBubbleSort())
+    contexto = Contexto(OrdenacaoCrescente())
     print(contexto.ordenar_lista([3, 1, 4, 1, 5]))
+    contexto.estrategia = OrdenacaoDecrescente()  # troca o algoritmo em tempo de execução
+    print(contexto.ordenar_lista([3, 1, 4, 1, 5]))
+
+    # Adapter
+    print("\n--- Adapter ---")
+    Adapter(SistemaLegado()).processar_dados({"id": 1})
+
+    # Decorator
+    print("\n--- Decorator ---")
+    print(DecoratorB(DecoratorA(ComponenteConcreto())).operacao())
+
+    # Command
+    print("\n--- Command ---")
+    invoker = Invoker()
+    invoker.adicionar_comando(CommandConcreto(Receiver()))
+    invoker.executar_comandos()
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Qual a diferença entre Strategy e Factory?
+# R: Strategy troca o comportamento; Factory decide qual objeto criar.
+#
+# P: O que faz o Observer?
+# R: Avisa todos os inscritos quando algo muda.

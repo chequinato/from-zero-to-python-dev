@@ -1,11 +1,27 @@
-# Estrutura Profissional de Projeto Python
-
 """
-Estrutura recomendada para projetos Python profissionais,
-seguindo as melhores práticas da comunidade.
+FASE 20 | 94 - ESTRUTURA PROFISSIONAL DE PROJETO
+========================================================================
+
+EM UMA FRASE: Como organizar pastas e arquivos em um projeto real.
+
+CONCEITO
+  Estrutura recomendada para projetos Python profissionais,
+  seguindo as melhores práticas da comunidade.
+
+NESTE ARQUIVO
+  1. Estrutura de diretórios
+  2. Configuração (pyproject.toml)
+  3. .gitignore
+  4. requirements.txt
+  5. requirements-dev.txt
+  6. README.md
+  7. conftest.py
+  8. Melhores práticas
 """
 
-# ==================== ESTRUTURA DE DIRETÓRIOS ====================
+# ----------------------------------------------------------------------
+# 1. Estrutura de diretórios
+# ----------------------------------------------------------------------
 
 """
 meu-projeto/
@@ -45,7 +61,10 @@ meu-projeto/
 └── LICENSE
 """
 
-# ==================== CONFIGURAÇÃO (pyproject.toml) ====================
+
+# ----------------------------------------------------------------------
+# 2. Configuração (pyproject.toml)
+# ----------------------------------------------------------------------
 
 """
 [build-system]
@@ -91,7 +110,10 @@ python_classes = ["Test*"]
 python_functions = ["test_*"]
 """
 
-# ==================== GITIGNORE ====================
+
+# ----------------------------------------------------------------------
+# 3. .gitignore
+# ----------------------------------------------------------------------
 
 """
 # Python
@@ -145,7 +167,10 @@ htmlcov/
 logs/
 """
 
-# ==================== REQUIREMENTS.TXT ====================
+
+# ----------------------------------------------------------------------
+# 4. requirements.txt
+# ----------------------------------------------------------------------
 
 """
 # requirements.txt - Dependências de produção
@@ -159,7 +184,10 @@ boto3==1.29.0
 requests==2.31.0
 """
 
-# ==================== REQUIREMENTS-DEV.TXT ====================
+
+# ----------------------------------------------------------------------
+# 5. requirements-dev.txt
+# ----------------------------------------------------------------------
 
 """
 # requirements-dev.txt - Dependências de desenvolvimento
@@ -175,7 +203,10 @@ isort==5.12.0
 pre-commit==3.5.0
 """
 
-# ==================== README.MD ====================
+
+# ----------------------------------------------------------------------
+# 6. README.md
+# ----------------------------------------------------------------------
 
 """
 # Meu Projeto
@@ -222,11 +253,16 @@ mypy src
 
 # Verificar estilo
 flake8 src tests
+```
 """
 
-# ==================== CONFTEST.PY ====================
 
-"""
+# ----------------------------------------------------------------------
+# 7. conftest.py
+# ----------------------------------------------------------------------
+
+# (aspas simples triplas por fora, porque o conteúdo já usa aspas duplas triplas)
+'''
 # tests/conftest.py - Configuração compartilhada de testes
 import pytest
 import os
@@ -252,9 +288,12 @@ def db_session():
     yield session
     session.rollback()
     session.close()
-"""
+'''
 
-# ==================== MELHORES PRÁTICAS ====================
+
+# ----------------------------------------------------------------------
+# 8. Melhores práticas
+# ----------------------------------------------------------------------
 
 """
 MELHORES PRÁTICAS PARA ESTRUTURA DE PROJETO:
@@ -280,3 +319,13 @@ if __name__ == "__main__":
     print("- requirements.txt")
     print("- README.md")
     print("- conftest.py")
+
+
+# ----------------------------------------------------------------------
+# REVISÃO RÁPIDA (tente responder antes de ler a resposta)
+# ----------------------------------------------------------------------
+# P: Por que separar services de repositories?
+# R: Services têm a regra de negócio; repositories só acessam os dados.
+#
+# P: O que vai no requirements-dev.txt?
+# R: O que só o desenvolvedor usa: pytest, black, mypy.
